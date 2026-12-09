@@ -1043,40 +1043,52 @@ img {
   user-select: none;
 }
 
-/* Row 1: Top-Left Giant Word + 01/02/03 Condensed Numbered List */
+/* Row 1: Top-Left Giant Word (col 1..8) + Right 3-Line Copy (col 8..13) */
 .escape-manifest__row1 {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(32px, 4.2vw, 68px);
+  align-items: end;
+}
+
+.escape-manifest__row1 .manifest-giant-word {
+  grid-column: 1 / 8;
 }
 
 .manifest-steps {
-  margin-top: clamp(36px, 4.5vw, 60px);
+  grid-column: 8 / 13;
+  margin-top: 0;
+  padding-bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .manifest-steps li {
   display: grid;
-  grid-template-columns: 76px auto;
+  grid-template-columns: 38px 1fr;
   align-items: baseline;
+  gap: 10px;
   font-family: var(--font-condensed);
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 1.25;
-  text-transform: uppercase;
+  line-height: 1.35;
 }
 
 .manifest-steps li .step-no {
   font-weight: 800;
-  color: rgba(21, 21, 21, 0.55);
+  color: rgba(21, 21, 21, 0.45);
 }
 
 .manifest-steps li .step-kor {
-  font-family: var(--font-sans);
-  font-size: 14.5px;
+  font-family: var(--font-suit);
+  font-size: clamp(15px, 1.15vw, 17.5px);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: var(--color-text-dark);
+  word-break: keep-all;
 }
 
 /* Row 2: Left Large Landscape Visual (col 1..8) + Right SPEED & Copy/CTA (col 8..13) */
@@ -2202,6 +2214,15 @@ img {
   }
   .escape-spec-card {
     padding: 28px 24px;
+  }
+  .escape-manifest__row1 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .escape-manifest__row1 .manifest-giant-word,
+  .manifest-steps {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
   }
   .escape-manifest__row2 {
     grid-template-columns: 1fr;
