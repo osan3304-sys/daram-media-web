@@ -286,10 +286,10 @@
       if (heroSection && heroImg) {
         window.gsap.fromTo(
           heroImg,
-          { yPercent: 0, scale: 1.16 },
+          { yPercent: 0, scale: 1.04 },
           {
-            yPercent: 14,
-            scale: 1.16,
+            yPercent: 12,
+            scale: 1.04,
             ease: "none",
             scrollTrigger: {
               trigger: heroSection,
