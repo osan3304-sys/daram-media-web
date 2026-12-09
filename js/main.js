@@ -237,6 +237,50 @@
       }
 
       if (hasGSAP && allChars.length > 0) {
+        const isManifestWord = titleEl.classList.contains("manifest-giant-word");
+
+        if (isManifestWord) {
+          // Clean sequential upward typography rise for HUMAN / SPEED / WEB DESIGN & AI
+          window.gsap.set(allChars, { yPercent: 85, opacity: 0 });
+          const riseChars = () => {
+            window.gsap.to(allChars, {
+              yPercent: 0,
+              opacity: 1,
+              duration: 1.15,
+              ease: "power3.out",
+              stagger: 0.045
+            });
+          };
+
+          if (hasST) {
+            window.ScrollTrigger.create({
+              trigger: titleEl,
+              start: "top 88%",
+              onEnter: riseChars,
+              onLeaveBack: () => window.gsap.set(allChars, { yPercent: 85, opacity: 0 })
+            });
+
+            // Continuous gentle upward scroll-linked glide on the word container
+            window.gsap.fromTo(
+              titleEl,
+              { y: 44 },
+              {
+                y: -44,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: titleEl,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1.5
+                }
+              }
+            );
+          } else {
+            riseChars();
+          }
+          return;
+        }
+
         // Initialize each character with escape.cafe alternating scatter offsets
         allChars.forEach((charEl, idx) => {
           const wordIdx = Math.floor(idx / 4);
@@ -391,6 +435,25 @@
               start: "top bottom",
               end: "bottom top",
               scrub: 1.8
+            }
+          }
+        );
+      }
+
+      // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
+      const manifestCtaBox = document.querySelector(".manifest-cta-box");
+      if (manifestCtaBox) {
+        window.gsap.fromTo(
+          manifestCtaBox,
+          { y: 48 },
+          {
+            y: -26,
+            ease: "none",
+            scrollTrigger: {
+              trigger: manifestCtaBox,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.6
             }
           }
         );
