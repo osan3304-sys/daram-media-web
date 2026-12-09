@@ -744,25 +744,30 @@ img {
   margin-top: 0.08em;
 }
 
-/* Row 2: Left-Aligned Korean Statement (col 1..10, aligned with Headline & CTA) */
+/* Row 2: Left-Aligned Korean Statement (col 1..12, lowered on PC, larger SUIT scale + bold contrast) */
 .escape-hero__aside {
-  grid-column: 1 / 10;
-  margin-top: 20vh;
+  grid-column: 1 / 12;
+  margin-top: 34vh;
   position: relative;
   text-align: left;
-  max-width: 720px;
+  max-width: 1040px;
 }
 
 .escape-hero__desc {
   font-family: var(--font-suit);
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 700;
+  font-size: clamp(24px, 2.55vw, 38px);
+  font-weight: 400;
   line-height: 1.48;
   letter-spacing: -0.03em;
-  color: var(--color-bg-offwhite);
+  color: rgba(245, 244, 242, 0.72);
   margin-bottom: 0;
   text-align: left;
   word-break: keep-all;
+}
+
+.escape-hero__desc strong {
+  font-weight: 800;
+  color: #ffffff;
 }
 
 .escape-hero__desc .line-mask {
