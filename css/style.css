@@ -710,7 +710,7 @@ img {
 }
 
 .escape-hero__left-stack {
-  grid-column: 1 / 10;
+  grid-column: 1 / 13;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -726,6 +726,12 @@ img {
   color: var(--color-bg-offwhite);
   user-select: none;
   text-align: left;
+}
+
+@media (min-width: 1081px) {
+  .escape-hero__tagline {
+    font-size: clamp(50px, 8.06vw, 125px);
+  }
 }
 
 .escape-hero__tagline > div {
