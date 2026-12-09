@@ -12,7 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261210-18" />
+  <link rel="stylesheet" href="css/style.css?v=20261210-19" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -211,35 +211,34 @@
          ==================================================================== -->
     <section class="escape-manifest" id="manifest" data-theme="light" aria-label="다람미디어 작업 매니페스토">
       <div class="escape-manifest__inner">
-        <!-- Row 1: Left HUMAN + Right 3-Line Copy -->
-        <div class="escape-manifest__row1">
-          <p class="manifest-giant-word js-anim-big-title">HUMAN</p>
+        <!-- Editorial 2-Column Overlapping Parallax Layout: Left HUMAN + Transparent Squirrel Cutout / Right 01-03 + SPEED + CTA -->
+        <div class="escape-manifest__stage" id="manifestStage">
+          <!-- Left Column: Background HUMAN + Foreground Floating Transparent Squirrel -->
+          <div class="manifest-left-stage">
+            <p class="manifest-giant-word manifest-word-human js-anim-big-title" id="manifestHumanWord">HUMAN</p>
 
-          <ol class="manifest-steps manifest-steps--right js-anim-in">
-            <li>
-              <span class="step-no">01</span>
-              <span class="step-kor">고객이 시작한 이유와 방문자가 찾는 정보를 함께 관찰합니다</span>
-            </li>
-            <li>
-              <span class="step-no">02</span>
-              <span class="step-kor">방향이 잡히면 3일 안에 첫 화면 시안과 선택지를 공유합니다</span>
-            </li>
-            <li>
-              <span class="step-no">03</span>
-              <span class="step-kor">문장·여백·모바일 문의 동선까지 사람이 직접 검수해 인계합니다</span>
-            </li>
-          </ol>
-        </div>
-
-        <!-- Row 2: Left Large Landscape Mascot Visual + Right SPEED & CTA -->
-        <div class="escape-manifest__row2">
-          <div class="manifest-photo-frame js-manifest-parallax" data-cursor="title">
-            <div class="manifest-photo-inner" id="manifestPhotoInner">
-              <img src="assets/manifest-squirrel.jpg" alt="다람미디어 마스코트 캐릭터" />
+            <div class="manifest-squirrel-wrap" id="manifestSquirrel" data-cursor="title">
+              <img src="assets/manifest-squirrel-cutout.png" alt="다람미디어 마스코트 캐릭터" />
             </div>
           </div>
 
+          <!-- Right Column: 01-03 Steps + SPEED + Copy & Lime CTA -->
           <div class="manifest-right-col">
+            <ol class="manifest-steps js-anim-in">
+              <li>
+                <span class="step-no">01</span>
+                <span class="step-kor">고객이 시작한 이유와 방문자가 찾는 정보를 함께 관찰합니다</span>
+              </li>
+              <li>
+                <span class="step-no">02</span>
+                <span class="step-kor">방향이 잡히면 3일 안에 첫 화면 시안과 선택지를 공유합니다</span>
+              </li>
+              <li>
+                <span class="step-no">03</span>
+                <span class="step-kor">문장·여백·모바일 문의 동선까지 사람이 직접 검수해 인계합니다</span>
+              </li>
+            </ol>
+
             <p class="manifest-giant-word manifest-word-right js-anim-big-title">SPEED</p>
 
             <div class="manifest-cta-box">
@@ -750,6 +749,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261210-13"></script>
+  <script src="js/main.js?v=20261210-19"></script>
 </body>
 </html>

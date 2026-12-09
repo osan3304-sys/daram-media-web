@@ -396,6 +396,46 @@
         );
       }
 
+      // Manifest Overlapping Parallax:
+      // Background HUMAN glides slowly downward while foreground transparent Squirrel glides upward across it
+      const manifestStage = document.getElementById("manifestStage");
+      const manifestHuman = document.getElementById("manifestHumanWord");
+      const manifestSquirrel = document.getElementById("manifestSquirrel");
+
+      if (manifestStage && manifestHuman) {
+        window.gsap.fromTo(
+          manifestHuman,
+          { y: -24 },
+          {
+            y: 44,
+            ease: "none",
+            scrollTrigger: {
+              trigger: manifestStage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.6
+            }
+          }
+        );
+      }
+
+      if (manifestStage && manifestSquirrel) {
+        window.gsap.fromTo(
+          manifestSquirrel,
+          { y: 58 },
+          {
+            y: -52,
+            ease: "none",
+            scrollTrigger: {
+              trigger: manifestStage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.4
+            }
+          }
+        );
+      }
+
       // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
       const manifestCtaBox = document.querySelector(".manifest-cta-box");
       if (manifestCtaBox) {
