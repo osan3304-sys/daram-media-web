@@ -643,7 +643,7 @@ img {
   background: #0d0e0f;
   color: var(--color-bg-offwhite);
   overflow: hidden;
-  padding: 0 var(--section-padding-x) 64px;
+  padding: 0 var(--section-padding-x) 150px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -830,7 +830,7 @@ img {
   position: relative;
   z-index: 4;
   max-width: var(--container-max);
-  margin: calc(30vh - 100px) auto 100px;
+  margin: calc(30vh - 100px) auto 0;
   width: 100%;
   display: flex;
   align-items: stretch;
@@ -950,10 +950,9 @@ img {
 }
 
 .escape-spec-table {
-  display: grid;
-  grid-template-columns: 124px 1fr;
-  row-gap: 20px;
-  column-gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   font-size: clamp(19px, 1.5vw, 23px);
   font-weight: 600;
   line-height: 1.42;
@@ -962,13 +961,23 @@ img {
   word-break: keep-all;
 }
 
-.escape-spec-table dt {
-  font-family: var(--font-condensed);
-  font-size: clamp(18px, 1.38vw, 22px);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  opacity: 0.72;
+.escape-spec-table li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.escape-spec-table li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  flex-shrink: 0;
+}
+
+.escape-spec-card:hover .escape-spec-table li::before {
+  background: #000000;
 }
 
 .escape-spec-table dd {
