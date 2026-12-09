@@ -932,16 +932,16 @@ img {
 
 .escape-spec-top h4 {
   font-family: var(--font-condensed);
-  font-size: clamp(38px, 3.6vw, 56px);
+  font-size: clamp(46px, 4.4vw, 72px);
   font-weight: 800;
-  line-height: 0.96;
+  line-height: 0.94;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .escape-spec-top span {
-  font-size: clamp(17px, 1.3vw, 21px);
+  font-size: clamp(20px, 1.6vw, 26px);
   font-weight: 700;
   letter-spacing: -0.02em;
   opacity: 0.86;
@@ -950,12 +950,12 @@ img {
 
 .escape-spec-table {
   display: grid;
-  grid-template-columns: 106px 1fr;
-  row-gap: 18px;
-  column-gap: 14px;
-  font-size: clamp(16px, 1.25vw, 19px);
+  grid-template-columns: 124px 1fr;
+  row-gap: 20px;
+  column-gap: 16px;
+  font-size: clamp(19px, 1.5vw, 23px);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.42;
   padding-top: 28px;
   border-top: 1px solid currentColor;
   word-break: keep-all;
@@ -963,9 +963,9 @@ img {
 
 .escape-spec-table dt {
   font-family: var(--font-condensed);
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(18px, 1.38vw, 22px);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.72;
 }
