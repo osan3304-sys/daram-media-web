@@ -671,18 +671,18 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 50% 0%;
-  filter: contrast(1.03) brightness(0.84);
+  filter: contrast(1.06) brightness(0.64);
 }
 
-/* Balanced Editorial Wash & Film Grain for Tall Hero Image Readability */
+/* Balanced Darker Editorial Wash & Film Grain for Tall Hero Readability */
 .escape-hero__media::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(10, 12, 14, 0.56) 0%, rgba(10, 12, 14, 0.22) 55%, rgba(10, 12, 14, 0.36) 100%),
-    linear-gradient(180deg, rgba(10, 12, 14, 0.52) 0%, rgba(10, 12, 14, 0.14) 38%, rgba(10, 12, 14, 0.22) 68%, rgba(10, 12, 14, 0.78) 100%);
+    linear-gradient(90deg, rgba(8, 10, 12, 0.68) 0%, rgba(8, 10, 12, 0.34) 55%, rgba(8, 10, 12, 0.46) 100%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.64) 0%, rgba(8, 10, 12, 0.28) 38%, rgba(8, 10, 12, 0.36) 68%, rgba(8, 10, 12, 0.84) 100%);
 }
 
 .escape-hero__media::after {

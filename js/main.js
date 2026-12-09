@@ -143,95 +143,162 @@
   };
 
   /* ------------------------------------------------------------------------
-     1. ESCAPE.CAFE CHARACTER-SCATTER ENGINE (.js-anim-big-title)
+     1. GSAP + SCROLLTRIGGER + SPLITTING.JS CHARACTER-SCATTER ENGINE
      ------------------------------------------------------------------------ */
   function initCharacterScatter() {
+    const hasGSAP = typeof window.gsap !== "undefined";
+    const hasST = typeof window.ScrollTrigger !== "undefined";
+    const hasSplitting = typeof window.Splitting === "function";
+    if (hasGSAP && hasST) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+    }
+
     const bigTitles = document.querySelectorAll(".js-anim-big-title");
 
     bigTitles.forEach((titleEl) => {
       if (titleEl.dataset.splitDone === "1") return;
       titleEl.dataset.splitDone = "1";
 
-      // Split each child line (or direct text) into .word > .char spans
-      const lineDivs = titleEl.children.length > 0
-        ? Array.from(titleEl.children)
-        : [titleEl];
+      let allChars = [];
 
-      let globalWordIdx = 0;
-      const allChars = [];
-
-      lineDivs.forEach((lineNode) => {
-        const rawText = lineNode.textContent || "";
-        const extraClass = lineNode !== titleEl ? lineNode.className : "";
-        const words = rawText.trim().split(/\s+/);
-        lineNode.innerHTML = "";
-        if (extraClass && lineNode !== titleEl) lineNode.className = extraClass;
-
-        words.forEach((wordStr, wIdx) => {
-          const wordSpan = document.createElement("span");
-          wordSpan.className = "word";
-          const currentWordIndex = globalWordIdx++;
-
-          Array.from(wordStr).forEach((ch, cIdx) => {
-            const charSpan = document.createElement("span");
-            charSpan.className = "char";
-            charSpan.textContent = ch;
-
-            // Exact escape.cafe scatter formula:
-            // Every 3rd char gets xPercent ±50%, alternating words get yPercent ±70%
-            let initX = 0;
-            let initY = 0;
-            if ((cIdx + currentWordIndex) % 3 === 0) {
-              initX = (cIdx % 2 === 0) ? 52 : -52;
-            } else {
-              initY = (currentWordIndex % 2 === 0) ? -72 : 72;
-            }
-            const delaySec = (0.08 + ((cIdx * 0.07 + currentWordIndex * 0.11) % 0.48)).toFixed(3);
-
-            charSpan.style.transform = `translate3d(${initX}%, ${initY}%, 0)`;
-            charSpan.style.opacity = "0";
-            charSpan.dataset.delay = delaySec;
-            wordSpan.appendChild(charSpan);
-            allChars.push(charSpan);
-          });
-
-          lineNode.appendChild(wordSpan);
-          if (wIdx < words.length - 1) {
-            const spaceSpan = document.createElement("span");
-            spaceSpan.className = "word-space";
-            spaceSpan.innerHTML = "&nbsp;";
-            lineNode.appendChild(spaceSpan);
+      if (hasSplitting) {
+        // Use real Splitting.js to split words & characters
+        const results = window.Splitting({ target: titleEl, by: "chars" });
+        results.forEach((res) => {
+          if (res && Array.isArray(res.chars)) {
+            allChars.push(...res.chars);
           }
         });
-      });
-
-      const triggerReveal = () => {
-        if (titleEl.dataset.revealed === "1") return;
-        titleEl.dataset.revealed = "1";
-        requestAnimationFrame(() => {
-          allChars.forEach((c) => {
-            const d = c.dataset.delay || "0.1";
-            c.style.transition = `transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) ${d}s, opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${d}s`;
-            c.style.transform = "translate3d(0%, 0%, 0)";
-            c.style.opacity = "1";
-          });
+        // Preserve clean word spacing on whitespace nodes
+        titleEl.querySelectorAll(".whitespace").forEach((ws) => {
+          ws.style.display = "inline-block";
+          ws.style.width = "0.22em";
         });
-      };
-
-      if (titleEl.dataset.immediate === "true") {
-        setTimeout(triggerReveal, 160);
       } else {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              triggerReveal();
-              io.unobserve(entry.target);
+        // Fallback splitter if CDN is offline
+        const lineDivs = titleEl.children.length > 0 ? Array.from(titleEl.children) : [titleEl];
+        lineDivs.forEach((lineNode) => {
+          const rawText = lineNode.textContent || "";
+          const words = rawText.trim().split(/\s+/);
+          lineNode.innerHTML = "";
+          words.forEach((wordStr, wIdx) => {
+            const wordSpan = document.createElement("span");
+            wordSpan.className = "word";
+            Array.from(wordStr).forEach((ch) => {
+              const charSpan = document.createElement("span");
+              charSpan.className = "char";
+              charSpan.textContent = ch;
+              wordSpan.appendChild(charSpan);
+              allChars.push(charSpan);
+            });
+            lineNode.appendChild(wordSpan);
+            if (wIdx < words.length - 1) {
+              const spaceSpan = document.createElement("span");
+              spaceSpan.className = "word-space";
+              spaceSpan.innerHTML = "&nbsp;";
+              lineNode.appendChild(spaceSpan);
             }
           });
-        }, { threshold: 0.18 });
-        io.observe(titleEl);
+        });
+      }
+
+      if (hasGSAP && allChars.length > 0) {
+        // Initialize each character with escape.cafe alternating scatter offsets
+        allChars.forEach((charEl, idx) => {
+          const wordIdx = Math.floor(idx / 4);
+          const initX = (idx + wordIdx) % 3 === 0 ? (idx % 2 === 0 ? 50 : -50) : 0;
+          const initY = initX === 0 ? (wordIdx % 2 === 0 ? -70 : 70) : 0;
+          window.gsap.set(charEl, { xPercent: initX, yPercent: initY, opacity: 0 });
+        });
+
+        const animateChars = () => {
+          window.gsap.to(allChars, {
+            xPercent: 0,
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.4,
+            ease: "expo.out",
+            stagger: { amount: 0.45, from: "random" }
+          });
+        };
+
+        if (titleEl.dataset.immediate === "true") {
+          window.gsap.delayedCall(0.18, animateChars);
+        } else if (hasST) {
+          window.ScrollTrigger.create({
+            trigger: titleEl,
+            start: "top 86%",
+            once: true,
+            onEnter: animateChars
+          });
+        } else {
+          animateChars();
+        }
+      } else {
+        allChars.forEach((c) => {
+          c.style.opacity = "1";
+          c.style.transform = "translate3d(0,0,0)";
+        });
       }
     });
+
+    // GSAP ScrollTrigger Hero Parallax:
+    // Giant headline lifts swiftly UPWARD (-34%) while background photo trails slowly DOWNWARD (+22%)
+    if (hasGSAP && hasST) {
+      const heroSection = document.getElementById("heroSection");
+      const heroImg = document.getElementById("heroParallaxImg");
+      const heroTitle = document.querySelector(".escape-hero__tagline, .about-hero__tagline-top");
+      const heroBtnPin = document.getElementById("heroBtnPin");
+
+      if (heroSection && heroImg) {
+        window.gsap.fromTo(
+          heroImg,
+          { yPercent: 0, scale: 1.2 },
+          {
+            yPercent: 22,
+            scale: 1.2,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroSection,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8
+            }
+          }
+        );
+      }
+
+      if (heroSection && heroTitle) {
+        window.gsap.to(heroTitle, {
+          yPercent: -34,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroSection,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6
+          }
+        });
+      }
+
+      if (heroSection && heroBtnPin && window.innerWidth > 1080) {
+        window.gsap.fromTo(
+          heroBtnPin,
+          { y: 140, scale: 1.3 },
+          {
+            y: 0,
+            scale: 1.0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroSection,
+              start: "top top",
+              end: "+=640",
+              scrub: 0.6
+            }
+          }
+        );
+      }
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -291,23 +358,24 @@
         header.classList.toggle("is-dark-surface", activeTheme !== "light");
       }
 
-      // B. escape.cafe Tall Hero Background Image Y-Parallax (0% -> 18%) & CTA Scale Scrub (1.3 -> 1.0)
-      if (heroSection && heroParallaxImg) {
-        const heroH = heroSection.offsetHeight || vh * 2.2;
-        const progress = Math.max(0, Math.min(1, scrollY / heroH));
-        const yPct = (progress * 18).toFixed(2);
-        heroParallaxImg.style.transform = `translate3d(0, ${yPct}%, 0) scale(1.18)`;
-      }
+      // B. Fallback Hero Parallax only when GSAP ScrollTrigger is unavailable
+      if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
+        if (heroSection && heroParallaxImg) {
+          const heroH = heroSection.offsetHeight || vh * 2.2;
+          const progress = Math.max(0, Math.min(1, scrollY / heroH));
+          const yPct = (progress * 18).toFixed(2);
+          heroParallaxImg.style.transform = `translate3d(0, ${yPct}%, 0) scale(1.18)`;
+        }
 
-      if (heroBtnPin && vw > 1080) {
-        // Scrub scale 1.3 -> 1.0 and pin-offset 140px -> 0px across 640px of tall hero scroll
-        const pinRange = 640;
-        const p = Math.max(0, Math.min(1, scrollY / pinRange));
-        const scale = (1.3 - 0.3 * p).toFixed(3);
-        const offsetY = ((1 - p) * 140).toFixed(1);
-        heroBtnPin.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
-      } else if (heroBtnPin) {
-        heroBtnPin.style.transform = "none";
+        if (heroBtnPin && vw > 1080) {
+          const pinRange = 640;
+          const p = Math.max(0, Math.min(1, scrollY / pinRange));
+          const scale = (1.3 - 0.3 * p).toFixed(3);
+          const offsetY = ((1 - p) * 140).toFixed(1);
+          heroBtnPin.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
+        } else if (heroBtnPin) {
+          heroBtnPin.style.transform = "none";
+        }
       }
 
       // C. escape.cafe Manifest & Subpage About-Intro Inner Photo Parallax (--yPercent: -1 -> 1)
