@@ -612,9 +612,9 @@ img {
 .js-anim-lines .line-inner {
   display: block;
   opacity: 0;
-  transform: translateY(55%);
-  transition: transform 0.82s var(--ease-escape-line), opacity 0.82s var(--ease-escape-line);
-  transition-delay: calc(var(--line-idx, 0) * 0.14s);
+  transform: translateY(42%);
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--line-idx, 0) * 0.24s);
 }
 
 .js-anim-lines.is-revealed .line-inner {

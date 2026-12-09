@@ -166,26 +166,26 @@
         if (hasGSAP && lines.length > 0) {
           window.gsap.fromTo(
             lines,
-            { y: 26, opacity: 0 },
+            { y: 22, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 1.05,
-              ease: "power3.out",
-              stagger: 0.14,
-              delay: 0.15
+              duration: 1.9,
+              ease: "power2.out",
+              stagger: 0.28,
+              delay: 0.25
             }
           );
           if (ctaSlot) {
             window.gsap.fromTo(
               ctaSlot,
-              { y: 18, opacity: 0 },
+              { y: 16, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.9,
-                ease: "power3.out",
-                delay: 0.58
+                duration: 1.5,
+                ease: "power2.out",
+                delay: 1.05
               }
             );
           }
@@ -286,16 +286,16 @@
       if (heroSection && heroImg) {
         window.gsap.fromTo(
           heroImg,
-          { yPercent: 0, scale: 1.2 },
+          { yPercent: 0, scale: 1.16 },
           {
-            yPercent: 22,
-            scale: 1.2,
+            yPercent: 14,
+            scale: 1.16,
             ease: "none",
             scrollTrigger: {
               trigger: heroSection,
               start: "top top",
               end: "bottom top",
-              scrub: 0.8
+              scrub: 1.8
             }
           }
         );
@@ -303,33 +303,33 @@
 
       if (heroSection && heroTitle) {
         window.gsap.to(heroTitle, {
-          yPercent: -22,
+          yPercent: -12,
           ease: "none",
           scrollTrigger: {
             trigger: heroSection,
             start: "top top",
             end: "bottom top",
-            scrub: 1.0
+            scrub: 1.8
           }
         });
       }
 
       // Hero Bottom 4 Cards (.escape-hero__push):
-      // 1. Staggered upward rise-in when scrolled into view
-      // 2. Continuous scroll-linked upward lift matching the hero parallax rhythm
+      // 1. Slow, calm staggered upward rise-in when scrolled into view
+      // 2. Gentle scroll-linked upward lift matching the hero parallax rhythm
       const heroPush = document.querySelector(".escape-hero__push");
       const heroPushCards = document.querySelectorAll(".escape-hero__push .escape-block");
 
       if (heroPush && heroPushCards.length > 0) {
         window.gsap.fromTo(
           heroPushCards,
-          { y: 88, opacity: 0 },
+          { y: 52, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.95,
-            ease: "expo.out",
-            stagger: 0.1,
+            duration: 1.55,
+            ease: "power2.out",
+            stagger: 0.18,
             scrollTrigger: {
               trigger: heroPush,
               start: "top 90%",
@@ -340,15 +340,15 @@
 
         window.gsap.fromTo(
           heroPush,
-          { y: 24 },
+          { y: 16 },
           {
-            y: -64,
+            y: -32,
             ease: "none",
             scrollTrigger: {
               trigger: heroPush,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.7
+              scrub: 1.8
             }
           }
         );
