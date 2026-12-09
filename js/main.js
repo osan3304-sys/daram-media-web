@@ -247,8 +247,7 @@
     if (hasGSAP && hasST) {
       const heroSection = document.getElementById("heroSection");
       const heroImg = document.getElementById("heroParallaxImg");
-      const heroTitle = document.querySelector(".escape-hero__tagline, .about-hero__tagline-top");
-      const heroBtnPin = document.getElementById("heroBtnPin");
+      const heroTitle = document.querySelector(".escape-hero__left-stack, .about-hero__tagline-top");
 
       if (heroSection && heroImg) {
         window.gsap.fromTo(
@@ -279,24 +278,6 @@
             scrub: 0.6
           }
         });
-      }
-
-      if (heroSection && heroBtnPin && window.innerWidth > 1080) {
-        window.gsap.fromTo(
-          heroBtnPin,
-          { y: 140, scale: 1.3 },
-          {
-            y: 0,
-            scale: 1.0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroSection,
-              start: "top top",
-              end: "+=640",
-              scrub: 0.6
-            }
-          }
-        );
       }
     }
   }

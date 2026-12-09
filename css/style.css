@@ -702,15 +702,21 @@ img {
   max-width: var(--container-max);
   margin: 0 auto;
   width: 100%;
-  padding-top: 17vh;
+  padding-top: calc(17vh + 30px);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 20px;
 }
 
-/* Row 1: 3 Stacked Left-Focused Display Lines (Exact escape.cafe col 1..9) */
-.escape-hero__tagline {
+.escape-hero__left-stack {
   grid-column: 1 / 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Row 1: 3 Stacked Left-Focused Display Lines */
+.escape-hero__tagline {
   font-family: var(--font-suit);
   font-weight: 900;
   font-size: clamp(38px, 6.2vw, 96px);
@@ -764,43 +770,39 @@ img {
   margin-bottom: 30px;
 }
 
-/* Pinned + Scale-Scrubbed Knockout Blend CTA (Exact escape.cafe Mechanic) */
+/* Left-Aligned CTA Button Directly Below Headline */
 .escape-hero__pin-slot {
   position: relative;
-  height: 58px;
+  margin-top: 32px;
 }
 
 .escape-hero__btn-pin {
   display: inline-block;
-  transform-origin: 0% 100%;
-  mix-blend-mode: lighten;
+  transform-origin: 0% 50%;
   will-change: transform;
-}
-
-.escape-hero__btn-pin:hover {
-  mix-blend-mode: normal;
 }
 
 .escape-knockout-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--color-bg-offwhite);
+  background: var(--color-lime);
   color: #000000;
   font-family: var(--font-condensed);
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1;
-  letter-spacing: 0.01em;
-  padding: 11px 20px;
-  border-radius: 3px;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  letter-spacing: 0.02em;
+  padding: 13px 24px;
+  border-radius: 4px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
 }
 
 .escape-knockout-btn:hover {
-  background: var(--color-lime);
+  background: var(--color-bg-offwhite);
   color: #000000;
+  transform: translateY(-2px);
 }
 
 /* Row 3: Bottom Push Row (.escape-hero__push — Mood Card + 3 Capability Spec Blocks + Ticker) */
@@ -2118,6 +2120,7 @@ img {
   .escape-hero__grid {
     grid-template-columns: 1fr;
   }
+  .escape-hero__left-stack,
   .escape-hero__tagline,
   .escape-hero__aside {
     grid-column: 1 / -1;
