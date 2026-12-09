@@ -240,15 +240,15 @@
         const isManifestWord = titleEl.classList.contains("manifest-giant-word");
 
         if (isManifestWord) {
-          // Clean sequential upward typography rise for HUMAN / SPEED / WEB DESIGN & AI
-          window.gsap.set(allChars, { yPercent: 85, opacity: 0 });
+          // Calm, slow upward typography rise for HUMAN / SPEED / WEB DESIGN & AI
+          window.gsap.set(allChars, { yPercent: 28, opacity: 0 });
           const riseChars = () => {
             window.gsap.to(allChars, {
               yPercent: 0,
               opacity: 1,
-              duration: 1.15,
-              ease: "power3.out",
-              stagger: 0.045
+              duration: 1.75,
+              ease: "power2.out",
+              stagger: 0.06
             });
           };
 
@@ -257,21 +257,21 @@
               trigger: titleEl,
               start: "top 88%",
               onEnter: riseChars,
-              onLeaveBack: () => window.gsap.set(allChars, { yPercent: 85, opacity: 0 })
+              onLeaveBack: () => window.gsap.set(allChars, { yPercent: 28, opacity: 0 })
             });
 
-            // Continuous gentle upward scroll-linked glide on the word container
+            // Slow, gentle upward scroll-linked glide on the word container
             window.gsap.fromTo(
               titleEl,
-              { y: 44 },
+              { y: 26 },
               {
-                y: -44,
+                y: -26,
                 ease: "none",
                 scrollTrigger: {
                   trigger: titleEl,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: 1.5
+                  scrub: 2.0
                 }
               }
             );
@@ -281,22 +281,16 @@
           return;
         }
 
-        // Initialize each character with escape.cafe alternating scatter offsets
-        allChars.forEach((charEl, idx) => {
-          const wordIdx = Math.floor(idx / 4);
-          const initX = (idx + wordIdx) % 3 === 0 ? (idx % 2 === 0 ? 50 : -50) : 0;
-          const initY = initX === 0 ? (wordIdx % 2 === 0 ? -70 : 70) : 0;
-          window.gsap.set(charEl, { xPercent: initX, yPercent: initY, opacity: 0 });
-        });
+        // Calm upward fade-rise for all other big display titles
+        window.gsap.set(allChars, { yPercent: 24, opacity: 0 });
 
         const animateChars = () => {
           window.gsap.to(allChars, {
-            xPercent: 0,
             yPercent: 0,
             opacity: 1,
-            duration: 1.4,
-            ease: "expo.out",
-            stagger: { amount: 0.45, from: "random" }
+            duration: 1.6,
+            ease: "power2.out",
+            stagger: 0.045
           });
         };
 
