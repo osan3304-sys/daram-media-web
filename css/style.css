@@ -732,6 +732,10 @@ img {
 
 .escape-hero__tagline .accent-lime {
   color: var(--color-lime);
+  font-size: 0.74em;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  margin-top: 0.08em;
 }
 
 /* Row 2: Right Column Description + Scroll-Pinned Scale-Scrubbed Knockout CTA (col 8..13) */
