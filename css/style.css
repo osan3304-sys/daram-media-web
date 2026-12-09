@@ -741,7 +741,7 @@ img {
 /* Row 2: Right Column Description + Scroll-Pinned Scale-Scrubbed Knockout CTA (col 8..13) */
 .escape-hero__aside {
   grid-column: 8 / 13;
-  margin-top: 28vh;
+  margin-top: calc(28vh - 30px);
   position: relative;
   min-height: 300px;
 }
