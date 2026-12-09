@@ -638,11 +638,11 @@ img {
 .escape-hero {
   position: relative;
   width: 100%;
-  min-height: 176vh;
+  min-height: 225vh;
   background: #0d0e0f;
   color: var(--color-bg-offwhite);
   overflow: hidden;
-  padding: 0 var(--section-padding-x) 56px;
+  padding: 0 var(--section-padding-x) 64px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -661,7 +661,7 @@ img {
 .escape-hero__media-inner {
   width: 100%;
   height: 100%;
-  transform: translate3d(0, 0%, 0) scale(1.22);
+  transform: translate3d(0, 0%, 0) scale(1.18);
   transform-origin: 50% 0%;
   will-change: transform;
 }
@@ -670,19 +670,19 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 25%;
-  filter: contrast(1.04) brightness(0.68);
+  object-position: 50% 0%;
+  filter: contrast(1.03) brightness(0.84);
 }
 
-/* Film Grain & Warm Charcoal Wash (.media-filter equivalent) */
+/* Balanced Editorial Wash & Film Grain for Tall Hero Image Readability */
 .escape-hero__media::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 72% 28%, rgba(163, 245, 82, 0.14), transparent 48%),
-    linear-gradient(180deg, rgba(12, 13, 14, 0.48) 0%, rgba(12, 13, 14, 0.25) 45%, rgba(12, 13, 14, 0.82) 100%);
+    linear-gradient(90deg, rgba(10, 12, 14, 0.56) 0%, rgba(10, 12, 14, 0.22) 55%, rgba(10, 12, 14, 0.36) 100%),
+    linear-gradient(180deg, rgba(10, 12, 14, 0.52) 0%, rgba(10, 12, 14, 0.14) 38%, rgba(10, 12, 14, 0.22) 68%, rgba(10, 12, 14, 0.78) 100%);
 }
 
 .escape-hero__media::after {
@@ -737,9 +737,9 @@ img {
 /* Row 2: Right Column Description + Scroll-Pinned Scale-Scrubbed Knockout CTA (col 8..13) */
 .escape-hero__aside {
   grid-column: 8 / 13;
-  margin-top: 18vh;
+  margin-top: 28vh;
   position: relative;
-  min-height: 280px;
+  min-height: 300px;
 }
 
 .escape-hero__desc {
@@ -804,7 +804,7 @@ img {
   position: relative;
   z-index: 4;
   max-width: var(--container-max);
-  margin: 18vh auto 0;
+  margin: 30vh auto 0;
   width: 100%;
   display: flex;
   align-items: stretch;
@@ -813,9 +813,9 @@ img {
 
 .escape-block {
   border-radius: 10px;
-  box-shadow: 0 0 0 1.5px rgba(245, 244, 242, 0.78);
-  background: rgba(12, 13, 14, 0.36);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1.5px rgba(245, 244, 242, 0.82);
+  background: rgba(12, 13, 14, 0.52);
+  backdrop-filter: blur(14px);
   color: var(--color-bg-offwhite);
   transition: background-color 0.32s var(--ease-expo), color 0.32s ease;
 }

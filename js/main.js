@@ -291,20 +291,20 @@
         header.classList.toggle("is-dark-surface", activeTheme !== "light");
       }
 
-      // B. escape.cafe Hero Background Image Y-Parallax (0% -> 19.5%) & CTA Scale Scrub (1.3 -> 1.0)
+      // B. escape.cafe Tall Hero Background Image Y-Parallax (0% -> 18%) & CTA Scale Scrub (1.3 -> 1.0)
       if (heroSection && heroParallaxImg) {
-        const heroH = heroSection.offsetHeight || vh * 1.7;
+        const heroH = heroSection.offsetHeight || vh * 2.2;
         const progress = Math.max(0, Math.min(1, scrollY / heroH));
-        const yPct = (progress * 19.5).toFixed(2);
-        heroParallaxImg.style.transform = `translate3d(0, ${yPct}%, 0) scale(1.22)`;
+        const yPct = (progress * 18).toFixed(2);
+        heroParallaxImg.style.transform = `translate3d(0, ${yPct}%, 0) scale(1.18)`;
       }
 
       if (heroBtnPin && vw > 1080) {
-        // Scrub scale 1.3 -> 1.0 and upward pin-offset 110px -> 0px over first 480px of scroll
-        const pinRange = 480;
+        // Scrub scale 1.3 -> 1.0 and pin-offset 140px -> 0px across 640px of tall hero scroll
+        const pinRange = 640;
         const p = Math.max(0, Math.min(1, scrollY / pinRange));
         const scale = (1.3 - 0.3 * p).toFixed(3);
-        const offsetY = ((1 - p) * 96).toFixed(1);
+        const offsetY = ((1 - p) * 140).toFixed(1);
         heroBtnPin.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
       } else if (heroBtnPin) {
         heroBtnPin.style.transform = "none";
