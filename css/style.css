@@ -2205,13 +2205,16 @@ img {
   }
   .escape-manifest__row2 {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 56px;
   }
   .manifest-photo-frame,
   .manifest-right-col,
   .manifest-cta-box {
     grid-column: 1 / -1;
     padding-top: 0;
+  }
+  .manifest-right-col {
+    gap: 28px;
   }
   .manifest-photo-frame {
     width: 100%;
@@ -2220,7 +2223,7 @@ img {
   .manifest-word-right {
     position: relative;
     transform: none;
-    margin-top: 12px;
+    margin-top: 8px;
   }
   .menu-overlay-grid {
     grid-template-columns: 1fr;
