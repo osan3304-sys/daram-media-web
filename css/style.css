@@ -1186,20 +1186,26 @@ img {
   transform: translateY(-2px);
 }
 
-/* Row 3: Centered Giant Word at Bottom */
+/* Row 3: Full-Width Edge-to-Edge Justified Giant Word at Bottom */
 .escape-manifest__row3 {
-  margin-top: clamp(64px, 8vw, 110px);
-  text-align: center;
+  margin-top: clamp(56px, 7vw, 100px);
+  width: 100%;
 }
 
 .manifest-word-bottom {
-  font-size: min(11.2vw, 21vh);
-  line-height: 0.9;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: clamp(44px, 14.2vw, 236px);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
+.manifest-word-bottom .whitespace,
 .manifest-word-bottom .word-space {
-  display: inline-block;
-  width: 0.22em;
+  display: none !important;
 }
 
 /* ==========================================================================
