@@ -2154,6 +2154,14 @@ img {
   }
   .escape-hero__mood {
     width: 100%;
+    padding: 24px 28px;
+  }
+  .escape-hero__mood .mood-br {
+    display: none;
+  }
+  .escape-hero__mood h3 {
+    line-height: 1.08;
+    letter-spacing: 0.01em;
   }
   .escape-hero__cards-grid {
     grid-template-columns: 1fr;
@@ -2262,6 +2270,15 @@ img {
   }
   .floating-tagline {
     display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .escape-hero__mood .mood-br {
+    display: inline;
+  }
+  .escape-hero__mood h3 {
+    line-height: 0.96;
   }
 }
 
