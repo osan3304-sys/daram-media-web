@@ -1,0 +1,729 @@
+/* ==========================================================================
+   DARAM MEDIA — Motion & Interaction Engine
+   1. escape.cafe Character-Scatter (.js-anim-big-title), Line Reveal, Hero Pin+Scale & Photo Parallax
+   2. VINYL X Difference Cursor, 13-Card Parallax, 2-Depth GNB, Overlay Menu & Slide-Over Drawers
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  /* ------------------------------------------------------------------------
+     DATA: DARAM MEDIA SERVICES & CASE STUDIES (요청 → 접근 → 결과)
+     ------------------------------------------------------------------------ */
+  const SERVICES_DATA = {
+    web: {
+      badge: "01 · SERVICE / WEB DESIGN & BUILD",
+      title: "웹 디자인·구축",
+      lead: "필요한 정보를 쉽게 찾고 문의로 자연스럽게 이어지는 반응형 웹사이트를 기획부터 디자인, 구현, 운영 인계까지 한 흐름으로 제작합니다.",
+      image: "assets/studio-hero.jpg",
+      target: [
+        "신뢰감 있게 조직과 사업을 소개하고 싶은 대학·공공기관·기업",
+        "오래된 홈페이지를 모바일 환경과 최신 브랜드 기준에 맞춰 전면 리뉴얼하려는 팀",
+        "복잡한 메뉴를 정리하고 프로젝트 문의·신청 전환율을 높이고 싶은 브랜드"
+      ],
+      works: [
+        "방문자 탐색 시나리오 기반 사이트맵 및 투뎁스(2-Depth) GNB 정보 구조 설계",
+        "브랜드 톤앤매너에 맞춘 PC·모바일 반응형 UI/UX 디자인 (3일 내 첫 화면 방향 공유)",
+        "표준 웹 퍼블리싱·프론트엔드 구현, 기본 SEO 세팅 및 실기기 전수 검수",
+        "공개 후 담당자가 직접 텍스트·이미지를 관리할 수 있는 운영 가이드 인계"
+      ],
+      deliverables: "기획안·사이트맵 / Figma UI 시안 / 반응형 웹사이트 / 도메인·SEO 연결 / 운영 매뉴얼"
+    },
+    content: {
+      badge: "02 · SERVICE / BRAND CONTENT",
+      title: "브랜드 콘텐츠",
+      lead: "웹사이트에 정리한 브랜드의 이야기를 영상, 숏폼, SNS 그래픽으로 일관되게 확장해 고객이 보고 기억하는 콘텐츠를 만듭니다.",
+      image: "assets/work-osan.jpg",
+      target: [
+        "홈페이지 오픈 이후 SNS와 유튜브·릴스로 브랜드 접점을 넓히고 싶은 팀",
+        "제품·서비스의 강점을 짧은 시간 안에 직관적인 시각 콘텐츠로 보여주고 싶은 기업"
+      ],
+      works: [
+        "브랜드 핵심 메시지 추출 및 채널별 콘텐츠 시리즈 기획",
+        "홍보 영상, 인터뷰, 숏폼(Reels/Shorts) 촬영·편집 및 모션그래픽 제작",
+        "인스타그램·블로그·뉴스레터용 브랜드 그래픽 템플릿 구축"
+      ],
+      deliverables: "콘텐츠 기획안 / 마스터 홍보 영상 & 숏폼 패키지 / SNS 비주얼 에셋 & 템플릿"
+    },
+    campaign: {
+      badge: "03 · SERVICE / DIGITAL CAMPAIGN",
+      title: "디지털 캠페인",
+      lead: "닿아야 할 사람에게 브랜드의 이야기가 정확히 도달하도록 전환형 랜딩 페이지와 캠페인 소재, 광고 운영 동선을 통합 설계합니다.",
+      image: "assets/work-smbexel.jpg",
+      target: [
+        "행사 참가자 모집, 신규 서비스 런칭, 입시·교육생 모집 등 명확한 전환 목표가 있는 조직",
+        "광고 유입부터 랜딩 페이지 설득, 문의 접수까지 끊김 없는 흐름이 필요한 브랜드"
+      ],
+      works: [
+        "캠페인 핵심 타깃 및 설득 메시지·오퍼 구조 설계",
+        "고전환 캠페인 전용 랜딩 페이지 디자인·구축 및 문의 폼 연동",
+        "메타·구글·국내 매체용 배너/영상 광고 소재 제작 및 성과 리포팅"
+      ],
+      deliverables: "캠페인 전략서 / 전환형 랜딩 페이지 / 매체별 광고 소재 세트 / 성과 요약 리포트"
+    },
+    ai: {
+      badge: "04 · SERVICE / AI CONTENT TRAINING",
+      title: "AI 실무 교육",
+      lead: "직접 만들며 배우는 실무형 AI 콘텐츠 제작 교육입니다. 생성형 AI로 이미지·영상을 제작하고 브랜드 품질 기준에 맞춰 검수하는 법을 다룹니다.",
+      image: "assets/work-ai.svg",
+      target: [
+        "홍보·마케팅·디자인 실무진의 AI 콘텐츠 제작 역량을 빠르게 끌어올리고 싶은 기업·기관",
+        "학생들이 현업 수준의 생성형 비주얼·영상 워크플로우를 실습하길 원하는 대학 학과"
+      ],
+      works: [
+        "조직의 실제 업무 과제에 맞춘 커스텀 AI 실습 커리큘럼 설계",
+        "프롬프트 설계부터 레퍼런스 일관성 유지, 이미지·영상 생성 및 편집 실습",
+        "AI 결과물을 그대로 쓰지 않고 사람이 브랜드 기준으로 다듬고 검수하는 실무 가이드"
+      ],
+      deliverables: "맞춤형 강의안·프롬프트북 / 참가자별 실습 산출물(이미지·영상) / 사내 AI 활용 체크리스트"
+    }
+  };
+
+  const CASES_DATA = {
+    osan: {
+      badge: "CASE 01 · 교육 · 웹 리뉴얼 (/work/osan-dcd)",
+      title: "오산대학교 디지털콘텐츠디자인과",
+      lead: "학과와 전공을 처음 접하는 수험생과 학부모가 커리큘럼, 학생 작업, 입학 정보를 한 흐름으로 살펴볼 수 있도록 전면 리뉴얼한 학과 공식 웹사이트입니다.",
+      image: "assets/work-osan.jpg",
+      request: "기존 학과 사이트의 분산된 공지와 텍스트 위주 구성에서 벗어나, 디지털 디자인 학과다운 시각적 완성도와 모바일 탐색 편의성을 동시에 확보해야 했습니다.",
+      approach: "입시생이 가장 궁금해하는 '전공 트랙 → 실제 학생 작품 → 졸업 후 진로 → 입학 안내' 순으로 투뎁스 탐색과 모바일 첫 화면을 재설계했습니다.",
+      result: "큰 작품 이미지와 명확한 타이포그래피 위계를 적용해 학과 정체성을 선명하게 전달하고, 학과 사무실이 직접 작품과 공지를 업데이트할 수 있는 구조로 인계했습니다.",
+      focus: ["학과와 전공 트랙 탐색 구조", "학생 포트폴리오 아카이브 갤러리", "모바일 입시·상담 바로가기 동선"]
+    },
+    smbexel: {
+      badge: "CASE 02 · 기업 · 웹 리뉴얼 (/work/sm-bexel)",
+      title: "SM 벡셀 (SM BEXEL) 공식 웹사이트",
+      lead: "기업 개요에서 배터리·모빌리티 사업 영역과 제품 기술 정보로 막힘없이 이어지도록 B2B 탐색 경험을 정립한 기업 웹사이트 리뉴얼 사례입니다.",
+      image: "assets/work-smbexel.jpg",
+      request: "다양한 배터리·자동차 부품 사업 라인업을 국내외 바이어와 파트너가 한눈에 이해하고 기술 문의로 연결할 수 있는 신뢰감 있는 기업 사이트가 필요했습니다.",
+      approach: "복잡한 제품군을 산업·용도 기준의 투뎁스 메뉴로 구조화하고, 다크 메탈릭 톤의 대형 제품 비주얼과 핵심 스펙 표를 결합해 기술 경쟁력을 부각했습니다.",
+      result: "PC와 모바일 어디서나 사업부별 핵심 역량과 카탈로그, B2B 제휴 문의로 2클릭 이내에 도달하는 직관적인 기업 디지털 플래그십을 구축했습니다.",
+      focus: ["B2B 사업 영역 및 기술 소개 위계", "제품군별 스펙·카탈로그 탐색 UX", "글로벌·국내 파트너 문의 동선"]
+    },
+    ccs: {
+      badge: "CASE 03 · 행사 · 웹 구축 (/work/shepherd-ccs-summit-2024)",
+      title: "Shepherd CCS Summit 2024",
+      lead: "글로벌 탄소포집·저장(CCS) 서밋의 행사 취지, 주요 연사 및 세션 프로그램, 현장 참가 안내를 한 흐름에 담은 국제 행사 공식 웹사이트입니다.",
+      image: "assets/work-ccs.svg",
+      request: "국내외 에너지·산업계 참가자들에게 행사의 권위와 핵심 일정을 명확히 전달하고, 현장에서도 모바일로 타임테이블을 즉시 확인할 수 있어야 했습니다.",
+      approach: "강렬한 타이포그래피 포스터 스타일의 첫 화면 아래 행사 개요 → 세션 타임테이블 → 연사 소개 → 오시는 길·참가 등록을 단일 몰입 흐름으로 배치했습니다.",
+      result: "빠른 일정 내 안정적인 다국어·반응형 웹 구축을 완료하여 사전 참가 안내부터 행사 당일 모바일 현장 가이드 역할까지 성공적으로 수행했습니다.",
+      focus: ["국제 서밋 키비주얼 & 타이포그래피", "모바일 친화적 세션 타임테이블", "참가 등록 및 행사장 안내 동선"]
+    },
+    aiworkshop: {
+      badge: "CASE 04 · AI 교육 · 실습 프로그램",
+      title: "생성형 AI 비주얼·영상 제작 실무 교육",
+      lead: "대학 학과 및 기관 홍보 담당자들이 직접 생성형 AI로 브랜드 이미지와 숏폼 영상을 기획·제작·검수하는 실습형 워크숍 프로그램입니다.",
+      image: "assets/work-ai.svg",
+      request: "단순 툴 기능 소개가 아니라, 실제 홍보·디자인 실무에 즉시 투입 가능한 고품질 비주얼 생성과 일관성 제어 노하우가 필요했습니다.",
+      approach: "다람미디어의 '사람 방향 결정 × AI 속도 × 사람 책임 검수' 3원칙을 바탕으로 기획→이미지 생성→영상화→편집 완주형 실습으로 구성했습니다.",
+      result: "참가자 전원이 자체 브랜드 포스터와 숏폼 영상을 직접 완성하고, 조직 내 AI 콘텐츠 활용 가이드라인을 수립했습니다.",
+      focus: ["실무 과제 기반 프롬프트 엔지니어링", "브랜드 톤앤매너 일관성 제어", "저작권·품질 검수 체크리스트"]
+    },
+    brandcampaign: {
+      badge: "CASE 05 · 콘텐츠 · 디지털 캠페인",
+      title: "브랜드 런칭 웹 & 숏폼 통합 캠페인",
+      lead: "웹사이트 리뉴얼과 동시에 숏폼 영상 시리즈 및 전환형 캠페인 랜딩을 연동해 초기 인지도와 상담 전환을 함께 끌어올린 프로젝트입니다.",
+      image: "assets/studio-hero.jpg",
+      request: "웹사이트만 단독으로 오픈할 때 발생하는 초기 유입 부족을 해결하고, SNS 콘텐츠와 홈페이지 문의 전환을 하나로 묶어야 했습니다.",
+      approach: "웹사이트의 핵심 카피와 비주얼 모티프를 15초·30초 숏폼 시리즈로 변주하고, 유입 고객 전용 캠페인 랜딩 페이지를 구축했습니다.",
+      result: "일관된 브랜드 인상과 명확한 CTA 배치로 캠페인 기간 동안 유의미한 프로젝트 상담 전환 흐름을 확보했습니다.",
+      focus: ["웹·SNS 원소스 멀티유즈 설계", "숏폼 후킹 및 브랜드 스토리텔링", "간결한 1분 문의 전환 폼 UX"]
+    },
+    edupack: {
+      badge: "CASE 06 · 교육 · UI/UX 설계",
+      title: "교육기관 입시·홍보 모바일 퍼스트 리뉴얼",
+      lead: "수험생의 85% 이상이 접속하는 모바일 환경을 최우선으로 고려해 첫 화면 가독성과 입학 상담 접근성을 혁신한 교육 웹 프로젝트입니다.",
+      image: "assets/work-osan.jpg",
+      request: "PC 기준으로만 제작되어 모바일에서 글씨가 깨지고 입학 요강을 찾기 어려웠던 기존 교육기관 사이트의 이탈률을 낮춰야 했습니다.",
+      approach: "390px 모바일 화면 기준으로 큰 타이포그래피와 카드형 전공 요약을 우선 설계한 뒤 1440px 데스크톱 와이드 레이아웃으로 확장했습니다.",
+      result: "모바일 체류 시간과 입학 안내 페이지 도달 동선이 대폭 개선되었으며 학사 일정에 맞춘 신속한 배너·공지 운영이 가능해졌습니다.",
+      focus: ["모바일 390px 퍼스트 타이포 스케일", "2뎁스 직관적 학사·입시 메뉴", "상단·하단 상시 상담 경로 배치"]
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     1. ESCAPE.CAFE CHARACTER-SCATTER ENGINE (.js-anim-big-title)
+     ------------------------------------------------------------------------ */
+  function initCharacterScatter() {
+    const bigTitles = document.querySelectorAll(".js-anim-big-title");
+
+    bigTitles.forEach((titleEl) => {
+      if (titleEl.dataset.splitDone === "1") return;
+      titleEl.dataset.splitDone = "1";
+
+      // Split each child line (or direct text) into .word > .char spans
+      const lineDivs = titleEl.children.length > 0
+        ? Array.from(titleEl.children)
+        : [titleEl];
+
+      let globalWordIdx = 0;
+      const allChars = [];
+
+      lineDivs.forEach((lineNode) => {
+        const rawText = lineNode.textContent || "";
+        const extraClass = lineNode !== titleEl ? lineNode.className : "";
+        const words = rawText.trim().split(/\s+/);
+        lineNode.innerHTML = "";
+        if (extraClass && lineNode !== titleEl) lineNode.className = extraClass;
+
+        words.forEach((wordStr, wIdx) => {
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "word";
+          const currentWordIndex = globalWordIdx++;
+
+          Array.from(wordStr).forEach((ch, cIdx) => {
+            const charSpan = document.createElement("span");
+            charSpan.className = "char";
+            charSpan.textContent = ch;
+
+            // Exact escape.cafe scatter formula:
+            // Every 3rd char gets xPercent ±50%, alternating words get yPercent ±70%
+            let initX = 0;
+            let initY = 0;
+            if ((cIdx + currentWordIndex) % 3 === 0) {
+              initX = (cIdx % 2 === 0) ? 52 : -52;
+            } else {
+              initY = (currentWordIndex % 2 === 0) ? -72 : 72;
+            }
+            const delaySec = (0.08 + ((cIdx * 0.07 + currentWordIndex * 0.11) % 0.48)).toFixed(3);
+
+            charSpan.style.transform = `translate3d(${initX}%, ${initY}%, 0)`;
+            charSpan.style.opacity = "0";
+            charSpan.dataset.delay = delaySec;
+            wordSpan.appendChild(charSpan);
+            allChars.push(charSpan);
+          });
+
+          lineNode.appendChild(wordSpan);
+          if (wIdx < words.length - 1) {
+            lineNode.appendChild(document.createTextNode(" "));
+          }
+        });
+      });
+
+      const triggerReveal = () => {
+        if (titleEl.dataset.revealed === "1") return;
+        titleEl.dataset.revealed = "1";
+        requestAnimationFrame(() => {
+          allChars.forEach((c) => {
+            const d = c.dataset.delay || "0.1";
+            c.style.transition = `transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) ${d}s, opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${d}s`;
+            c.style.transform = "translate3d(0%, 0%, 0)";
+            c.style.opacity = "1";
+          });
+        });
+      };
+
+      if (titleEl.dataset.immediate === "true") {
+        setTimeout(triggerReveal, 160);
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerReveal();
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.18 });
+        io.observe(titleEl);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. LINE-BY-LINE & FADE-IN REVEAL OBSERVERS (.js-anim-lines, .js-anim-in)
+     ------------------------------------------------------------------------ */
+  function initRevealObservers() {
+    const targets = document.querySelectorAll(".js-anim-lines, .js-anim-in");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    targets.forEach((el) => io.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. SCROLL-LINKED MOTION ENGINE
+        - escape.cafe Hero Image Y-Parallax + Pinned Scale(1.3 -> 1.0) Knockout CTA
+        - escape.cafe Manifest Center Photo (--yPercent: -1 -> 1)
+        - VINYL X 13-Card Multi-Speed Parallax Field
+        - Smart Header Dark / Light Surface Detection
+     ------------------------------------------------------------------------ */
+  function initScrollMotion() {
+    const header = document.getElementById("siteHeader");
+    const heroSection = document.getElementById("heroSection");
+    const heroParallaxImg = document.getElementById("heroParallaxImg");
+    const heroBtnPin = document.getElementById("heroBtnPin");
+    const manifestFrame = document.querySelector(".js-manifest-parallax");
+    const manifestInner = document.getElementById("manifestPhotoInner");
+    const parallaxField = document.getElementById("parallaxField");
+    const parallaxCards = document.querySelectorAll(".p-card[data-speed]");
+    const themedSections = document.querySelectorAll("[data-theme]");
+
+    let ticking = false;
+
+    function updateOnScroll() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+
+      // A. Header Scrolled & Dynamic Surface Theme
+      if (header) {
+        header.classList.toggle("is-scrolled", scrollY > 36);
+        let activeTheme = "dark";
+        const probeY = 48;
+        themedSections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeTheme = sec.dataset.theme || "dark";
+          }
+        });
+        header.classList.toggle("is-light-surface", activeTheme === "light");
+        header.classList.toggle("is-dark-surface", activeTheme !== "light");
+      }
+
+      // B. escape.cafe Hero Background Image Y-Parallax (0% -> 19.5%) & CTA Scale Scrub (1.3 -> 1.0)
+      if (heroSection && heroParallaxImg) {
+        const heroH = heroSection.offsetHeight || vh * 1.7;
+        const progress = Math.max(0, Math.min(1, scrollY / heroH));
+        const yPct = (progress * 19.5).toFixed(2);
+        heroParallaxImg.style.transform = `translate3d(0, ${yPct}%, 0) scale(1.22)`;
+      }
+
+      if (heroBtnPin && vw > 1080) {
+        // Scrub scale 1.3 -> 1.0 and upward pin-offset 110px -> 0px over first 480px of scroll
+        const pinRange = 480;
+        const p = Math.max(0, Math.min(1, scrollY / pinRange));
+        const scale = (1.3 - 0.3 * p).toFixed(3);
+        const offsetY = ((1 - p) * 96).toFixed(1);
+        heroBtnPin.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
+      } else if (heroBtnPin) {
+        heroBtnPin.style.transform = "none";
+      }
+
+      // C. escape.cafe Manifest Center Photo Inner Parallax (--yPercent: -1 -> 1)
+      if (manifestFrame && manifestInner) {
+        const rect = manifestFrame.getBoundingClientRect();
+        const total = vh + rect.height;
+        const passed = vh - rect.top;
+        const norm = Math.max(0, Math.min(1, passed / total));
+        const yPercent = (norm * 2 - 1).toFixed(3);
+        manifestInner.style.setProperty("--yPercent", yPercent);
+      }
+
+      // D. VINYL X 13-Card Scattered Parallax Gallery
+      if (parallaxField && vw > 680) {
+        const fieldRect = parallaxField.getBoundingClientRect();
+        if (fieldRect.bottom > -200 && fieldRect.top < vh + 200) {
+          const centerOffset = (vh * 0.5) - (fieldRect.top + fieldRect.height * 0.5);
+          parallaxCards.forEach((card) => {
+            const speed = parseFloat(card.dataset.speed || "0");
+            const yMove = (centerOffset * speed).toFixed(1);
+            card.style.transform = `translate3d(0, ${yMove}px, 0)`;
+          });
+        }
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateOnScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener("resize", updateOnScroll);
+    updateOnScroll();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. CUSTOM DIFFERENCE CURSOR + FLOATING PROJECT PREVIEW
+     ------------------------------------------------------------------------ */
+  function initCursorAndPreview() {
+    const cursor = document.getElementById("cursorDot");
+    const preview = document.getElementById("projectHoverPreview");
+    const previewImg = document.getElementById("projectHoverImg");
+    if (!cursor) return;
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let curX = mouseX;
+    let curY = mouseY;
+    let prevX = mouseX;
+    let prevY = mouseY;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }, { passive: true });
+
+    function tickCursor() {
+      curX += (mouseX - curX) * 0.2;
+      curY += (mouseY - curY) * 0.2;
+      cursor.style.left = `${curX}px`;
+      cursor.style.top = `${curY}px`;
+
+      if (preview && preview.classList.contains("is-visible")) {
+        prevX += (mouseX + 190 - prevX) * 0.14;
+        prevY += (mouseY - 20 - prevY) * 0.14;
+        preview.style.left = `${prevX}px`;
+        preview.style.top = `${prevY}px`;
+      }
+      requestAnimationFrame(tickCursor);
+    }
+    requestAnimationFrame(tickCursor);
+
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        const mode = el.dataset.cursor;
+        cursor.classList.toggle("is-larger", mode === "larger");
+        cursor.classList.toggle("is-title", mode === "title");
+      });
+      el.addEventListener("mouseleave", () => {
+        cursor.classList.remove("is-larger", "is-title");
+      });
+    });
+
+    document.querySelectorAll(".project-row[data-preview]").forEach((row) => {
+      row.addEventListener("mouseenter", () => {
+        if (window.innerWidth <= 900 || !preview || !previewImg) return;
+        previewImg.src = row.dataset.preview;
+        preview.classList.add("is-visible");
+      });
+      row.addEventListener("mouseleave", () => {
+        if (preview) preview.classList.remove("is-visible");
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. 2-DEPTH GNB MEGA-MENU & FULL-SCREEN OVERLAY MENU
+     ------------------------------------------------------------------------ */
+  function initNavigation() {
+    const header = document.getElementById("siteHeader");
+    const desktopGnb = document.getElementById("desktopGnb");
+    const panel = document.getElementById("gnb2DepthPanel");
+    const gnbItems = document.querySelectorAll(".gnb-item[data-gnb-col]");
+    const gnbCols = document.querySelectorAll(".gnb-col[data-col]");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const menuOverlay = document.getElementById("menuOverlay");
+
+    let closeTimer = null;
+
+    function open2Depth(colKey) {
+      if (!panel || !header || menuOverlay?.classList.contains("active")) return;
+      clearTimeout(closeTimer);
+      panel.classList.add("is-open");
+      header.classList.add("has-2depth-open");
+      gnbItems.forEach((item) => item.classList.toggle("is-active", item.dataset.gnbCol === colKey));
+      gnbCols.forEach((col) => col.classList.toggle("is-highlighted", col.dataset.col === colKey));
+    }
+
+    function scheduleClose2Depth() {
+      closeTimer = setTimeout(() => {
+        panel?.classList.remove("is-open");
+        header?.classList.remove("has-2depth-open");
+        gnbItems.forEach((item) => item.classList.remove("is-active"));
+        gnbCols.forEach((col) => col.classList.remove("is-highlighted"));
+      }, 140);
+    }
+
+    gnbItems.forEach((item) => {
+      item.addEventListener("mouseenter", () => open2Depth(item.dataset.gnbCol));
+    });
+    desktopGnb?.addEventListener("mouseleave", scheduleClose2Depth);
+    panel?.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+    panel?.addEventListener("mouseleave", scheduleClose2Depth);
+    panel?.querySelectorAll("a, button").forEach((el) => {
+      el.addEventListener("click", () => {
+        panel.classList.remove("is-open");
+        header?.classList.remove("has-2depth-open");
+      });
+    });
+
+    function toggleOverlay(forceState) {
+      if (!menuOverlay || !menuToggleBtn) return;
+      const next = typeof forceState === "boolean" ? forceState : !menuOverlay.classList.contains("active");
+      panel?.classList.remove("is-open");
+      header?.classList.remove("has-2depth-open");
+      menuOverlay.classList.toggle("active", next);
+      menuOverlay.setAttribute("aria-hidden", String(!next));
+      menuToggleBtn.textContent = next ? "CLOSE" : "MENU";
+      menuToggleBtn.setAttribute("aria-expanded", String(next));
+      document.body.classList.toggle("no-scroll", next);
+    }
+
+    menuToggleBtn?.addEventListener("click", () => toggleOverlay());
+    document.querySelectorAll(".js-overlay-link").forEach((link) => {
+      link.addEventListener("click", () => toggleOverlay(false));
+    });
+
+    document.getElementById("scrollTopBtn")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. SELECTED WORKS FILTER TABS
+     ------------------------------------------------------------------------ */
+  function initProjectFilter() {
+    const tabs = document.querySelectorAll(".filter-tab[data-filter]");
+    const rows = document.querySelectorAll(".project-row[data-category]");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => t.classList.toggle("active", t === tab));
+        rows.forEach((row) => {
+          const match = filter === "all" || row.dataset.category === filter;
+          row.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. RIGHT SLIDE-OVER DRAWER (Services, Case Studies, Project Inquiry)
+     ------------------------------------------------------------------------ */
+  function initDrawers() {
+    const backdrop = document.getElementById("drawerBackdrop");
+    const drawer = document.getElementById("slideDrawer");
+    const badgeEl = document.getElementById("drawerBadge");
+    const bodyEl = document.getElementById("drawerBody");
+    const closeBtn = document.getElementById("drawerCloseBtn");
+
+    function openDrawer(badgeText, htmlContent) {
+      if (!drawer || !backdrop || !bodyEl || !badgeEl) return;
+      badgeEl.textContent = badgeText;
+      bodyEl.innerHTML = htmlContent;
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+
+      // Re-bind internal inquiry button if present
+      bodyEl.querySelectorAll(".js-drawer-to-inquiry").forEach((btn) => {
+        btn.addEventListener("click", () => openInquiryDrawer(btn.dataset.preselect || ""));
+      });
+
+      const form = bodyEl.querySelector("#daramInquiryForm");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = form.querySelector("[name='clientName']")?.value || "고객";
+          bodyEl.innerHTML = `
+            <div class="inquiry-thanks">
+              <h4>문의가 접수되었습니다.</h4>
+              <p style="margin-bottom:20px;color:rgba(255,255,255,0.84);">
+                <strong>${name}</strong>님, 남겨주신 프로젝트 기본 정보를 확인했습니다.<br/>
+                안상일 대표가 직접 검토 후 남겨주신 이메일로 1영업일 이내에 답변을 드립니다.
+              </p>
+              <button type="button" class="btn-lime" id="thanksCloseBtn">홈으로 돌아가기 ↗</button>
+            </div>
+          `;
+          bodyEl.querySelector("#thanksCloseBtn")?.addEventListener("click", closeDrawer);
+        });
+      }
+    }
+
+    function closeDrawer() {
+      backdrop?.classList.remove("is-open");
+      drawer?.classList.remove("is-open");
+      drawer?.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+    }
+
+    function openServiceDrawer(serviceId) {
+      const s = SERVICES_DATA[serviceId];
+      if (!s) return;
+      openDrawer(s.badge, `
+        <h3>${s.title}</h3>
+        <p class="drawer-lead">${s.lead}</p>
+        <div class="drawer-hero-img"><img src="${s.image}" alt="${s.title}" /></div>
+        <div class="drawer-block">
+          <h4>WHO IT'S FOR · 이런 분께 맞습니다</h4>
+          <ul class="drawer-list">${s.target.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="drawer-block">
+          <h4>WHAT WE DO · 어떤 일을 하나요?</h4>
+          <ul class="drawer-list">${s.works.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="drawer-block">
+          <h4>DELIVERABLES · 받게 되는 결과물</h4>
+          <p>${s.deliverables}</p>
+        </div>
+        <div style="margin-top:28px;">
+          <button type="button" class="btn-lime js-drawer-to-inquiry" data-preselect="${s.title}">
+            ${s.title} 문의하기 ↗
+          </button>
+        </div>
+      `);
+    }
+
+    function openCaseDrawer(caseId) {
+      const c = CASES_DATA[caseId];
+      if (!c) return;
+      openDrawer(c.badge, `
+        <h3>${c.title}</h3>
+        <p class="drawer-lead">${c.lead}</p>
+        <div class="drawer-hero-img"><img src="${c.image}" alt="${c.title}" /></div>
+        <div class="drawer-block">
+          <h4>01 · REQUEST (요청 과제)</h4>
+          <p>${c.request}</p>
+        </div>
+        <div class="drawer-block">
+          <h4>02 · APPROACH (다람미디어의 접근)</h4>
+          <p>${c.approach}</p>
+        </div>
+        <div class="drawer-block">
+          <h4>03 · RESULT (결과 및 인계)</h4>
+          <p>${c.result}</p>
+        </div>
+        <div class="drawer-block">
+          <h4>DESIGN FOCUS · 웹사이트에서 살펴볼 내용</h4>
+          <ul class="drawer-list">${c.focus.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div style="margin-top:28px;">
+          <button type="button" class="btn-lime js-drawer-to-inquiry" data-preselect="웹 디자인·구축">
+            비슷한 프로젝트 문의하기 ↗
+          </button>
+        </div>
+      `);
+    }
+
+    function openInquiryDrawer(preselectService = "") {
+      openDrawer("04 · CONTACT / 프로젝트 문의", `
+        <h3>프로젝트 문의</h3>
+        <p class="drawer-lead">어떤 프로젝트를 준비하고 계신가요? 지금 정해진 내용부터 편하게 알려 주세요. (* 표시 항목은 필수입니다.)</p>
+        <form class="inquiry-form" id="daramInquiryForm">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label>이름·담당자 *</label>
+              <input type="text" name="clientName" required placeholder="홍길동 팀장" />
+            </div>
+            <div class="form-field">
+              <label>기관·회사명</label>
+              <input type="text" name="company" placeholder="다람대학교 / (주)다람" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label>이메일 *</label>
+              <input type="email" name="email" required placeholder="name@company.co.kr" />
+            </div>
+            <div class="form-field">
+              <label>필요한 서비스 *</label>
+              <select name="service" required>
+                <option value="웹 디자인·구축" ${preselectService === "웹 디자인·구축" ? "selected" : ""}>웹 디자인·구축 (신규/리뉴얼)</option>
+                <option value="브랜드 콘텐츠" ${preselectService === "브랜드 콘텐츠" ? "selected" : ""}>브랜드 콘텐츠 (영상·숏폼·SNS)</option>
+                <option value="디지털 캠페인" ${preselectService === "디지털 캠페인" ? "selected" : ""}>디지털 캠페인 (랜딩·광고 운영)</option>
+                <option value="AI 실무 교육" ${preselectService === "AI 실무 교육" ? "selected" : ""}>AI 실무 교육 (생성형 제작 실습)</option>
+                <option value="통합 패키지">웹 + 콘텐츠 통합 설계</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label>예상 일정</label>
+              <input type="text" name="timeline" placeholder="예: 2개월 내 오픈 희망" />
+            </div>
+            <div class="form-field">
+              <label>예산 범위</label>
+              <input type="text" name="budget" placeholder="예: 1,000만 ~ 3,000만 원" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>문의 / 요청 내용 *</label>
+            <textarea name="message" rows="4" required placeholder="사이트나 콘텐츠의 목적, 참고 링크, 현재 고민하고 계신 점을 자유롭게 적어 주세요."></textarea>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.75);cursor:pointer;">
+            <input type="checkbox" required checked /> 개인정보 수집·이용에 동의합니다. *
+          </label>
+          <div style="margin-top:8px;">
+            <button type="submit" class="btn-lime" style="width:100%;justify-content:center;font-size:16px;">
+              문의 보내기 ↗
+            </button>
+          </div>
+        </form>
+      `);
+    }
+
+    document.querySelectorAll(".js-open-service").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openServiceDrawer(el.dataset.serviceId);
+      });
+    });
+
+    document.querySelectorAll(".js-open-case").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openCaseDrawer(el.dataset.caseId);
+      });
+    });
+
+    document.querySelectorAll(".js-open-inquiry").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openInquiryDrawer();
+      });
+    });
+
+    closeBtn?.addEventListener("click", closeDrawer);
+    backdrop?.addEventListener("click", closeDrawer);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. KO / EN INSTANT LANGUAGE TOGGLE
+     ------------------------------------------------------------------------ */
+  function initLangSwitch() {
+    const btn = document.getElementById("langSwitchBtn");
+    if (!btn) return;
+    let isEn = false;
+
+    const dict = {
+      galleryTitle: {
+        ko: "브랜드의 진심이 웹과 디자인을 통해<br/>사람들에게 온전히 닿도록 만듭니다.",
+        en: "We craft digital screens where your brand's<br/>true story reaches the right people."
+      },
+      galleryDesc: {
+        ko: "다람미디어는 웹 기획과 디자인을 중심으로 브랜드 콘텐츠, 디지털 캠페인, AI 실무 교육을 한 흐름으로 설계하는 스튜디오입니다. 교육기관, B2B 기업, 국제 행사까지 각 방문자가 무엇을 찾고 어디로 이동해야 하는지 명확하게 정리합니다.",
+        en: "DARAM MEDIA designs responsive websites, brand films, performance campaigns, and hands-on AI workshops in one connected flow — verified directly on real desktop and mobile screens."
+      }
+    };
+
+    btn.addEventListener("click", () => {
+      isEn = !isEn;
+      btn.textContent = isEn ? "EN / KO" : "KO / EN";
+      Object.entries(dict).forEach(([key, val]) => {
+        const node = document.querySelector(`[data-i18n="${key}"]`);
+        if (node) node.innerHTML = isEn ? val.en : val.ko;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     BOOT
+     ------------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", () => {
+    initCharacterScatter();
+    initRevealObservers();
+    initScrollMotion();
+    initCursorAndPreview();
+    initNavigation();
+    initProjectFilter();
+    initDrawers();
+    initLangSwitch();
+  });
+})();

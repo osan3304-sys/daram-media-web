@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#111111"/>
+  <g stroke="#262626" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+  <circle cx="350" cy="240" r="88" fill="#A3F552"/>
+  <circle cx="510" cy="240" r="88" fill="#A3F552"/>
+  <circle cx="364" cy="226" r="88" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="524" cy="226" r="88" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="52" y="80" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#A3F552">DARAM MEDIA · HANDS-ON AI LAB</text>
+  <text x="52" y="424" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">Human Direction × AI Speed</text>
+  <text x="52" y="458" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#A0A0A0">GENERATIVE VISUAL &amp; VIDEO PRODUCTION TRAINING</text>
+</svg>
