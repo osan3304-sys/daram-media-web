@@ -1079,30 +1079,30 @@ img {
   letter-spacing: -0.02em;
 }
 
-/* Row 2: 12-Col Asymmetric Photo (col 4..7) + Right Giant Word + Bottom-Right Copy & Black CTA */
+/* Row 2: Left Large Landscape Visual (col 1..8) + Right SPEED & Copy/CTA (col 8..13) */
 .escape-manifest__row2 {
   position: relative;
-  margin-top: 28px;
+  margin-top: clamp(36px, 4.5vw, 64px);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: 20px;
-  align-items: end;
+  column-gap: clamp(32px, 4.2vw, 68px);
+  align-items: stretch;
 }
 
 .manifest-photo-frame {
-  grid-column: 4 / 7;
-  aspect-ratio: 311 / 364;
+  grid-column: 1 / 8;
+  aspect-ratio: 16 / 10;
   border-radius: 6px;
   overflow: hidden;
   position: relative;
-  background: #151515;
+  background: #0d2116;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
 }
 
 .manifest-photo-inner {
   width: 100%;
   height: 100%;
-  transform: translateY(calc(11% * var(--yPercent, 0))) scale(1.22);
+  transform: translateY(calc(6% * var(--yPercent, 0))) scale(1.12);
   will-change: transform;
 }
 
@@ -1110,22 +1110,30 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.manifest-right-col {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 6px 0;
 }
 
 .manifest-word-right {
-  position: absolute;
-  top: 0;
-  right: 0;
-  transform: translateY(-52%);
-  text-align: right;
-  pointer-events: none;
+  position: relative;
+  top: auto;
+  right: auto;
+  transform: none;
+  text-align: left;
+  pointer-events: auto;
 }
 
 .manifest-cta-box {
-  grid-column: 8 / 13;
-  align-self: end;
-  padding-top: 110px;
-  max-width: 440px;
+  padding-top: 32px;
+  max-width: 460px;
 }
 
 .manifest-cta-copy {
@@ -2195,17 +2203,18 @@ img {
     gap: 32px;
   }
   .manifest-photo-frame,
+  .manifest-right-col,
   .manifest-cta-box {
     grid-column: 1 / -1;
     padding-top: 0;
   }
   .manifest-photo-frame {
-    max-width: 360px;
+    max-width: 100%;
   }
   .manifest-word-right {
     position: relative;
     transform: none;
-    margin-top: 20px;
+    margin-top: 12px;
   }
   .menu-overlay-grid {
     grid-template-columns: 1fr;
