@@ -744,22 +744,29 @@ img {
   margin-top: 0.08em;
 }
 
-/* Row 2: Right Column Description + Scroll-Pinned Scale-Scrubbed Knockout CTA (col 8..13) */
+/* Row 2: Left-Aligned Korean Statement (col 1..10, aligned with Headline & CTA) */
 .escape-hero__aside {
-  grid-column: 8 / 13;
-  margin-top: calc(28vh - 30px);
+  grid-column: 1 / 10;
+  margin-top: 20vh;
   position: relative;
-  min-height: 300px;
+  text-align: left;
+  max-width: 720px;
 }
 
 .escape-hero__desc {
-  font-family: var(--font-sans);
-  font-size: clamp(19px, 1.75vw, 25px);
+  font-family: var(--font-suit);
+  font-size: clamp(20px, 2vw, 28px);
   font-weight: 700;
-  line-height: 1.36;
-  letter-spacing: -0.025em;
+  line-height: 1.48;
+  letter-spacing: -0.03em;
   color: var(--color-bg-offwhite);
-  margin-bottom: 28px;
+  margin-bottom: 0;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.escape-hero__desc .line-mask {
+  white-space: nowrap;
 }
 
 .escape-hero__subdesc {
@@ -2204,6 +2211,9 @@ img {
   }
   .escape-hero__tagline {
     font-size: clamp(32px, 8.8vw, 46px);
+  }
+  .escape-hero__desc .line-mask {
+    white-space: normal;
   }
   .manifest-giant-word {
     font-size: 23vw;
