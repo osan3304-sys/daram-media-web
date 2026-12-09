@@ -279,6 +279,46 @@
           }
         });
       }
+
+      // Hero Bottom 4 Cards (.escape-hero__push):
+      // 1. Staggered upward rise-in when scrolled into view
+      // 2. Continuous scroll-linked upward lift matching the hero parallax rhythm
+      const heroPush = document.querySelector(".escape-hero__push");
+      const heroPushCards = document.querySelectorAll(".escape-hero__push .escape-block");
+
+      if (heroPush && heroPushCards.length > 0) {
+        window.gsap.fromTo(
+          heroPushCards,
+          { y: 88, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.95,
+            ease: "expo.out",
+            stagger: 0.1,
+            scrollTrigger: {
+              trigger: heroPush,
+              start: "top 90%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+
+        window.gsap.fromTo(
+          heroPush,
+          { y: 24 },
+          {
+            y: -64,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroPush,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.7
+            }
+          }
+        );
+      }
     }
   }
 
