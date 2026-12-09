@@ -323,8 +323,8 @@
         if (fieldRect.bottom > -200 && fieldRect.top < vh + 200) {
           const centerOffset = (vh * 0.5) - (fieldRect.top + fieldRect.height * 0.5);
           parallaxCards.forEach((card) => {
-            const speed = parseFloat(card.dataset.speed || "0");
-            const yMove = (centerOffset * speed).toFixed(1);
+            const speed = parseFloat(card.dataset.speed || "0") * 0.42;
+            const yMove = Math.max(-90, Math.min(90, centerOffset * speed)).toFixed(1);
             card.style.transform = `translate3d(0, ${yMove}px, 0)`;
           });
         }
@@ -456,14 +456,20 @@
       header?.classList.remove("has-2depth-open");
       menuOverlay.classList.toggle("active", next);
       menuOverlay.setAttribute("aria-hidden", String(!next));
-      menuToggleBtn.textContent = next ? "CLOSE" : "MENU";
+      menuToggleBtn.classList.toggle("is-open", next);
       menuToggleBtn.setAttribute("aria-expanded", String(next));
+      menuToggleBtn.setAttribute("aria-label", next ? "메뉴 닫기" : "메뉴 열기");
       document.body.classList.toggle("no-scroll", next);
     }
 
     menuToggleBtn?.addEventListener("click", () => toggleOverlay());
     document.querySelectorAll(".js-overlay-link").forEach((link) => {
       link.addEventListener("click", () => toggleOverlay(false));
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menuOverlay?.classList.contains("active")) {
+        toggleOverlay(false);
+      }
     });
 
     document.getElementById("scrollTopBtn")?.addEventListener("click", () => {
