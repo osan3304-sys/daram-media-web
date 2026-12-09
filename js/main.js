@@ -197,7 +197,10 @@
 
           lineNode.appendChild(wordSpan);
           if (wIdx < words.length - 1) {
-            lineNode.appendChild(document.createTextNode(" "));
+            const spaceSpan = document.createElement("span");
+            spaceSpan.className = "word-space";
+            spaceSpan.innerHTML = "&nbsp;";
+            lineNode.appendChild(spaceSpan);
           }
         });
       });
