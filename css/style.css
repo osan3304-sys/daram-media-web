@@ -785,6 +785,10 @@ img {
   white-space: nowrap;
 }
 
+#heroDescLines .line-inner {
+  transition: none;
+}
+
 .escape-hero__subdesc {
   font-size: 15.5px;
   font-weight: 400;

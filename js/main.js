@@ -314,6 +314,48 @@
         });
       }
 
+      // Hero Lower-Right Korean Statement (.escape-hero__aside):
+      // Calm staggered line rise-up + gentle continuous scroll parallax glide
+      const heroAside = document.querySelector(".escape-hero__aside");
+      const heroDescLines = document.querySelectorAll("#heroDescLines .line-inner");
+
+      if (heroAside && heroDescLines.length > 0) {
+        const descParent = document.getElementById("heroDescLines");
+        if (descParent) descParent.classList.add("is-revealed");
+
+        window.gsap.fromTo(
+          heroDescLines,
+          { yPercent: 55, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 1.45,
+            ease: "power2.out",
+            stagger: 0.22,
+            scrollTrigger: {
+              trigger: heroAside,
+              start: "top 88%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+
+        window.gsap.fromTo(
+          heroAside,
+          { y: 36 },
+          {
+            y: -48,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroAside,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.8
+            }
+          }
+        );
+      }
+
       // Hero Bottom 4 Cards (.escape-hero__push):
       // 1. Slow, calm staggered upward rise-in when scrolled into view
       // 2. Gentle scroll-linked upward lift matching the hero parallax rhythm
