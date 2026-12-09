@@ -159,6 +159,40 @@
       if (titleEl.dataset.splitDone === "1") return;
       titleEl.dataset.splitDone = "1";
 
+      // Calm editorial line-by-line fade-up motion for the main Hero headline
+      if (titleEl.classList.contains("escape-hero__tagline")) {
+        const lines = Array.from(titleEl.children);
+        const ctaSlot = document.getElementById("heroPinSlot");
+        if (hasGSAP && lines.length > 0) {
+          window.gsap.fromTo(
+            lines,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 1.05,
+              ease: "power3.out",
+              stagger: 0.14,
+              delay: 0.15
+            }
+          );
+          if (ctaSlot) {
+            window.gsap.fromTo(
+              ctaSlot,
+              { y: 18, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.9,
+                ease: "power3.out",
+                delay: 0.58
+              }
+            );
+          }
+        }
+        return;
+      }
+
       let allChars = [];
 
       if (hasSplitting) {
@@ -269,13 +303,13 @@
 
       if (heroSection && heroTitle) {
         window.gsap.to(heroTitle, {
-          yPercent: -34,
+          yPercent: -22,
           ease: "none",
           scrollTrigger: {
             trigger: heroSection,
             start: "top top",
             end: "bottom top",
-            scrub: 0.6
+            scrub: 1.0
           }
         });
       }
