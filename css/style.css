@@ -1062,19 +1062,19 @@ img {
   padding-bottom: 10px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .manifest-steps li {
   display: grid;
-  grid-template-columns: 38px 1fr;
+  grid-template-columns: 44px 1fr;
   align-items: baseline;
   gap: 10px;
   font-family: var(--font-condensed);
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .manifest-steps li .step-no {
@@ -1084,7 +1084,7 @@ img {
 
 .manifest-steps li .step-kor {
   font-family: var(--font-suit);
-  font-size: clamp(15px, 1.15vw, 17.5px);
+  font-size: clamp(18px, 1.38vw, 21px);
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--color-text-dark);
