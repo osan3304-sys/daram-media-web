@@ -310,7 +310,7 @@
         heroBtnPin.style.transform = "none";
       }
 
-      // C. escape.cafe Manifest Center Photo Inner Parallax (--yPercent: -1 -> 1)
+      // C. escape.cafe Manifest & Subpage About-Intro Inner Photo Parallax (--yPercent: -1 -> 1)
       if (manifestFrame && manifestInner) {
         const rect = manifestFrame.getBoundingClientRect();
         const total = vh + rect.height;
@@ -319,6 +319,16 @@
         const yPercent = (norm * 2 - 1).toFixed(3);
         manifestInner.style.setProperty("--yPercent", yPercent);
       }
+
+      document.querySelectorAll(".js-parallax-in").forEach((box) => {
+        const inner = box.querySelector(".parallax-img-inner");
+        if (!inner) return;
+        const rect = box.getBoundingClientRect();
+        const total = vh + rect.height;
+        const passed = vh - rect.top;
+        const norm = Math.max(0, Math.min(1, passed / total));
+        inner.style.setProperty("--yPercent", (norm * 2 - 1).toFixed(3));
+      });
 
       // D. VINYL X 13-Card Scattered Parallax Gallery
       if (parallaxField && vw > 680) {
@@ -494,6 +504,10 @@
         rows.forEach((row) => {
           const match = filter === "all" || row.dataset.category === filter;
           row.classList.toggle("is-hidden", !match);
+        });
+        document.querySelectorAll(".sub-work-card[data-category]").forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
         });
       });
     });
@@ -734,5 +748,37 @@
     initProjectFilter();
     initDrawers();
     initLangSwitch();
+
+    // Standalone Contact Page Form Handler (contact.html)
+    const pageForm = document.getElementById("daramContactPageForm");
+    if (pageForm) {
+      const params = new URLSearchParams(window.location.search);
+      const svcParam = params.get("service");
+      if (svcParam) {
+        const sel = pageForm.querySelector("[name='service']");
+        if (sel) {
+          Array.from(sel.options).forEach((opt) => {
+            if (opt.value.includes(svcParam)) opt.selected = true;
+          });
+        }
+      }
+      pageForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = pageForm.querySelector("[name='clientName']")?.value || "고객";
+        pageForm.innerHTML = `
+          <div class="inquiry-thanks" style="background:#111;color:#fff;padding:48px 32px;border-radius:14px;">
+            <h4 style="color:#a3f552;font-size:30px;margin-bottom:14px;">문의가 접수되었습니다.</h4>
+            <p style="margin-bottom:24px;color:rgba(255,255,255,0.84);line-height:1.65;">
+              <strong>${name}</strong>님, 남겨주신 프로젝트 기본 정보를 확인했습니다.<br/>
+              안상일 대표가 직접 검토한 뒤 남겨주신 이메일로 1영업일 이내에 회신드리겠습니다.
+            </p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <a href="index.html" class="btn-lime">홈으로 돌아가기 ↗</a>
+              <a href="work.html" class="manifest-black-btn" style="border:1px solid rgba(255,255,255,0.3);">대표 프로젝트 보기 ↗</a>
+            </div>
+          </div>
+        `;
+      });
+    }
   });
 })();

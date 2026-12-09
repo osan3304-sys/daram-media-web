@@ -53,19 +53,19 @@
       </svg>
     </a>
 
-    <!-- Desktop 1-Depth Navigation (English Labels) -->
+    <!-- Desktop 1-Depth Navigation (English Labels Linked to Subpages) -->
     <nav class="gnb-nav" id="desktopGnb" aria-label="Primary Navigation">
+      <div class="gnb-item" data-gnb-col="studio">
+        <a href="studio.html" class="gnb-link" data-cursor="larger"><span class="gnb-num">01</span>STUDIO</a>
+      </div>
       <div class="gnb-item" data-gnb-col="services">
-        <a href="#services" class="gnb-link" data-cursor="larger"><span class="gnb-num">01</span>SERVICES</a>
+        <a href="services.html" class="gnb-link" data-cursor="larger"><span class="gnb-num">02</span>SERVICES</a>
       </div>
       <div class="gnb-item" data-gnb-col="works">
-        <a href="#works" class="gnb-link" data-cursor="larger"><span class="gnb-num">02</span>WORK</a>
-      </div>
-      <div class="gnb-item" data-gnb-col="studio">
-        <a href="#studio" class="gnb-link" data-cursor="larger"><span class="gnb-num">03</span>STUDIO</a>
+        <a href="work.html" class="gnb-link" data-cursor="larger"><span class="gnb-num">03</span>PORTFOLIO</a>
       </div>
       <div class="gnb-item" data-gnb-col="contact">
-        <a href="#contact" class="gnb-link" data-cursor="larger"><span class="gnb-num">04</span>CONTACT</a>
+        <a href="contact.html" class="gnb-link" data-cursor="larger"><span class="gnb-num">04</span>CONTACT</a>
       </div>
     </nav>
 
@@ -161,35 +161,34 @@
   <aside class="menu-overlay" id="menuOverlay" aria-hidden="true">
     <div class="menu-overlay-grid">
       <nav class="menu-nav" aria-label="전체화면 메뉴">
-        <a href="#manifest" class="menu-link js-overlay-link" data-num="01" data-cursor="larger">Studio</a>
-        <a href="#services" class="menu-link js-overlay-link" data-num="02" data-cursor="larger">Service</a>
-        <a href="#works" class="menu-link js-overlay-link" data-num="03" data-cursor="larger">Portfolio</a>
-        <a href="#contact" class="menu-link js-overlay-link" data-num="04" data-cursor="larger">Contact</a>
+        <a href="studio.html" class="menu-link js-overlay-link" data-num="01" data-cursor="larger">Studio</a>
+        <a href="services.html" class="menu-link js-overlay-link" data-num="02" data-cursor="larger">Service</a>
+        <a href="work.html" class="menu-link js-overlay-link" data-num="03" data-cursor="larger">Portfolio</a>
+        <a href="contact.html" class="menu-link js-overlay-link" data-num="04" data-cursor="larger">Contact</a>
       </nav>
 
       <div class="menu-2depth-preview">
         <div class="menu-2depth-group">
-          <h5>01 · SERVICES (/services)</h5>
+          <h5>01 · STUDIO (/studio.html)</h5>
           <div class="menu-2depth-links">
-            <a href="#services" class="js-overlay-link js-open-service" data-service-id="web">웹 디자인·구축</a>
-            <a href="#services" class="js-overlay-link js-open-service" data-service-id="content">브랜드 콘텐츠</a>
-            <a href="#services" class="js-overlay-link js-open-service" data-service-id="campaign">디지털 캠페인</a>
-            <a href="#services" class="js-overlay-link js-open-service" data-service-id="ai">AI 실무 교육</a>
+            <a href="studio.html" class="js-overlay-link">대표와 팀 소개</a>
+            <a href="studio.html#process" class="js-overlay-link">5단계 작업 방식</a>
           </div>
         </div>
         <div class="menu-2depth-group">
-          <h5>02 · SELECTED WORK (/work)</h5>
+          <h5>02 · SERVICES (/services.html)</h5>
           <div class="menu-2depth-links">
-            <a href="#works" class="js-overlay-link js-open-case" data-case-id="osan">오산대학교 디지털콘텐츠디자인과</a>
-            <a href="#works" class="js-overlay-link js-open-case" data-case-id="smbexel">SM 벡셀</a>
-            <a href="#works" class="js-overlay-link js-open-case" data-case-id="ccs">Shepherd CCS Summit 2024</a>
+            <a href="services.html#web" class="js-overlay-link">웹 디자인·구축</a>
+            <a href="services.html#content" class="js-overlay-link">브랜드 콘텐츠</a>
+            <a href="services.html#campaign" class="js-overlay-link">디지털 캠페인</a>
+            <a href="services.html#ai" class="js-overlay-link">AI 실무 교육</a>
           </div>
         </div>
         <div class="menu-2depth-group">
-          <h5>03 · STUDIO &amp; CONTACT</h5>
+          <h5>03 · PORTFOLIO &amp; CONTACT</h5>
           <div class="menu-2depth-links">
-            <a href="#studio" class="js-overlay-link">대표와 팀 · 작업 방식</a>
-            <a href="#contact" class="js-overlay-link js-open-inquiry">프로젝트 문의 접수 ↗</a>
+            <a href="work.html" class="js-overlay-link">대표 프로젝트 전체 ↗</a>
+            <a href="contact.html" class="js-overlay-link">프로젝트 문의 접수 ↗</a>
           </div>
         </div>
       </div>
@@ -222,10 +221,11 @@
       </div>
 
       <div class="escape-hero__grid">
-        <!-- 3 Stacked SUIT Gothic Korean Display Lines (escape.cafe Character-Scatter Motion) -->
+        <!-- 4 Stacked Left-Focused SUIT Gothic Korean Display Lines (escape.cafe Exact Arrangement) -->
         <h1 class="escape-hero__tagline js-anim-big-title" data-immediate="true">
-          <div>브랜드를 이해하고,</div>
-          <div>고객이 쓰기 쉬운 웹을</div>
+          <div>브랜드를</div>
+          <div>이해하고,</div>
+          <div>쓰기 쉬운 웹을</div>
           <div class="accent-lime">만듭니다.</div>
         </h1>
 
