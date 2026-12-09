@@ -708,14 +708,14 @@ img {
   column-gap: 20px;
 }
 
-/* Row 1: 4 Stacked Left-Focused SUIT Gothic Display Lines (Exact escape.cafe col 1..8) */
+/* Row 1: 3 Stacked Left-Focused Display Lines (Exact escape.cafe col 1..9) */
 .escape-hero__tagline {
-  grid-column: 1 / 8;
+  grid-column: 1 / 10;
   font-family: var(--font-suit);
   font-weight: 900;
-  font-size: clamp(46px, 6.4vw, 102px);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(38px, 6.2vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: var(--color-bg-offwhite);
   user-select: none;
   text-align: left;
