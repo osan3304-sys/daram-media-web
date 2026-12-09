@@ -171,9 +171,10 @@ img {
 }
 
 .header.is-dark-surface.is-scrolled {
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(16px);
-  border-bottom-color: var(--border-dark);
+  background: rgba(28, 30, 34, 0.42);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 .header.has-2depth-open {
