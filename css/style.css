@@ -1121,6 +1121,16 @@ img {
   text-align: center;
 }
 
+.manifest-word-bottom {
+  font-size: min(11.2vw, 21vh);
+  line-height: 0.9;
+}
+
+.manifest-word-bottom .word-space {
+  display: inline-block;
+  width: 0.22em;
+}
+
 /* ==========================================================================
    SECTION 03: VINYL X 300VH WARM BEIGE PARALLAX GALLERY (.gallery-section)
    ========================================================================== */
