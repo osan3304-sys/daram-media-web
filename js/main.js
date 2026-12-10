@@ -555,21 +555,19 @@
           const img = card.querySelector("img");
 
           if (isDesktop) {
-            // 1. Balanced Optical Depth-Sorted Scroll Parallax + Subtle Floating Tilt Drift
-            const speedScale = window.innerWidth <= 900 ? 440 : 620;
+            // 1. Balanced Optical Depth-Sorted Scroll Parallax (strictly 0-deg upright alignment, zero card rotation)
+            const speedScale = window.innerWidth <= 900 ? 360 : 440;
             const travel = Math.round(rawSpeed * speedScale);
-            const subtleTilt = rawSpeed < -0.17 ? (card.classList.contains("item-3") || card.classList.contains("item-7") ? 0.9 : -0.9) : 0;
             window.gsap.fromTo(
               card,
-              { y: -travel, rotation: -subtleTilt },
+              { y: -travel },
               {
                 y: travel,
-                rotation: subtleTilt,
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top bottom+=160",
-                  end: "bottom top-=160",
+                  start: "top bottom+=140",
+                  end: "bottom top-=140",
                   scrub: 1.1
                 }
               }

@@ -1084,7 +1084,7 @@ img {
   z-index: 3;
   width: clamp(552px, 51.6vw, 810px);
   aspect-ratio: 1 / 1.02;
-  margin-top: clamp(65px, 4.8vw, 95px);
+  margin-top: clamp(-35px, -2vw, -12px);
   margin-bottom: 0;
   margin-left: clamp(-44px, -2.5vw, -8px);
   pointer-events: none;
@@ -1383,7 +1383,7 @@ img {
   position: relative;
   max-width: var(--container-max);
   margin: clamp(48px, 4.2vw, 68px) auto 0;
-  min-height: clamp(2440px, 175vw, 2640px);
+  min-height: clamp(2520px, 182vw, 2680px);
   z-index: 6;
 }
 
@@ -1572,19 +1572,19 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   word-break: keep-all;
 }
 
-/* Sculptural Asymmetric 12-Card Editorial Collage: Center Anchors (item-3, item-7, item-13) + Organic Random Rhythm */
+/* Sculptural Asymmetric 12-Card Editorial Collage (0-deg Upright, Surgically Verified Corner Overlaps, Zero Text Obstruction) */
 .p-card.item-1  { top: 0%;    left: 0%;    width: 46%;   aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-2  { top: 2%;    right: 0%;   width: 40%;   aspect-ratio: 16 / 10; z-index: 3; }
-.p-card.item-3  { top: 11.5%; left: 34.5%; width: 31%;   aspect-ratio: 4 / 5;   z-index: 6; }
-.p-card.item-4  { top: 21.5%; right: 1.5%; width: 48.5%; aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-5  { top: 28.5%; left: 2%;    width: 31.5%; aspect-ratio: 4 / 5;   z-index: 5; }
-.p-card.item-6  { top: 38.5%; right: 0.5%; width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; }
-.p-card.item-7  { top: 45%;   left: 23%;   width: 29.5%; aspect-ratio: 4 / 5;   z-index: 6; }
-.p-card.item-8  { top: 54.5%; right: 0%;   width: 48%;   aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-9  { top: 57.5%; left: 0.5%;  width: 30.5%; aspect-ratio: 1 / 1;   z-index: 5; }
-.p-card.item-11 { top: 68%;   right: 0.5%; width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; }
-.p-card.item-12 { top: 67%;   left: 2%;    width: 41.5%; aspect-ratio: 16 / 10; z-index: 3; }
-.p-card.item-13 { top: 81%;   left: 27%;   right: auto;  width: 46%;            aspect-ratio: 16 / 10; z-index: 7; }
+.p-card.item-2  { top: 1.8%;  right: 0%;   width: 41%;   aspect-ratio: 16 / 10; z-index: 3; }
+.p-card.item-3  { top: 10.8%; left: 35%;   width: 30%;   aspect-ratio: 4 / 5;   z-index: 6; }
+.p-card.item-4  { top: 22.5%; right: 1%;   width: 48%;   aspect-ratio: 16 / 10; z-index: 2; }
+.p-card.item-5  { top: 27.5%; left: 1.5%;  width: 30.5%; aspect-ratio: 4 / 5;   z-index: 5; }
+.p-card.item-6  { top: 38.2%; right: 0%;   width: 43%;   aspect-ratio: 16 / 10; z-index: 4; }
+.p-card.item-7  { top: 41.5%; left: 23.5%; width: 28.5%; aspect-ratio: 4 / 5;   z-index: 6; }
+.p-card.item-8  { top: 52.8%; right: 0%;   width: 47%;   aspect-ratio: 16 / 10; z-index: 2; }
+.p-card.item-9  { top: 57.2%; left: 0%;    width: 29.5%; aspect-ratio: 1 / 1;   z-index: 5; }
+.p-card.item-11 { top: 70.2%; right: 0%;   width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; }
+.p-card.item-12 { top: 70.2%; left: 3.5%;  width: 41%;   aspect-ratio: 16 / 10; z-index: 3; }
+.p-card.item-13 { top: 81.4%; left: 27%;   right: auto;  width: 46%;            aspect-ratio: 16 / 10; z-index: 7; }
 
 .p-card.item-2 .p-card-meta,
 .p-card.item-11 .p-card-meta {
@@ -2902,7 +2902,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .manifest-squirrel-wrap {
     width: min(84%, 504px);
-    margin-top: 24px;
+    margin-top: -32px;
     margin-bottom: 0;
     margin-left: clamp(8px, 4vw, 44px);
     margin-right: auto;
@@ -3064,7 +3064,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-squirrel-wrap {
     width: 96%;
     max-width: 360px;
-    margin-top: 16px;
+    margin-top: -22px;
     margin-bottom: 0;
     margin-left: auto;
     margin-right: auto;
