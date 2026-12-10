@@ -1084,8 +1084,8 @@ img {
   z-index: 3;
   width: clamp(552px, 51.6vw, 810px);
   aspect-ratio: 1 / 1.02;
-  margin-top: clamp(-35px, -2vw, -12px);
-  margin-bottom: 0;
+  margin-top: clamp(-138px, -8.5vw, -112px);
+  margin-bottom: clamp(-48px, -3vw, -20px);
   margin-left: clamp(-44px, -2.5vw, -8px);
   pointer-events: none;
   will-change: transform;
@@ -2902,8 +2902,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .manifest-squirrel-wrap {
     width: min(84%, 504px);
-    margin-top: -32px;
-    margin-bottom: 0;
+    margin-top: -76px;
+    margin-bottom: -24px;
     margin-left: clamp(8px, 4vw, 44px);
     margin-right: auto;
   }
@@ -3064,8 +3064,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-squirrel-wrap {
     width: 96%;
     max-width: 360px;
-    margin-top: -22px;
-    margin-bottom: 0;
+    margin-top: -52px;
+    margin-bottom: -16px;
     margin-left: auto;
     margin-right: auto;
   }
