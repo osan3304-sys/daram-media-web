@@ -408,15 +408,15 @@
       if (manifestStage && manifestHuman) {
         window.gsap.fromTo(
           manifestHuman,
-          { y: -24 },
+          { y: -14 },
           {
-            y: 44,
+            y: 26,
             ease: "none",
             scrollTrigger: {
               trigger: manifestStage,
               start: "top bottom",
               end: "bottom top",
-              scrub: 1.6
+              scrub: 1.4
             }
           }
         );
@@ -427,10 +427,10 @@
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const swayLeft = isMobile ? -14 : isTablet ? -26 : -44;
-        const swayRight = isMobile ? 18 : isTablet ? 34 : 54;
-        const swayReturn = isMobile ? -10 : isTablet ? -20 : -32;
-        const yTravel = isMobile ? 38 : isTablet ? 58 : 78;
+        const swayLeft = isMobile ? -10 : isTablet ? -18 : -28;
+        const swayRight = isMobile ? 14 : isTablet ? 24 : 34;
+        const swayReturn = isMobile ? -8 : isTablet ? -14 : -20;
+        const yTravel = isMobile ? 24 : isTablet ? 34 : 46;
 
         const orbitProxy = { deg: 70, polar: 82 };
         let velocitySpinBoost = 0;
