@@ -424,29 +424,140 @@
 
       if (manifestStage && manifestSquirrel) {
         const isMobile = window.innerWidth <= 768;
-        const swayLeft = isMobile ? -20 : -56;
-        const swayRight = isMobile ? 24 : 68;
-        const swayReturn = isMobile ? -16 : -44;
+        const swayLeft = isMobile ? -18 : -52;
+        const swayRight = isMobile ? 22 : 64;
+        const swayReturn = isMobile ? -14 : -40;
+        const yTravel = isMobile ? 54 : 96;
 
         const charTl = window.gsap.timeline({
           scrollTrigger: {
             trigger: manifestStage,
             start: "top bottom",
             end: "bottom top",
-            scrub: 1.4
+            scrub: 1.15
           }
         });
 
         charTl
           .fromTo(
             manifestSquirrel,
-            { x: swayLeft, y: 54, rotationY: 0, rotationZ: -5 },
-            { x: swayRight, y: 12, rotationY: 180, rotationZ: 5, ease: "sine.inOut", duration: 0.5 }
+            { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -6 },
+            { x: swayRight, y: 0, rotationY: 180, rotationZ: 6, ease: "sine.inOut", duration: 0.5 }
           )
           .to(
             manifestSquirrel,
-            { x: swayReturn, y: -48, rotationY: 360, rotationZ: -4, ease: "sine.inOut", duration: 0.5 }
+            { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -5, ease: "sine.inOut", duration: 0.5 }
           );
+      }
+
+      // 13-Card Dark Collage Multi-Plane Scroll Parallax + Inner Window Parallax + Magnetic 3D Tilt
+      const pField = document.getElementById("parallaxField");
+      const pCards = document.querySelectorAll("#parallaxField .p-card");
+      if (pField && pCards.length > 0) {
+        const isDesktop = window.innerWidth > 680;
+
+        pCards.forEach((card, idx) => {
+          const rawSpeed = parseFloat(card.dataset.speed || "0.18");
+          const inner = card.querySelector(".p-card-inner");
+          const img = card.querySelector("img");
+
+          if (isDesktop) {
+            // 1. Opposing Up & Down Multi-Speed Card Parallax with silky scrub inertia
+            // Negative speed cards rise strongly UPWARD (+140 -> -165); positive speed cards drift DOWNWARD (-110 -> +125)
+            const travel = Math.round(rawSpeed * 760);
+            window.gsap.fromTo(
+              card,
+              { y: -travel },
+              {
+                y: travel,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top bottom+=180",
+                  end: "bottom top-=180",
+                  scrub: 1.35
+                }
+              }
+            );
+
+            // 2. Inner-Frame Window Parallax on Photo Cards (3D window depth)
+            if (img) {
+              window.gsap.fromTo(
+                img,
+                { yPercent: -7, scale: 1.16 },
+                {
+                  yPercent: 7,
+                  scale: 1.16,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1.5
+                  }
+                }
+              );
+            }
+
+            // 3. Soft Entrance Unfold as each card enters viewport
+            if (inner) {
+              window.gsap.fromTo(
+                inner,
+                { scale: 0.93 },
+                {
+                  scale: 1,
+                  duration: 1.15,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 94%",
+                    toggleActions: "play none none reverse"
+                  }
+                }
+              );
+
+              // 4. Magnetic 3D Perspective Tilt + Radial Lime Spotlight Glare on Mouse Move
+              const rotXTo = window.gsap.quickTo(inner, "rotationX", { duration: 0.55, ease: "power3.out" });
+              const rotYTo = window.gsap.quickTo(inner, "rotationY", { duration: 0.55, ease: "power3.out" });
+              const scaleTo = window.gsap.quickTo(inner, "scale", { duration: 0.55, ease: "power3.out" });
+
+              card.addEventListener("mousemove", (e) => {
+                const r = card.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width;
+                const py = (e.clientY - r.top) / r.height;
+                card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+                card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+                rotYTo((px - 0.5) * 9);
+                rotXTo((0.5 - py) * 7);
+                scaleTo(1.024);
+              });
+
+              card.addEventListener("mouseleave", () => {
+                rotXTo(0);
+                rotYTo(0);
+                scaleTo(1);
+              });
+            }
+          } else if (inner) {
+            // Mobile: smooth staggered scroll-up entrance on each staggered card
+            window.gsap.fromTo(
+              card,
+              { y: 36, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.95,
+                ease: "power2.out",
+                delay: (idx % 2) * 0.06,
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            );
+          }
+        });
       }
 
       // Gallery Big Typography Parallax (#galleryFloatingTypo):
@@ -594,8 +705,12 @@
         inner.style.setProperty("--yPercent", (norm * 2 - 1).toFixed(3));
       });
 
-      // D. VINYL X 13-Card Scattered Parallax Gallery
-      if (parallaxField && vw > 680) {
+      // D. VINYL X 13-Card Scattered Parallax Gallery (Fallback only when GSAP ScrollTrigger is offline)
+      if (
+        (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") &&
+        parallaxField &&
+        vw > 680
+      ) {
         const fieldRect = parallaxField.getBoundingClientRect();
         if (fieldRect.bottom > -200 && fieldRect.top < vh + 200) {
           const centerOffset = (vh * 0.5) - (fieldRect.top + fieldRect.height * 0.5);
