@@ -1231,8 +1231,8 @@ img {
 }
 
 .gallery-sticky-center {
-  position: sticky;
-  top: 28vh;
+  position: relative;
+  top: auto;
   max-width: var(--container-max);
   margin: 0 auto;
   text-align: center;
@@ -1241,7 +1241,7 @@ img {
   background: transparent;
   border: none;
   box-shadow: none;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .gallery-sticky-center .gallery-floating-typo {
@@ -1250,7 +1250,7 @@ img {
   align-items: center;
   font-family: var(--font-suit);
   font-weight: 900;
-  font-size: clamp(38px, 7.6vw, 118px);
+  font-size: clamp(38px, 6.8vw, 108px);
   line-height: 1.04;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -1268,10 +1268,22 @@ img {
 
 .gallery-floating-typo .accent-lime {
   color: var(--color-lime);
-  font-size: 0.76em;
-  line-height: 1.22;
-  letter-spacing: -0.03em;
-  margin-top: 0.1em;
+  font-size: 0.92em;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  margin-top: 0.04em;
+}
+
+.gallery-sticky-center .gallery-subcopy {
+  margin: clamp(22px, 2.6vw, 34px) auto 0;
+  max-width: 720px;
+  font-family: var(--font-suit);
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
+  color: rgba(245, 244, 242, 0.72);
+  word-break: keep-all;
 }
 
 .dual-lenses {
@@ -1342,7 +1354,7 @@ img {
 .parallax-field {
   position: relative;
   max-width: var(--container-max);
-  margin: -180px auto 0;
+  margin: clamp(76px, 8vw, 128px) auto 0;
   min-height: 310vh;
   z-index: 6;
 }
