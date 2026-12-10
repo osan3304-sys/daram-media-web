@@ -12,7 +12,8 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261210-36" />
+  <link rel="stylesheet" href="css/style.css?v=20261210-38" />
+  <script type="module" src="js/model-viewer.min.js?v=20261210-38"></script>
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -104,7 +105,7 @@
     <div class="menu-footer">
       <div>CONTACT@DARAMMEDIA.KR &nbsp;·&nbsp; 대표 안상일</div>
       <div class="menu-footer-links">
-        <a href="#works" class="js-overlay-link">Selected Works</a>
+        <a href="work.html" class="js-overlay-link">Portfolio</a>
         <a href="#services" class="js-overlay-link">Services</a>
         <a href="#studio" class="js-overlay-link">How We Work</a>
         <a href="#contact" class="js-overlay-link js-open-inquiry">Start a Project</a>
@@ -224,7 +225,26 @@
             <p class="manifest-giant-word manifest-word-human js-anim-big-title" id="manifestHumanWord">HUMAN</p>
 
             <div class="manifest-squirrel-wrap" id="manifestSquirrel" data-cursor="title">
-              <img src="assets/manifest-character-3d.png?v=20261210-23" alt="다람미디어 3D 디지털 크리에이터 캐릭터" />
+              <model-viewer
+                id="manifestCharacterViewer"
+                class="manifest-character-viewer"
+                src="assets/character-360.glb?v=20261210-38"
+                poster="assets/manifest-character-3d.png?v=20261210-38"
+                alt="다람미디어 360도 3D 디지털 크리에이터 캐릭터"
+                camera-controls
+                disable-zoom
+                disable-pan
+                interaction-prompt="none"
+                shadow-intensity="0"
+                camera-orbit="70deg 80deg 105%"
+                min-camera-orbit="auto 72deg 105%"
+                max-camera-orbit="auto 88deg 105%"
+                field-of-view="30deg"
+                touch-action="pan-y"
+                exposure="1.04"
+                loading="eager"
+                reveal="auto"
+              ></model-viewer>
             </div>
           </div>
 
@@ -476,95 +496,6 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 05: SELECTED WORKS (.projects-section, #f0ebe4)
-         ==================================================================== -->
-    <section class="projects-section" id="works" data-theme="light" aria-label="대표 프로젝트">
-      <div class="container">
-        <div class="section-header-block">
-          <div class="section-eyebrow">
-            <span class="dual-lenses"><i></i><i></i></span>
-            <span>SELECTED WORK · /WORK</span>
-          </div>
-          <h2 class="section-display-title">SELECTED WORKS.</h2>
-          <div class="section-subtitle-row">
-            <p class="section-subtitle">
-              교육·기업·행사 현장의 구체적인 과제를 풀어낸 대표 프로젝트입니다. 클릭하면 요청 → 접근 → 결과 상세 사례를 볼 수 있습니다.
-            </p>
-            <div class="filter-tabs" role="tablist" aria-label="프로젝트 분류">
-              <button type="button" class="filter-tab active" data-filter="all" data-cursor="larger">전체 (06)</button>
-              <button type="button" class="filter-tab" data-filter="edu" data-cursor="larger">교육</button>
-              <button type="button" class="filter-tab" data-filter="corp" data-cursor="larger">기업</button>
-              <button type="button" class="filter-tab" data-filter="event" data-cursor="larger">행사</button>
-              <button type="button" class="filter-tab" data-filter="ai" data-cursor="larger">콘텐츠 · AI</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="projects-list" id="projectsList">
-          <article class="project-row js-open-case" data-category="edu" data-case-id="osan" data-preview="assets/work-osan.jpg" data-cursor="title">
-            <h3 class="project-name">오산대학교 디지털콘텐츠디자인과</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">교육 · 웹 리뉴얼</span>
-              <span>학과 소개 · 전공 탐색 · 학생 작품</span>
-            </div>
-            <div class="project-year">2025</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row js-open-case" data-category="corp" data-case-id="smbexel" data-preview="assets/work-smbexel.jpg" data-cursor="title">
-            <h3 class="project-name">SM 벡셀 (SM BEXEL) 공식 웹사이트</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">기업 · 웹 리뉴얼</span>
-              <span>배터리·모빌리티 사업 정보 · B2B 제품 탐색</span>
-            </div>
-            <div class="project-year">2025</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row js-open-case" data-category="event" data-case-id="ccs" data-preview="assets/work-ccs.svg" data-cursor="title">
-            <h3 class="project-name">Shepherd CCS Summit 2024</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">행사 · 웹 구축</span>
-              <span>글로벌 컨퍼런스 소개 · 프로그램 · 참가 안내</span>
-            </div>
-            <div class="project-year">2024</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row js-open-case" data-category="ai" data-case-id="aiworkshop" data-preview="assets/work-ai.svg" data-cursor="title">
-            <h3 class="project-name">생성형 AI 비주얼·영상 제작 실무 교육</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">AI 교육 · 실습 과정</span>
-              <span>대학·기관 맞춤형 AI 콘텐츠 워크숍</span>
-            </div>
-            <div class="project-year">2026</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row js-open-case" data-category="ai" data-case-id="brandcampaign" data-preview="assets/studio-hero.jpg" data-cursor="title">
-            <h3 class="project-name">브랜드 런칭 웹 &amp; 숏폼 통합 캠페인</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">콘텐츠 · 디지털 캠페인</span>
-              <span>반응형 랜딩 페이지 · SNS 영상 시리즈</span>
-            </div>
-            <div class="project-year">2026</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-
-          <article class="project-row js-open-case" data-category="edu" data-case-id="edupack" data-preview="assets/work-osan.jpg" data-cursor="title">
-            <h3 class="project-name">교육기관 입시·홍보 모바일 퍼스트 리뉴얼</h3>
-            <div class="project-cat">
-              <span class="project-cat-badge">교육 · UI/UX 설계</span>
-              <span>모바일 첫 화면 · 입학 상담 전환 동선 최적화</span>
-            </div>
-            <div class="project-year">2026</div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
          SECTION 06: HOW WE WORK (VINYL X 3-Card Insight Style)
          ==================================================================== -->
     <section class="insight-section" id="studio" data-theme="light" aria-label="스튜디오 협업 원칙 및 작업 방식">
@@ -794,6 +725,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261210-36"></script>
+  <script src="js/main.js?v=20261210-38"></script>
 </body>
 </html>

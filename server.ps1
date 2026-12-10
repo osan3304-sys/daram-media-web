@@ -17,6 +17,8 @@ $MimeTypes = @{
   ".png"  = "image/png"
   ".webp" = "image/webp"
   ".json" = "application/json; charset=utf-8"
+  ".glb"  = "model/gltf-binary"
+  ".gltf" = "model/gltf+json"
 }
 
 try {
@@ -55,6 +57,8 @@ try {
         }
         $Stream.Flush()
       }
+    } catch {
+      # Ignore client disconnect / cancelled requests so server stays alive
     } finally {
       $Client.Close()
     }

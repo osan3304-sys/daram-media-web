@@ -423,11 +423,29 @@
       }
 
       if (manifestStage && manifestSquirrel) {
-        const isMobile = window.innerWidth <= 768;
-        const swayLeft = isMobile ? -18 : -52;
-        const swayRight = isMobile ? 22 : 64;
-        const swayReturn = isMobile ? -14 : -40;
-        const yTravel = isMobile ? 54 : 96;
+        const viewer = document.getElementById("manifestCharacterViewer");
+        const vw = window.innerWidth;
+        const isMobile = vw <= 680;
+        const isTablet = vw > 680 && vw <= 1024;
+        const swayLeft = isMobile ? -16 : isTablet ? -30 : -50;
+        const swayRight = isMobile ? 20 : isTablet ? 38 : 62;
+        const swayReturn = isMobile ? -12 : isTablet ? -24 : -38;
+        const yTravel = isMobile ? 48 : isTablet ? 72 : 98;
+
+        const orbitProxy = { deg: 70, polar: 82 };
+        const applyViewerOrbit = () => {
+          if (!viewer) return;
+          viewer.cameraOrbit = `${orbitProxy.deg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
+          if (typeof viewer.jumpCameraToGoal === "function") {
+            viewer.jumpCameraToGoal();
+          }
+        };
+
+        if (viewer) {
+          viewer.addEventListener("load", () => {
+            applyViewerOrbit();
+          });
+        }
 
         const charTl = window.gsap.timeline({
           scrollTrigger: {
@@ -435,36 +453,85 @@
             start: "top bottom",
             end: "bottom top",
             scrub: 1.15
-          }
+          },
+          onUpdate: applyViewerOrbit
         });
 
-        charTl
-          .fromTo(
-            manifestSquirrel,
-            { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -6 },
-            { x: swayRight, y: 0, rotationY: 180, rotationZ: 6, ease: "sine.inOut", duration: 0.5 }
-          )
-          .to(
-            manifestSquirrel,
-            { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -5, ease: "sine.inOut", duration: 0.5 }
-          );
+        if (viewer) {
+          charTl
+            .fromTo(
+              manifestSquirrel,
+              { x: swayLeft, y: yTravel, rotationZ: -3.5 },
+              { x: swayRight, y: 0, rotationZ: 3.5, ease: "sine.inOut", duration: 0.5 },
+              0
+            )
+            .to(
+              manifestSquirrel,
+              { x: swayReturn, y: -yTravel, rotationZ: -2.5, ease: "sine.inOut", duration: 0.5 },
+              0.5
+            )
+            .fromTo(
+              orbitProxy,
+              { deg: 70, polar: 83 },
+              { deg: 250, polar: 76, ease: "none", duration: 0.5 },
+              0
+            )
+            .to(
+              orbitProxy,
+              { deg: 430, polar: 82, ease: "none", duration: 0.5 },
+              0.5
+            );
+        } else {
+          charTl
+            .fromTo(
+              manifestSquirrel,
+              { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -6 },
+              { x: swayRight, y: 0, rotationY: 180, rotationZ: 6, ease: "sine.inOut", duration: 0.5 }
+            )
+            .to(
+              manifestSquirrel,
+              { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -5, ease: "sine.inOut", duration: 0.5 }
+            );
+        }
       }
 
-      // 13-Card Dark Collage Multi-Plane Scroll Parallax + Inner Window Parallax + Magnetic 3D Tilt
+      // 13-Card Dark Collage Multi-Plane Scroll Parallax + Inner Window Parallax + Magnetic 3D Tilt + Smooth Top-Layer Hover
       const pField = document.getElementById("parallaxField");
       const pCards = document.querySelectorAll("#parallaxField .p-card");
       if (pField && pCards.length > 0) {
         const isDesktop = window.innerWidth > 680;
+        const leaveTimers = new WeakMap();
 
         pCards.forEach((card, idx) => {
           const rawSpeed = parseFloat(card.dataset.speed || "0.18");
           const inner = card.querySelector(".p-card-inner");
           const img = card.querySelector("img");
 
+          // Smooth top-layer hover elevation without abrupt pop-back on mouseleave
+          card.addEventListener("mouseenter", () => {
+            const prevTimer = leaveTimers.get(card);
+            if (prevTimer) clearTimeout(prevTimer);
+            pCards.forEach((other) => {
+              if (other !== card) {
+                const t = leaveTimers.get(other);
+                if (t) clearTimeout(t);
+                other.classList.remove("is-top-card");
+              }
+            });
+            card.classList.add("is-top-card");
+          });
+
+          card.addEventListener("mouseleave", () => {
+            const timer = setTimeout(() => {
+              card.classList.remove("is-top-card");
+            }, 380);
+            leaveTimers.set(card, timer);
+          });
+
           if (isDesktop) {
-            // 1. Opposing Up & Down Multi-Speed Card Parallax with silky scrub inertia
-            // Negative speed cards rise strongly UPWARD (+140 -> -165); positive speed cards drift DOWNWARD (-110 -> +125)
-            const travel = Math.round(rawSpeed * 760);
+            // 1. Amplified Opposing Up & Down Multi-Speed Card Parallax with silky scrub inertia
+            const speedScale = window.innerWidth <= 900 ? 640 : 1160;
+            const travel = Math.round(rawSpeed * speedScale);
             window.gsap.fromTo(
               card,
               { y: -travel },
@@ -473,27 +540,27 @@
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top bottom+=180",
-                  end: "bottom top-=180",
-                  scrub: 1.35
+                  start: "top bottom+=220",
+                  end: "bottom top-=220",
+                  scrub: 1.25
                 }
               }
             );
 
-            // 2. Inner-Frame Window Parallax on Photo Cards (3D window depth)
+            // 2. Deeper Inner-Frame Window Parallax on Photo Cards (3D window depth)
             if (img) {
               window.gsap.fromTo(
                 img,
-                { yPercent: -7, scale: 1.16 },
+                { yPercent: -11, scale: 1.22 },
                 {
-                  yPercent: 7,
-                  scale: 1.16,
+                  yPercent: 11,
+                  scale: 1.22,
                   ease: "none",
                   scrollTrigger: {
                     trigger: card,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 1.5
+                    scrub: 1.4
                   }
                 }
               );
@@ -529,7 +596,7 @@
                 card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
                 rotYTo((px - 0.5) * 9);
                 rotXTo((0.5 - py) * 7);
-                scaleTo(1.024);
+                scaleTo(1.028);
               });
 
               card.addEventListener("mouseleave", () => {
@@ -539,20 +606,18 @@
               });
             }
           } else if (inner) {
-            // Mobile: smooth staggered scroll-up entrance on each staggered card
+            // Mobile: smooth non-colliding upward scroll parallax glide across staggered cards
             window.gsap.fromTo(
               card,
-              { y: 36, opacity: 0 },
+              { y: 26 },
               {
-                y: 0,
-                opacity: 1,
-                duration: 0.95,
-                ease: "power2.out",
-                delay: (idx % 2) * 0.06,
+                y: -26,
+                ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top 90%",
-                  toggleActions: "play none none reverse"
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 1.2
                 }
               }
             );
@@ -560,31 +625,71 @@
         });
       }
 
-      // Gallery Big Typography Parallax (#galleryFloatingTypo):
-      // Smooth opposing horizontal + vertical parallax across the dark 13-card gallery
+      // Gallery Big Typography Downward Parallax (.gallery-sticky-center & #galleryFloatingTypo):
+      // Cards sit tucked ~1/3 underneath the title; scrolling down glides the title text DOWNWARD over the rising cards
       const gallerySection = document.getElementById("about");
+      const galleryHeader = gallerySection ? gallerySection.querySelector(".gallery-sticky-center") : null;
       const galleryLines = document.querySelectorAll("#galleryFloatingTypo .typo-line");
-      if (gallerySection && galleryLines.length > 0) {
+      const gallerySubcopy = gallerySection ? gallerySection.querySelector(".gallery-subcopy") : null;
+
+      if (gallerySection && galleryHeader) {
         const isMobile = window.innerWidth <= 680;
-        const xAmp = isMobile ? 14 : 42;
-        galleryLines.forEach((line, idx) => {
-          const dir = idx % 2 === 0 ? 1 : -1;
+        const yStart = isMobile ? -16 : -44;
+        const yEnd = isMobile ? 112 : 295;
+
+        window.gsap.fromTo(
+          galleryHeader,
+          { y: yStart },
+          {
+            y: yEnd,
+            ease: "none",
+            scrollTrigger: {
+              trigger: gallerySection,
+              start: "top 82%",
+              end: "top -95%",
+              scrub: 1.2
+            }
+          }
+        );
+
+        if (galleryLines.length > 0) {
+          const xAmp = isMobile ? 12 : 34;
+          galleryLines.forEach((line, idx) => {
+            const dir = idx % 2 === 0 ? 1 : -1;
+            window.gsap.fromTo(
+              line,
+              { x: -xAmp * dir, y: 0 },
+              {
+                x: xAmp * dir,
+                y: idx * (isMobile ? 10 : 26),
+                ease: "none",
+                scrollTrigger: {
+                  trigger: gallerySection,
+                  start: "top 82%",
+                  end: "top -95%",
+                  scrub: 1.35
+                }
+              }
+            );
+          });
+        }
+
+        if (gallerySubcopy) {
           window.gsap.fromTo(
-            line,
-            { x: -xAmp * dir, y: 24 + idx * 10 },
+            gallerySubcopy,
+            { y: 0 },
             {
-              x: xAmp * dir,
-              y: -(24 + idx * 10),
+              y: isMobile ? 18 : 42,
               ease: "none",
               scrollTrigger: {
                 trigger: gallerySection,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.5
+                start: "top 82%",
+                end: "top -95%",
+                scrub: 1.45
               }
             }
           );
-        });
+        }
       }
 
       // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
