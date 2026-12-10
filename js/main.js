@@ -433,13 +433,37 @@
         const yTravel = isMobile ? 38 : isTablet ? 58 : 78;
 
         const orbitProxy = { deg: 70, polar: 82 };
+        let velocitySpinBoost = 0;
+        let lastScrollY = window.scrollY;
+
         const applyViewerOrbit = () => {
           if (!viewer) return;
-          viewer.cameraOrbit = `${orbitProxy.deg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
+          const totalDeg = orbitProxy.deg + velocitySpinBoost;
+          viewer.cameraOrbit = `${totalDeg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
           if (typeof viewer.jumpCameraToGoal === "function") {
             viewer.jumpCameraToGoal();
           }
         };
+
+        // Extra scroll-velocity rotational kick so every wheel/touch scroll visibly spins the character more dynamically
+        window.addEventListener(
+          "scroll",
+          () => {
+            const dy = window.scrollY - lastScrollY;
+            lastScrollY = window.scrollY;
+            velocitySpinBoost = Math.max(-90, Math.min(90, velocitySpinBoost + dy * 0.22));
+          },
+          { passive: true }
+        );
+
+        window.gsap.ticker.add(() => {
+          if (Math.abs(velocitySpinBoost) > 0.08) {
+            velocitySpinBoost *= 0.91;
+            applyViewerOrbit();
+          } else if (velocitySpinBoost !== 0) {
+            velocitySpinBoost = 0;
+          }
+        });
 
         if (viewer) {
           viewer.addEventListener("load", () => {
@@ -450,13 +474,13 @@
           });
         }
 
-        // Trigger directly on manifestSquirrel while visible on screen so full 360° spin is seen in-viewport
+        // Full 720° (2x complete 360° revolutions: 70° -> 790°) while visible on screen + scroll-velocity spin boost
         const charTl = window.gsap.timeline({
           scrollTrigger: {
             trigger: manifestSquirrel,
-            start: "top 92%",
-            end: "bottom 8%",
-            scrub: 0.72,
+            start: "top 95%",
+            end: "bottom 5%",
+            scrub: 0.55,
             onUpdate: applyViewerOrbit
           },
           onUpdate: applyViewerOrbit
@@ -466,24 +490,24 @@
           charTl
             .fromTo(
               manifestSquirrel,
-              { x: swayLeft, y: yTravel, rotationZ: -2.8 },
-              { x: swayRight, y: 0, rotationZ: 2.8, ease: "sine.inOut", duration: 0.5 },
+              { x: swayLeft, y: yTravel, rotationZ: -3.2 },
+              { x: swayRight, y: 0, rotationZ: 3.2, ease: "sine.inOut", duration: 0.5 },
               0
             )
             .to(
               manifestSquirrel,
-              { x: swayReturn, y: -yTravel, rotationZ: -2, ease: "sine.inOut", duration: 0.5 },
+              { x: swayReturn, y: -yTravel, rotationZ: -2.4, ease: "sine.inOut", duration: 0.5 },
               0.5
             )
             .fromTo(
               orbitProxy,
-              { deg: 70, polar: 83 },
-              { deg: 250, polar: 76, ease: "none", duration: 0.5 },
+              { deg: 70, polar: 84 },
+              { deg: 430, polar: 74, ease: "none", duration: 0.5 },
               0
             )
             .to(
               orbitProxy,
-              { deg: 430, polar: 82, ease: "none", duration: 0.5 },
+              { deg: 790, polar: 82, ease: "none", duration: 0.5 },
               0.5
             );
         } else {
@@ -531,20 +555,22 @@
           const img = card.querySelector("img");
 
           if (isDesktop) {
-            // 1. Balanced Optical Depth-Sorted Scroll Parallax (prevents cards crashing over neighbor headlines)
-            const speedScale = window.innerWidth <= 900 ? 400 : 540;
+            // 1. Balanced Optical Depth-Sorted Scroll Parallax + Subtle Floating Tilt Drift
+            const speedScale = window.innerWidth <= 900 ? 440 : 620;
             const travel = Math.round(rawSpeed * speedScale);
+            const subtleTilt = rawSpeed < -0.17 ? (card.classList.contains("item-3") || card.classList.contains("item-7") ? 0.9 : -0.9) : 0;
             window.gsap.fromTo(
               card,
-              { y: -travel },
+              { y: -travel, rotation: -subtleTilt },
               {
                 y: travel,
+                rotation: subtleTilt,
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top bottom+=140",
-                  end: "bottom top-=140",
-                  scrub: 1.15
+                  start: "top bottom+=160",
+                  end: "bottom top-=160",
+                  scrub: 1.1
                 }
               }
             );
