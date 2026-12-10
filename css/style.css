@@ -1082,11 +1082,12 @@ img {
 .manifest-squirrel-wrap {
   position: relative;
   z-index: 3;
-  width: min(92%, 540px);
-  aspect-ratio: 1 / 1.06;
-  margin-top: clamp(-110px, -7.5vw, -48px);
-  margin-left: clamp(8px, 2.5vw, 48px);
-  pointer-events: auto;
+  width: clamp(920px, 86vw, 1350px);
+  aspect-ratio: 1 / 1.02;
+  margin-top: clamp(-265px, -17vw, -155px);
+  margin-bottom: clamp(-155px, -10vw, -85px);
+  margin-left: clamp(-375px, -23.5vw, -215px);
+  pointer-events: none;
   will-change: transform;
 }
 
@@ -1094,7 +1095,7 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 28px 34px rgba(15, 18, 16, 0.16));
+  filter: drop-shadow(0 36px 46px rgba(15, 18, 16, 0.2));
   user-select: none;
 }
 
@@ -1106,8 +1107,9 @@ img {
   --poster-color: transparent;
   --progress-bar-color: transparent;
   --progress-bar-height: 0px;
-  filter: drop-shadow(0 28px 34px rgba(15, 18, 16, 0.16));
+  filter: drop-shadow(0 36px 46px rgba(15, 18, 16, 0.2));
   outline: none;
+  pointer-events: auto;
   cursor: grab;
 }
 
@@ -1121,6 +1123,8 @@ img {
 
 .manifest-right-col {
   grid-column: 7 / 13;
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2883,9 +2887,10 @@ img {
     font-size: clamp(42px, 12.6vw, 112px);
   }
   .manifest-squirrel-wrap {
-    width: min(68%, 390px);
-    margin-top: -62px;
-    margin-left: clamp(20px, 7vw, 68px);
+    width: min(124%, 840px);
+    margin-top: -155px;
+    margin-bottom: -125px;
+    margin-left: -12%;
     margin-right: auto;
   }
   .manifest-right-col {
@@ -3042,6 +3047,13 @@ img {
   }
   .manifest-giant-word {
     font-size: 23vw;
+  }
+  .manifest-squirrel-wrap {
+    width: 136%;
+    max-width: 560px;
+    margin-top: -102px;
+    margin-bottom: -84px;
+    margin-left: -18%;
   }
   .manifest-word-bottom {
     font-size: clamp(32px, 11.4vw, 48px);
