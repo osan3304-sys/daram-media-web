@@ -1082,11 +1082,11 @@ img {
 .manifest-squirrel-wrap {
   position: relative;
   z-index: 3;
-  width: clamp(460px, 43vw, 675px);
+  width: clamp(552px, 51.6vw, 810px);
   aspect-ratio: 1 / 1.02;
-  margin-top: clamp(-135px, -8.5vw, -80px);
-  margin-bottom: clamp(-75px, -5vw, -40px);
-  margin-left: clamp(-24px, -1.5vw, 4px);
+  margin-top: clamp(65px, 4.8vw, 95px);
+  margin-bottom: 0;
+  margin-left: clamp(-44px, -2.5vw, -8px);
   pointer-events: none;
   will-change: transform;
 }
@@ -1251,7 +1251,7 @@ img {
   background: #000000;
   color: #ffffff;
   min-height: auto;
-  padding: 120px var(--section-padding-x) 48px;
+  padding: 92px var(--section-padding-x) 56px;
   overflow: hidden;
 }
 
@@ -1382,8 +1382,8 @@ img {
 .parallax-field {
   position: relative;
   max-width: var(--container-max);
-  margin: clamp(-148px, -10.5vw, -84px) auto 0;
-  min-height: clamp(2260px, 166vw, 2460px);
+  margin: clamp(116px, 9.5vw, 156px) auto 0;
+  min-height: clamp(2480px, 178vw, 2680px);
   z-index: 6;
 }
 
@@ -1399,13 +1399,8 @@ img {
   will-change: transform;
 }
 
-.p-card.is-top-card {
-  z-index: 17 !important;
-}
-
-body:not(.is-wheel-scrolling) .p-card:hover,
 .p-card.is-hovered {
-  z-index: 18 !important;
+  z-index: 18;
 }
 
 .p-card-inner {
@@ -1577,20 +1572,20 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   word-break: keep-all;
 }
 
-/* Sculptural Overlapping Collage: Solid Opaque Cards with Optical Depth Z-Index */
-.p-card.item-1  { top: 0%;   left: 0%;   width: 48%; aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-2  { top: 4%;   right: 0%;  width: 42%; aspect-ratio: 16 / 10; z-index: 4; }
-.p-card.item-3  { top: 15%;  left: 5%;   width: 31%; aspect-ratio: 4 / 5;   z-index: 5; }
-.p-card.item-4  { top: 18%;  right: 2%;  width: 50%; aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-5  { top: 32%;  left: 0%;   width: 33%; aspect-ratio: 4 / 5;   z-index: 6; }
-.p-card.item-6  { top: 34%;  right: 6%;  width: 45%; aspect-ratio: 16 / 10; z-index: 3; }
-.p-card.item-7  { top: 45%;  left: 29%;  width: 29%; aspect-ratio: 4 / 5;   z-index: 5; }
-.p-card.item-8  { top: 50%;  right: 0%;  width: 49%; aspect-ratio: 16 / 10; z-index: 2; }
-.p-card.item-9  { top: 54%;  left: 1%;   width: 31%; aspect-ratio: 1 / 1;   z-index: 4; }
-.p-card.item-10 { top: 67%;  left: 28%;  width: 32%; aspect-ratio: 4 / 5;   z-index: 6; }
-.p-card.item-11 { top: 70%;  right: 0%;  width: 43%; aspect-ratio: 4 / 3;   z-index: 3; }
-.p-card.item-12 { top: 74%;  left: 0%;   width: 36%; aspect-ratio: 16 / 10; z-index: 4; }
-.p-card.item-13 { top: 85%;  left: auto; right: 2%; width: 45%; aspect-ratio: 16 / 10; z-index: 6; }
+/* Sculptural Overlapping Collage: Balanced 15-20% Corner Overlaps, Text Always Unobstructed */
+.p-card.item-1  { top: 0%;    left: 0%;    width: 47%; aspect-ratio: 16 / 10; z-index: 2; }
+.p-card.item-2  { top: 3.5%;  right: 0%;   width: 43%; aspect-ratio: 16 / 10; z-index: 4; }
+.p-card.item-3  { top: 14.5%; left: 6%;    width: 31%; aspect-ratio: 4 / 5;   z-index: 5; }
+.p-card.item-4  { top: 18%;   right: 1.5%; width: 49%; aspect-ratio: 16 / 10; z-index: 2; }
+.p-card.item-5  { top: 32%;   left: 0%;    width: 32%; aspect-ratio: 4 / 5;   z-index: 6; }
+.p-card.item-6  { top: 34.5%; right: 5%;   width: 45%; aspect-ratio: 16 / 10; z-index: 3; }
+.p-card.item-7  { top: 45.5%; left: 31%;   width: 29%; aspect-ratio: 4 / 5;   z-index: 5; }
+.p-card.item-8  { top: 50.5%; right: 0%;   width: 48%; aspect-ratio: 16 / 10; z-index: 2; }
+.p-card.item-9  { top: 55%;   left: 1%;    width: 31%; aspect-ratio: 1 / 1;   z-index: 4; }
+.p-card.item-10 { top: 67.5%; left: 29.5%; width: 32%; aspect-ratio: 4 / 5;   z-index: 6; }
+.p-card.item-11 { top: 70.5%; right: 0%;   width: 43%; aspect-ratio: 4 / 3;   z-index: 3; }
+.p-card.item-12 { top: 75%;   left: 0%;    width: 36%; aspect-ratio: 16 / 10; z-index: 4; }
+.p-card.item-13 { top: 85.5%; left: auto;  right: 2%;  width: 45%; aspect-ratio: 16 / 10; z-index: 6; }
 
 /* ==========================================================================
    SECTION 04: VINYL X DARK SERVICES + SLIDE-OVER DRAWER (.mission-section)
@@ -2826,8 +2821,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     padding-top: 16px;
   }
   .parallax-field {
-    margin-top: clamp(-112px, -10.5vw, -76px);
-    min-height: clamp(2240px, 255vw, 2680px);
+    margin-top: clamp(80px, 8vw, 108px);
+    min-height: clamp(2320px, 255vw, 2680px);
   }
   .p-card.item-3  { width: 37%; }
   .p-card.item-5  { width: 38%; }
@@ -2901,10 +2896,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: clamp(42px, 12.6vw, 112px);
   }
   .manifest-squirrel-wrap {
-    width: min(72%, 420px);
-    margin-top: -78px;
-    margin-bottom: -52px;
-    margin-left: clamp(16px, 5vw, 56px);
+    width: min(84%, 504px);
+    margin-top: 24px;
+    margin-bottom: 0;
+    margin-left: clamp(8px, 4vw, 44px);
     margin-right: auto;
   }
   .manifest-right-col {
@@ -2916,7 +2911,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-top: 22px;
   }
   .parallax-field {
-    margin-top: -76px;
+    margin-top: 76px;
     min-height: 2880px;
   }
   .p-card.item-1  { top: 0%;    left: 0%;   right: auto; width: 52%; }
@@ -3063,10 +3058,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: 23vw;
   }
   .manifest-squirrel-wrap {
-    width: 86%;
-    max-width: 300px;
-    margin-top: -52px;
-    margin-bottom: -36px;
+    width: 96%;
+    max-width: 360px;
+    margin-top: 16px;
+    margin-bottom: 0;
     margin-left: auto;
     margin-right: auto;
   }
@@ -3105,7 +3100,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-top: 18px;
   }
   .parallax-field {
-    margin-top: -28px;
+    margin-top: 48px;
     min-height: auto;
     display: flex;
     flex-direction: column;

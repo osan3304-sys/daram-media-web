@@ -427,10 +427,10 @@
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const swayLeft = isMobile ? -16 : isTablet ? -30 : -50;
-        const swayRight = isMobile ? 20 : isTablet ? 38 : 62;
-        const swayReturn = isMobile ? -12 : isTablet ? -24 : -38;
-        const yTravel = isMobile ? 48 : isTablet ? 72 : 98;
+        const swayLeft = isMobile ? -14 : isTablet ? -26 : -44;
+        const swayRight = isMobile ? 18 : isTablet ? 34 : 54;
+        const swayReturn = isMobile ? -10 : isTablet ? -20 : -32;
+        const yTravel = isMobile ? 38 : isTablet ? 58 : 78;
 
         const orbitProxy = { deg: 70, polar: 82 };
         const applyViewerOrbit = () => {
@@ -443,16 +443,21 @@
 
         if (viewer) {
           viewer.addEventListener("load", () => {
+            if (typeof viewer.resetTurntableRotation === "function") {
+              viewer.resetTurntableRotation(0);
+            }
             applyViewerOrbit();
           });
         }
 
+        // Trigger directly on manifestSquirrel while visible on screen so full 360° spin is seen in-viewport
         const charTl = window.gsap.timeline({
           scrollTrigger: {
-            trigger: manifestStage,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.15
+            trigger: manifestSquirrel,
+            start: "top 92%",
+            end: "bottom 8%",
+            scrub: 0.72,
+            onUpdate: applyViewerOrbit
           },
           onUpdate: applyViewerOrbit
         });
@@ -461,13 +466,13 @@
           charTl
             .fromTo(
               manifestSquirrel,
-              { x: swayLeft, y: yTravel, rotationZ: -3.5 },
-              { x: swayRight, y: 0, rotationZ: 3.5, ease: "sine.inOut", duration: 0.5 },
+              { x: swayLeft, y: yTravel, rotationZ: -2.8 },
+              { x: swayRight, y: 0, rotationZ: 2.8, ease: "sine.inOut", duration: 0.5 },
               0
             )
             .to(
               manifestSquirrel,
-              { x: swayReturn, y: -yTravel, rotationZ: -2.5, ease: "sine.inOut", duration: 0.5 },
+              { x: swayReturn, y: -yTravel, rotationZ: -2, ease: "sine.inOut", duration: 0.5 },
               0.5
             )
             .fromTo(
@@ -485,24 +490,24 @@
           charTl
             .fromTo(
               manifestSquirrel,
-              { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -6 },
-              { x: swayRight, y: 0, rotationY: 180, rotationZ: 6, ease: "sine.inOut", duration: 0.5 }
+              { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -5 },
+              { x: swayRight, y: 0, rotationY: 180, rotationZ: 5, ease: "sine.inOut", duration: 0.5 }
             )
             .to(
               manifestSquirrel,
-              { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -5, ease: "sine.inOut", duration: 0.5 }
+              { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -4, ease: "sine.inOut", duration: 0.5 }
             );
         }
       }
 
-      // 13-Card Dark Collage: Clean Separation of Outer Scroll Parallax (.p-card) & Inner Hover Lift/Tilt (.p-card-inner)
+      // 13-Card Dark Collage: Harmonious Multi-Plane Parallax (.p-card) & Natural Planar Hover Elevation (.p-card-inner)
       const pField = document.getElementById("parallaxField");
       const pCards = document.querySelectorAll("#parallaxField .p-card");
       if (pField && pCards.length > 0) {
         const isDesktop = window.innerWidth > 680;
-        const leaveTimers = new WeakMap();
         let isWheelScrolling = false;
         let wheelTimer = null;
+        let topCardZ = 20;
 
         if (isDesktop) {
           window.addEventListener(
@@ -526,8 +531,8 @@
           const img = card.querySelector("img");
 
           if (isDesktop) {
-            // 1. Optical Depth-Sorted Scroll Parallax on Outer .p-card ONLY (never touches .p-card-inner)
-            const speedScale = window.innerWidth <= 900 ? 540 : 860;
+            // 1. Balanced Optical Depth-Sorted Scroll Parallax (prevents cards crashing over neighbor headlines)
+            const speedScale = window.innerWidth <= 900 ? 400 : 540;
             const travel = Math.round(rawSpeed * speedScale);
             window.gsap.fromTo(
               card,
@@ -537,8 +542,8 @@
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top bottom+=160",
-                  end: "bottom top-=160",
+                  start: "top bottom+=140",
+                  end: "bottom top-=140",
                   scrub: 1.15
                 }
               }
@@ -548,10 +553,10 @@
             if (img) {
               window.gsap.fromTo(
                 img,
-                { yPercent: -9, scale: 1.18 },
+                { yPercent: -7, scale: 1.16 },
                 {
-                  yPercent: 9,
-                  scale: 1.18,
+                  yPercent: 7,
+                  scale: 1.16,
                   ease: "none",
                   scrollTrigger: {
                     trigger: card,
@@ -563,68 +568,66 @@
               );
             }
 
-            // 3. Silky Hover Elevation + Gentle 3D Card Tilt exclusively on .p-card-inner (works on all desktop mice & touch-laptops)
+            // 3. Natural Planar Magnetic Float + Persistent Deck-of-Cards Stacking (zero skew wobble, zero snap-back)
             if (inner) {
-              window.gsap.set(inner, { transformPerspective: 1100, transformOrigin: "50% 50%" });
-              const yTo = window.gsap.quickTo(inner, "y", { duration: 0.4, ease: "power3.out" });
-              const scaleTo = window.gsap.quickTo(inner, "scale", { duration: 0.4, ease: "power3.out" });
-              const rotXTo = window.gsap.quickTo(inner, "rotationX", { duration: 0.45, ease: "power3.out" });
-              const rotYTo = window.gsap.quickTo(inner, "rotationY", { duration: 0.45, ease: "power3.out" });
+              const xTo = window.gsap.quickTo(inner, "x", { duration: 0.55, ease: "power3.out" });
+              const yTo = window.gsap.quickTo(inner, "y", { duration: 0.5, ease: "power3.out" });
+              const scaleTo = window.gsap.quickTo(inner, "scale", { duration: 0.5, ease: "power3.out" });
 
-              const activateCardHover = () => {
-                const prevTimer = leaveTimers.get(card);
-                if (prevTimer) clearTimeout(prevTimer);
+              const elevateCard = () => {
+                if (card.classList.contains("is-hovered")) return;
                 pCards.forEach((other) => {
-                  if (other !== card) {
-                    const t = leaveTimers.get(other);
-                    if (t) clearTimeout(t);
-                    other.classList.remove("is-hovered");
-                    other.classList.remove("is-top-card");
-                  }
+                  if (other !== card) other.classList.remove("is-hovered");
                 });
+                topCardZ += 1;
+                if (topCardZ > 900) {
+                  // Normalize deck z-indices cleanly so it stays below header/modals
+                  const sorted = [...pCards].sort(
+                    (a, b) => (parseInt(a.style.zIndex || "6", 10) || 6) - (parseInt(b.style.zIndex || "6", 10) || 6)
+                  );
+                  sorted.forEach((el, i) => {
+                    el.style.zIndex = String(10 + i);
+                  });
+                  topCardZ = 10 + sorted.length + 1;
+                }
+                card.style.zIndex = String(topCardZ);
                 card.classList.add("is-hovered");
-                card.classList.add("is-top-card");
-                yTo(-8);
-                scaleTo(1.022);
+                yTo(-10);
+                scaleTo(1.018);
               };
 
               card.addEventListener("mouseenter", () => {
                 if (!isWheelScrolling) {
-                  activateCardHover();
+                  elevateCard();
                 }
               });
 
               card.addEventListener("mousemove", (e) => {
-                activateCardHover();
+                elevateCard();
                 const r = inner.getBoundingClientRect();
                 if (!r.width || !r.height) return;
                 const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
                 const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
                 inner.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
                 inner.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-                rotYTo((px - 0.5) * 5.5);
-                rotXTo((0.5 - py) * 4.2);
+                xTo((px - 0.5) * 8);
+                yTo(-10 + (py - 0.5) * 6);
               });
 
               card.addEventListener("mouseleave", () => {
                 card.classList.remove("is-hovered");
+                xTo(0);
                 yTo(0);
                 scaleTo(1);
-                rotXTo(0);
-                rotYTo(0);
-                const timer = setTimeout(() => {
-                  card.classList.remove("is-top-card");
-                }, 420);
-                leaveTimers.set(card, timer);
               });
             }
           } else if (inner) {
             // Mobile: smooth non-colliding upward scroll parallax glide across staggered cards
             window.gsap.fromTo(
               card,
-              { y: 26 },
+              { y: 24 },
               {
-                y: -26,
+                y: -24,
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
@@ -638,8 +641,7 @@
         });
       }
 
-      // Gallery Big Typography Downward Parallax (.gallery-sticky-center & #galleryFloatingTypo):
-      // Cards sit tucked ~1/3 underneath the title; scrolling down glides the title text DOWNWARD over the rising cards
+      // Gallery Big Typography Clean Upper Header Parallax (stays cleanly ABOVE cards, never overlaps)
       const gallerySection = document.getElementById("about");
       const galleryHeader = gallerySection ? gallerySection.querySelector(".gallery-sticky-center") : null;
       const galleryLines = document.querySelectorAll("#galleryFloatingTypo .typo-line");
@@ -647,39 +649,35 @@
 
       if (gallerySection && galleryHeader) {
         const isMobile = window.innerWidth <= 680;
-        const yStart = isMobile ? -16 : -44;
-        const yEnd = isMobile ? 112 : 295;
-
         window.gsap.fromTo(
           galleryHeader,
-          { y: yStart },
+          { y: isMobile ? 16 : 28 },
           {
-            y: yEnd,
+            y: isMobile ? -18 : -36,
             ease: "none",
             scrollTrigger: {
-              trigger: gallerySection,
-              start: "top 82%",
-              end: "top -95%",
+              trigger: galleryHeader,
+              start: "top 90%",
+              end: "bottom top",
               scrub: 1.2
             }
           }
         );
 
         if (galleryLines.length > 0) {
-          const xAmp = isMobile ? 12 : 34;
+          const xAmp = isMobile ? 10 : 24;
           galleryLines.forEach((line, idx) => {
             const dir = idx % 2 === 0 ? 1 : -1;
             window.gsap.fromTo(
               line,
-              { x: -xAmp * dir, y: 0 },
+              { x: -xAmp * dir },
               {
                 x: xAmp * dir,
-                y: idx * (isMobile ? 10 : 26),
                 ease: "none",
                 scrollTrigger: {
-                  trigger: gallerySection,
-                  start: "top 82%",
-                  end: "top -95%",
+                  trigger: galleryHeader,
+                  start: "top 90%",
+                  end: "bottom top",
                   scrub: 1.35
                 }
               }
@@ -690,15 +688,15 @@
         if (gallerySubcopy) {
           window.gsap.fromTo(
             gallerySubcopy,
-            { y: 0 },
+            { y: 10 },
             {
-              y: isMobile ? 18 : 42,
+              y: -10,
               ease: "none",
               scrollTrigger: {
-                trigger: gallerySection,
-                start: "top 82%",
-                end: "top -95%",
-                scrub: 1.45
+                trigger: galleryHeader,
+                start: "top 90%",
+                end: "bottom top",
+                scrub: 1.35
               }
             }
           );
