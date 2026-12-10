@@ -1251,8 +1251,8 @@ img {
   background: #000000;
   color: #ffffff;
   min-height: auto;
-  padding: 92px var(--section-padding-x) 104px;
-  overflow: hidden;
+  padding: 92px var(--section-padding-x) 0;
+  overflow-x: clip;
 }
 
 .gallery-sticky-center {
@@ -1382,7 +1382,7 @@ img {
 .parallax-field {
   position: relative;
   max-width: var(--container-max);
-  margin: clamp(48px, 4.2vw, 68px) auto 0;
+  margin: clamp(48px, 4.2vw, 68px) auto -36px;
   min-height: clamp(2520px, 182vw, 2680px);
   z-index: 6;
 }
@@ -1600,7 +1600,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   z-index: 10;
   background: var(--color-bg-dark);
   color: var(--color-text-light);
-  padding: 36px var(--section-padding-x) var(--section-padding-y);
+  padding: 16px var(--section-padding-x) var(--section-padding-y);
 }
 
 .section-header-block {
@@ -1694,9 +1694,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .mission-summary {
-  font-size: 15.5px;
+  font-size: 17.5px;
   color: var(--color-muted-dark);
-  line-height: 1.6;
+  line-height: 1.62;
+  word-break: keep-all;
 }
 
 .circle-arrow {
@@ -3093,7 +3094,13 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .gallery-section {
     min-height: auto;
-    padding: 80px 20px 88px;
+    padding: 80px 20px 36px;
+  }
+  .parallax-field {
+    margin-bottom: 0;
+  }
+  .mission-summary {
+    font-size: 16px;
   }
   .gallery-sticky-center .gallery-floating-typo {
     font-size: clamp(32px, 9.6vw, 48px);
