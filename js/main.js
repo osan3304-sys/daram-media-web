@@ -1229,6 +1229,29 @@
     initDrawers();
     initLangSwitch();
 
+    // Footer One-Click Email Copy & Back-to-Top Triggers
+    document.querySelectorAll(".js-copy-email").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const email = btn.dataset.email || "contact@darammedia.kr";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "COPIED ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      });
+    });
+
+    document.querySelectorAll(".js-footer-top").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     // Standalone Contact Page Form Handler (contact.html)
     const pageForm = document.getElementById("daramContactPageForm");
     if (pageForm) {
