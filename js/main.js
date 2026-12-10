@@ -495,42 +495,39 @@
         }
       }
 
-      // 13-Card Dark Collage Multi-Plane Scroll Parallax + Inner Window Parallax + Magnetic 3D Tilt + Smooth Top-Layer Hover
+      // 13-Card Dark Collage: Clean Separation of Outer Scroll Parallax (.p-card) & Inner Hover Lift/Tilt (.p-card-inner)
       const pField = document.getElementById("parallaxField");
       const pCards = document.querySelectorAll("#parallaxField .p-card");
       if (pField && pCards.length > 0) {
         const isDesktop = window.innerWidth > 680;
         const leaveTimers = new WeakMap();
+        let isWheelScrolling = false;
+        let wheelTimer = null;
 
-        pCards.forEach((card, idx) => {
-          const rawSpeed = parseFloat(card.dataset.speed || "0.18");
+        if (isDesktop) {
+          window.addEventListener(
+            "wheel",
+            () => {
+              isWheelScrolling = true;
+              document.body.classList.add("is-wheel-scrolling");
+              if (wheelTimer) clearTimeout(wheelTimer);
+              wheelTimer = setTimeout(() => {
+                isWheelScrolling = false;
+                document.body.classList.remove("is-wheel-scrolling");
+              }, 160);
+            },
+            { passive: true }
+          );
+        }
+
+        pCards.forEach((card) => {
+          const rawSpeed = parseFloat(card.dataset.speed || "-0.14");
           const inner = card.querySelector(".p-card-inner");
           const img = card.querySelector("img");
 
-          // Smooth top-layer hover elevation without abrupt pop-back on mouseleave
-          card.addEventListener("mouseenter", () => {
-            const prevTimer = leaveTimers.get(card);
-            if (prevTimer) clearTimeout(prevTimer);
-            pCards.forEach((other) => {
-              if (other !== card) {
-                const t = leaveTimers.get(other);
-                if (t) clearTimeout(t);
-                other.classList.remove("is-top-card");
-              }
-            });
-            card.classList.add("is-top-card");
-          });
-
-          card.addEventListener("mouseleave", () => {
-            const timer = setTimeout(() => {
-              card.classList.remove("is-top-card");
-            }, 380);
-            leaveTimers.set(card, timer);
-          });
-
           if (isDesktop) {
-            // 1. Amplified Opposing Up & Down Multi-Speed Card Parallax with silky scrub inertia
-            const speedScale = window.innerWidth <= 900 ? 640 : 1160;
+            // 1. Optical Depth-Sorted Scroll Parallax on Outer .p-card ONLY (never touches .p-card-inner)
+            const speedScale = window.innerWidth <= 900 ? 540 : 860;
             const travel = Math.round(rawSpeed * speedScale);
             window.gsap.fromTo(
               card,
@@ -540,69 +537,85 @@
                 ease: "none",
                 scrollTrigger: {
                   trigger: card,
-                  start: "top bottom+=220",
-                  end: "bottom top-=220",
-                  scrub: 1.25
+                  start: "top bottom+=160",
+                  end: "bottom top-=160",
+                  scrub: 1.15
                 }
               }
             );
 
-            // 2. Deeper Inner-Frame Window Parallax on Photo Cards (3D window depth)
+            // 2. Inner-Frame Window Parallax on Photo Cards
             if (img) {
               window.gsap.fromTo(
                 img,
-                { yPercent: -11, scale: 1.22 },
+                { yPercent: -9, scale: 1.18 },
                 {
-                  yPercent: 11,
-                  scale: 1.22,
+                  yPercent: 9,
+                  scale: 1.18,
                   ease: "none",
                   scrollTrigger: {
                     trigger: card,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 1.4
+                    scrub: 1.3
                   }
                 }
               );
             }
 
-            // 3. Soft Entrance Unfold as each card enters viewport
+            // 3. Silky Hover Elevation + Gentle 3D Card Tilt exclusively on .p-card-inner (works on all desktop mice & touch-laptops)
             if (inner) {
-              window.gsap.fromTo(
-                inner,
-                { scale: 0.93 },
-                {
-                  scale: 1,
-                  duration: 1.15,
-                  ease: "power3.out",
-                  scrollTrigger: {
-                    trigger: card,
-                    start: "top 94%",
-                    toggleActions: "play none none reverse"
-                  }
-                }
-              );
+              window.gsap.set(inner, { transformPerspective: 1100, transformOrigin: "50% 50%" });
+              const yTo = window.gsap.quickTo(inner, "y", { duration: 0.4, ease: "power3.out" });
+              const scaleTo = window.gsap.quickTo(inner, "scale", { duration: 0.4, ease: "power3.out" });
+              const rotXTo = window.gsap.quickTo(inner, "rotationX", { duration: 0.45, ease: "power3.out" });
+              const rotYTo = window.gsap.quickTo(inner, "rotationY", { duration: 0.45, ease: "power3.out" });
 
-              // 4. Magnetic 3D Perspective Tilt + Radial Lime Spotlight Glare on Mouse Move
-              const rotXTo = window.gsap.quickTo(inner, "rotationX", { duration: 0.55, ease: "power3.out" });
-              const rotYTo = window.gsap.quickTo(inner, "rotationY", { duration: 0.55, ease: "power3.out" });
-              const scaleTo = window.gsap.quickTo(inner, "scale", { duration: 0.55, ease: "power3.out" });
+              const activateCardHover = () => {
+                const prevTimer = leaveTimers.get(card);
+                if (prevTimer) clearTimeout(prevTimer);
+                pCards.forEach((other) => {
+                  if (other !== card) {
+                    const t = leaveTimers.get(other);
+                    if (t) clearTimeout(t);
+                    other.classList.remove("is-hovered");
+                    other.classList.remove("is-top-card");
+                  }
+                });
+                card.classList.add("is-hovered");
+                card.classList.add("is-top-card");
+                yTo(-8);
+                scaleTo(1.022);
+              };
+
+              card.addEventListener("mouseenter", () => {
+                if (!isWheelScrolling) {
+                  activateCardHover();
+                }
+              });
 
               card.addEventListener("mousemove", (e) => {
-                const r = card.getBoundingClientRect();
-                const px = (e.clientX - r.left) / r.width;
-                const py = (e.clientY - r.top) / r.height;
-                card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-                card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-                rotYTo((px - 0.5) * 9);
-                rotXTo((0.5 - py) * 7);
-                scaleTo(1.028);
+                activateCardHover();
+                const r = inner.getBoundingClientRect();
+                if (!r.width || !r.height) return;
+                const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+                const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+                inner.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+                inner.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+                rotYTo((px - 0.5) * 5.5);
+                rotXTo((0.5 - py) * 4.2);
               });
 
               card.addEventListener("mouseleave", () => {
+                card.classList.remove("is-hovered");
+                yTo(0);
+                scaleTo(1);
                 rotXTo(0);
                 rotYTo(0);
-                scaleTo(1);
+                const timer = setTimeout(() => {
+                  card.classList.remove("is-top-card");
+                }, 420);
+                leaveTimers.set(card, timer);
               });
             }
           } else if (inner) {
