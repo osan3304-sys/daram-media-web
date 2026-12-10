@@ -1349,19 +1349,22 @@ img {
 
 .p-card {
   position: absolute;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  opacity: 0.76;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+  opacity: 0.84;
   cursor: pointer;
   will-change: transform;
-  transition: opacity 0.38s ease, border-color 0.38s ease;
+  transition: opacity 0.38s ease, border-color 0.38s ease, box-shadow 0.38s ease;
 }
 
 .p-card:hover {
-  opacity: 1;
-  border-color: rgba(163, 245, 82, 0.55);
+  z-index: 11 !important;
+  opacity: 1 !important;
+  border-color: rgba(163, 245, 82, 0.72);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.88);
 }
 
 .p-card-inner {
@@ -1419,9 +1422,9 @@ img {
   justify-content: space-between;
 }
 
-.poster-card.is-dark { background: #0d0d0d; color: #ffffff; }
+.poster-card.is-dark { background: linear-gradient(155deg, #171917 0%, #0b0c0b 100%); color: #ffffff; }
 .poster-card.is-lime { background: var(--color-lime); color: #000000; }
-.poster-card.is-white { background: #ffffff; color: #111111; border: 1px solid var(--border-light); }
+.poster-card.is-white { background: #f2efe9; color: #111111; border: 1px solid rgba(255, 255, 255, 0.25); }
 
 .poster-card .p-badge {
   font-family: var(--font-condensed);
@@ -1432,10 +1435,11 @@ img {
 }
 
 .poster-card h4 {
-  font-size: clamp(19px, 2vw, 28px);
+  font-size: clamp(20px, 2.2vw, 32px);
   font-weight: 800;
-  line-height: 1.18;
+  line-height: 1.24;
   letter-spacing: -0.03em;
+  word-break: keep-all;
 }
 
 .poster-card p {
@@ -1443,19 +1447,20 @@ img {
   opacity: 0.78;
 }
 
-.p-card.item-1  { top: 0%;   left: 0%;   width: 42%; aspect-ratio: 16 / 10; }
-.p-card.item-2  { top: 4%;   right: 0%;  width: 36%; aspect-ratio: 16 / 10; }
-.p-card.item-3  { top: 17%;  left: 2%;   width: 28%; aspect-ratio: 3 / 4; }
-.p-card.item-4  { top: 19%;  right: 0%;  width: 44%; aspect-ratio: 16 / 10; }
-.p-card.item-5  { top: 35%;  left: 0%;   width: 32%; aspect-ratio: 4 / 5; }
-.p-card.item-6  { top: 36%;  right: 1%;  width: 38%; aspect-ratio: 16 / 10; }
-.p-card.item-7  { top: 49%;  left: 35%;  width: 26%; aspect-ratio: 4 / 5; }
-.p-card.item-8  { top: 54%;  right: 0%;  width: 42%; aspect-ratio: 16 / 10; }
-.p-card.item-9  { top: 55%;  left: 0%;   width: 29%; aspect-ratio: 1 / 1; }
-.p-card.item-10 { top: 70%;  left: 34%;  width: 28%; aspect-ratio: 4 / 5; }
-.p-card.item-11 { top: 72%;  right: 0%;  width: 36%; aspect-ratio: 4 / 3; }
-.p-card.item-12 { top: 74%;  left: 0%;   width: 32%; aspect-ratio: 16 / 10; }
-.p-card.item-13 { top: 88%;  left: 30%;  width: 40%; aspect-ratio: 16 / 10; }
+/* Editorial Overlapping Collage: Giant Back-Layer Canvases + Crisp Foreground Accent Overlaps */
+.p-card.item-1  { top: 0%;   left: -2%;  width: 50%; aspect-ratio: 16 / 10; z-index: 2; opacity: 0.72; }
+.p-card.item-2  { top: 5%;   right: -1%; width: 42%; aspect-ratio: 16 / 10; z-index: 4; opacity: 0.88; }
+.p-card.item-3  { top: 14%;  left: 6%;   width: 31%; aspect-ratio: 3 / 4;   z-index: 5; opacity: 0.95; }
+.p-card.item-4  { top: 17%;  right: 2%;  width: 52%; aspect-ratio: 16 / 10; z-index: 2; opacity: 0.74; }
+.p-card.item-5  { top: 31%;  left: -1%;  width: 34%; aspect-ratio: 4 / 5;   z-index: 6; opacity: 0.96; }
+.p-card.item-6  { top: 33%;  right: 8%;  width: 46%; aspect-ratio: 16 / 10; z-index: 3; opacity: 0.84; }
+.p-card.item-7  { top: 43%;  left: 29%;  width: 30%; aspect-ratio: 4 / 5;   z-index: 5; opacity: 0.94; }
+.p-card.item-8  { top: 49%;  right: -2%; width: 52%; aspect-ratio: 16 / 10; z-index: 2; opacity: 0.76; }
+.p-card.item-9  { top: 52%;  left: 2%;   width: 33%; aspect-ratio: 1 / 1;   z-index: 4; opacity: 0.92; }
+.p-card.item-10 { top: 65%;  left: 27%;  width: 34%; aspect-ratio: 4 / 5;   z-index: 6; opacity: 0.95; }
+.p-card.item-11 { top: 68%;  right: -1%; width: 45%; aspect-ratio: 4 / 3;   z-index: 3; opacity: 0.82; }
+.p-card.item-12 { top: 72%;  left: -1%;  width: 38%; aspect-ratio: 16 / 10; z-index: 5; opacity: 0.92; }
+.p-card.item-13 { top: 85%;  left: 22%;  width: 54%; aspect-ratio: 16 / 10; z-index: 4; opacity: 0.88; }
 
 /* ==========================================================================
    SECTION 04: VINYL X DARK SERVICES + SLIDE-OVER DRAWER (.mission-section)
