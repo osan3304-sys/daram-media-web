@@ -552,7 +552,7 @@
         pCards.forEach((card) => {
           const rawSpeed = parseFloat(card.dataset.speed || "-0.14");
           const inner = card.querySelector(".p-card-inner");
-          const img = card.querySelector("img");
+          const img = card.querySelector("img:not([src*='.svg'])");
 
           if (isDesktop) {
             // 1. Balanced Optical Depth-Sorted Scroll Parallax (strictly 0-deg upright alignment, zero card rotation)
