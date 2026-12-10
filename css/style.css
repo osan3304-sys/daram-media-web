@@ -3034,3 +3034,47 @@ img {
     padding: 28px 22px;
   }
 }
+
+@media (max-width: 680px) {
+  .about-hero {
+    min-height: 78vh;
+    padding: 108px 20px 64px;
+  }
+  .about-hero__tagline-top {
+    font-size: clamp(36px, 11vw, 54px);
+    line-height: 1.02;
+  }
+  .about-hero__tagline-bottom {
+    margin-top: 32px;
+    max-width: 100%;
+    text-align: left;
+    align-self: flex-start;
+  }
+  .about-hero__lead {
+    font-size: clamp(18px, 4.9vw, 21px);
+    line-height: 1.56;
+    text-align: left;
+  }
+  .about-intro {
+    padding: 64px 20px;
+  }
+  .service-detail-card,
+  .contact-page-form,
+  .contact-guide-card {
+    padding: 24px 20px;
+  }
+  .page-push {
+    padding: 64px 20px 0;
+  }
+  .page-push__title {
+    font-size: clamp(38px, 11.5vw, 56px);
+  }
+  .page-push__link {
+    font-size: 17px;
+    padding: 11px 20px;
+    margin-top: 22px;
+  }
+  .page-push__image {
+    margin-top: 40px;
+  }
+}
