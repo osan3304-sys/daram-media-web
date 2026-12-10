@@ -1924,63 +1924,318 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 .insight-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 24px;
 }
 
 .insight-card {
-  background: var(--color-bg-card-light);
-  border: 1px solid var(--border-light);
-  border-radius: 14px;
-  padding: 34px 30px;
+  background: #f7f6f3;
+  border: 1px solid rgba(21, 21, 21, 0.09);
+  border-radius: 22px;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 350px;
-  transition: transform 0.35s var(--ease-expo), border-color 0.3s ease, box-shadow 0.35s ease;
+  min-height: 460px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.045);
+  transition: transform 0.4s var(--ease-expo), border-color 0.3s ease, box-shadow 0.4s var(--ease-expo);
 }
 
 .insight-card:hover {
-  transform: translateY(-6px);
-  border-color: #000000;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.08);
+  transform: translateY(-7px);
+  border-color: rgba(21, 21, 21, 0.28);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.1);
 }
 
-.insight-card-top {
+/* Top Half Visual Header (Reference Style 1: 3 Distinct Graphic Banners) */
+.insight-card-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Card 01 Visual: Sage 3x3 Bento Tile Grid */
+.insight-card-visual.is-bento-sage {
+  background: #8cc29b;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 26px;
-  font-family: var(--font-condensed);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--color-muted-light);
+  justify-content: center;
 }
 
-.insight-card h3 {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.28;
-  margin-bottom: 14px;
+.bento-sage-grid {
+  width: 96%;
+  height: 122%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 11px;
+  transition: transform 0.6s var(--ease-expo);
 }
 
-.insight-card p {
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--color-muted-light);
-  margin-bottom: 26px;
+.insight-card:hover .bento-sage-grid {
+  transform: scale(1.035);
 }
 
-.insight-tags {
+.sage-tile {
+  border-radius: 13px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sage-tile.is-soft {
+  background: rgba(235, 247, 237, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.sage-tile.is-figure {
+  background: #e9e2d4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.sage-tile.is-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sage-tile.is-char-tile {
+  background: #ece5d8;
+}
+
+.sage-tile.is-char-tile img {
+  object-fit: contain;
+  transform: scale(1.14);
+}
+
+.sage-tile.is-corner-char {
+  background: #cfc9d6;
+}
+
+.sage-tile.is-white-brand {
+  background: #ffffff;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(18, 42, 26, 0.14);
+}
+
+.sage-tile.is-white-brand .sb-lenses {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.sage-tile.is-white-brand .sb-lenses i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  border: 1.5px solid #111111;
+}
+
+.sage-tile.is-white-brand strong {
+  font-family: var(--font-condensed);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+/* Card 02 Visual: Warm Yellow-Lime Canvas + Fanned Thumbnails + Floating Black Geometric Tile */
+.insight-card-visual.is-fan-showcase {
+  background: linear-gradient(180deg, #f2de79 0%, #ead367 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fan-strip {
+  position: relative;
+  width: 108%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fan-thumb {
+  position: absolute;
+  width: 31%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #181818;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.fan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fan-thumb.is-left-far {
+  transform: translateX(-165%) scale(0.88);
+  z-index: 1;
+}
+
+.fan-thumb.is-left {
+  transform: translateX(-82%) scale(0.96);
+  z-index: 2;
+}
+
+.fan-thumb.is-right {
+  transform: translateX(82%) scale(0.96);
+  z-index: 2;
+}
+
+.fan-thumb.is-right-far {
+  transform: translateX(165%) scale(0.88);
+  z-index: 1;
+}
+
+.insight-card:hover .fan-thumb.is-left {
+  transform: translateX(-90%) rotate(-2.5deg) scale(0.98);
+}
+
+.insight-card:hover .fan-thumb.is-right {
+  transform: translateX(90%) rotate(2.5deg) scale(0.98);
+}
+
+.fan-center-emblem {
+  position: relative;
+  z-index: 4;
+  width: 38%;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background: #141414;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.insight-card:hover .fan-center-emblem {
+  transform: scale(1.05);
+}
+
+.fan-center-emblem svg {
+  width: 82%;
+  height: auto;
+}
+
+/* Card 03 Visual: Deep Obsidian Wave Canvas + Bold Geometric Dual-Arrow Mark */
+.insight-card-visual.is-obsidian-mark {
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.obsidian-wave-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46%;
+  pointer-events: none;
+}
+
+.obsidian-emblem-svg {
+  position: relative;
+  z-index: 2;
+  width: 36%;
+  height: auto;
+  margin-top: 12px;
+  transition: transform 0.55s var(--ease-expo);
+}
+
+.insight-card:hover .obsidian-emblem-svg {
+  transform: translateY(-4px) scale(1.05);
+}
+
+/* Lower Clean Card Body + Dual White Pill Chips */
+.insight-card-body {
+  padding: 28px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 24px;
+  background: #f7f6f3;
+}
+
+.insight-card-copy h3 {
+  font-size: clamp(20px, 1.55vw, 23.5px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  color: #161616;
+  margin-bottom: 10px;
+  word-break: keep-all;
+}
+
+.insight-card-copy p {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: rgba(21, 21, 21, 0.62);
+  margin-bottom: 0;
+  word-break: keep-all;
+}
+
+.insight-pills {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-light);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-text-dark);
+}
+
+.insight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 21, 21, 0.07);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #1d1d1d;
+  line-height: 1;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-expo);
+}
+
+.insight-pill .pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #70c989;
+  flex-shrink: 0;
+}
+
+.insight-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.78;
+}
+
+.insight-pill.is-read:hover {
+  background: #111111;
+  border-color: #111111;
+  color: var(--color-lime);
+  transform: translateY(-1px);
 }
 
 .process-strip {
@@ -2910,11 +3165,18 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     gap: 16px;
   }
   .insight-card {
-    padding: 26px 22px;
-    min-height: 310px;
+    padding: 0;
+    min-height: 410px;
   }
-  .insight-card h3 {
-    font-size: 21px;
+  .insight-card-body {
+    padding: 22px 20px 20px;
+    gap: 20px;
+  }
+  .insight-card-copy h3 {
+    font-size: 19px;
+  }
+  .insight-card-copy p {
+    font-size: 13.5px;
   }
   .process-strip {
     grid-template-columns: repeat(3, 1fr);
@@ -2975,9 +3237,24 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .p-card.item-13 { top: 83.5%; left: 21%;  right: auto; width: 58%; }
   .insight-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
   .insight-card {
+    padding: 0;
     min-height: auto;
+  }
+  .insight-card-visual {
+    aspect-ratio: 16 / 9.6;
+  }
+  .insight-card-body {
+    padding: 24px 24px 22px;
+    gap: 22px;
+  }
+  .insight-card-copy h3 {
+    font-size: 21px;
+  }
+  .insight-card-copy p {
+    font-size: 14.5px;
   }
   .process-strip {
     grid-template-columns: 1fr 1fr;
@@ -3254,6 +3531,19 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     width: 40px;
     height: 40px;
     font-size: 17px;
+  }
+  .insight-card {
+    border-radius: 18px;
+  }
+  .insight-card-visual {
+    aspect-ratio: 16 / 10.2;
+  }
+  .insight-card-body {
+    padding: 22px 20px 20px;
+    gap: 18px;
+  }
+  .insight-card-copy h3 {
+    font-size: 19.5px;
   }
   .process-strip,
   .form-row-2 {
