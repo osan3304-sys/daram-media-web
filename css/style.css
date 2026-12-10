@@ -916,6 +916,10 @@ img {
   flex: 1;
 }
 
+.hero-cards-dots {
+  display: none;
+}
+
 .escape-spec-card {
   padding: 36px 34px 34px;
   display: flex;
@@ -2285,27 +2289,134 @@ img {
     --section-padding-y: 72px;
   }
   .header {
-    height: 86px;
-    padding: 16px 20px;
+    height: 68px;
+    padding: 12px 20px;
   }
   .brand-logo {
-    height: 54px;
-    min-width: 118px;
+    height: 40px;
+    min-width: 96px;
   }
   .brand-logo svg {
-    height: 50px;
+    height: 36px;
+  }
+  .escape-hero {
+    min-height: auto;
+    padding: 0 20px 64px;
+  }
+  .escape-hero__grid {
+    padding-top: 108px;
   }
   .escape-hero__tagline {
-    font-size: clamp(32px, 8.8vw, 46px);
+    font-size: clamp(36px, 10.4vw, 48px);
+    line-height: 1.06;
+    margin-left: 0;
+  }
+  .escape-hero__pin-slot {
+    margin-top: 22px;
+  }
+  .escape-knockout-btn {
+    font-size: 17px;
+    padding: 11px 20px;
+    gap: 8px;
+  }
+  .escape-hero__aside {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 52px;
+    text-align: left;
+    max-width: 100%;
+  }
+  .escape-hero__desc {
+    font-size: clamp(18px, 4.9vw, 21px);
+    line-height: 1.56;
+    text-align: left;
   }
   .escape-hero__desc .line-mask {
     white-space: normal;
   }
+  .escape-hero__push {
+    margin: 48px auto 0;
+    gap: 16px;
+  }
+  .escape-hero__cards-col {
+    gap: 16px;
+    width: 100%;
+    overflow: visible;
+  }
+  .escape-hero__cards-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding: 3px 20px 6px;
+    margin: 0 -20px;
+    scrollbar-width: none;
+  }
+  .escape-hero__cards-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .escape-spec-card {
+    flex: 0 0 84%;
+    scroll-snap-align: center;
+    padding: 24px 22px;
+    gap: 18px;
+  }
+  .escape-spec-top {
+    gap: 6px;
+  }
+  .escape-spec-top h4 {
+    font-size: 34px;
+  }
+  .escape-spec-top span {
+    font-size: 15px;
+  }
+  .escape-spec-table {
+    font-size: 15.5px;
+    gap: 11px;
+    padding-top: 18px;
+  }
+  .hero-cards-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .hero-cards-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(245, 244, 242, 0.34);
+    transition: width 0.32s var(--ease-expo), background-color 0.25s ease;
+  }
+  .hero-cards-dots button.is-active {
+    width: 26px;
+    background: var(--color-lime);
+  }
   .manifest-giant-word {
     font-size: 23vw;
   }
+  .manifest-word-bottom {
+    font-size: clamp(32px, 11.4vw, 48px);
+  }
   .manifest-steps li {
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 32px 1fr;
+    font-size: 17px;
+  }
+  .manifest-steps li .step-kor {
+    font-size: 15.5px;
+  }
+  .manifest-cta-copy {
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+  .manifest-black-btn {
+    font-size: 17px;
+    padding: 11px 18px;
   }
   .credentials-strip {
     grid-template-columns: 1fr 1fr;

@@ -971,12 +971,113 @@
   }
 
   /* ------------------------------------------------------------------------
+     9. MOBILE HERO 3-CARD ROLLING CAROUSEL (Auto-Roll + Swipe + Dot Sync)
+     ------------------------------------------------------------------------ */
+  function initMobileHeroCarousel() {
+    const track = document.querySelector(".escape-hero__cards-grid");
+    const dotsWrap = document.getElementById("heroCardsDots");
+    if (!track || !dotsWrap) return;
+
+    const cards = Array.from(track.querySelectorAll(".escape-spec-card"));
+    const dots = Array.from(dotsWrap.querySelectorAll("button[data-slide]"));
+    if (cards.length < 2) return;
+
+    let currentIdx = 0;
+    let autoTimer = null;
+    let userPaused = false;
+
+    const setActiveDot = (idx) => {
+      currentIdx = idx;
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    };
+
+    const scrollToCard = (idx) => {
+      const target = cards[idx];
+      if (!target) return;
+      const offset = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, offset), behavior: "smooth" });
+      setActiveDot(idx);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.slide || 0);
+        scrollToCard(idx);
+        restartAuto();
+      });
+    });
+
+    let scrollDebounce = null;
+    track.addEventListener("scroll", () => {
+      if (window.innerWidth > 680) return;
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        cards.forEach((card, i) => {
+          const cardCenter = card.offsetLeft + card.clientWidth / 2;
+          const dist = Math.abs(center - cardCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        setActiveDot(closest);
+      }, 80);
+    }, { passive: true });
+
+    const startAuto = () => {
+      stopAuto();
+      if (window.innerWidth > 680 || userPaused) return;
+      autoTimer = setInterval(() => {
+        if (window.innerWidth > 680 || userPaused) return;
+        const nextIdx = (currentIdx + 1) % cards.length;
+        scrollToCard(nextIdx);
+      }, 3600);
+    };
+
+    const stopAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
+    const restartAuto = () => {
+      stopAuto();
+      startAuto();
+    };
+
+    track.addEventListener("touchstart", () => {
+      userPaused = true;
+      stopAuto();
+    }, { passive: true });
+
+    track.addEventListener("touchend", () => {
+      userPaused = false;
+      setTimeout(startAuto, 4000);
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth <= 680) {
+        startAuto();
+      } else {
+        stopAuto();
+      }
+    });
+
+    startAuto();
+  }
+
+  /* ------------------------------------------------------------------------
      BOOT
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     initCharacterScatter();
     initRevealObservers();
     initScrollMotion();
+    initMobileHeroCarousel();
     initCursorAndPreview();
     initNavigation();
     initProjectFilter();
