@@ -221,6 +221,7 @@
           words.forEach((wordStr, wIdx) => {
             const wordSpan = document.createElement("span");
             wordSpan.className = "word";
+            wordSpan.dataset.word = wordStr;
             Array.from(wordStr).forEach((ch) => {
               const charSpan = document.createElement("span");
               charSpan.className = "char";

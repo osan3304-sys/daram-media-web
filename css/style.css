@@ -1251,6 +1251,10 @@ img {
   display: none !important;
 }
 
+.manifest-word-bottom .word[data-word="DESIGN"] {
+  color: var(--color-lime);
+}
+
 /* ==========================================================================
    SECTION 03: VINYL X 300VH WARM BEIGE PARALLAX GALLERY (.gallery-section)
    ========================================================================== */
