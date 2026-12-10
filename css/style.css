@@ -1066,6 +1066,7 @@ img {
   flex-direction: column;
   align-items: flex-start;
   padding-top: 8px;
+  perspective: 1200px;
 }
 
 .manifest-word-human {
@@ -1077,10 +1078,11 @@ img {
 .manifest-squirrel-wrap {
   position: relative;
   z-index: 3;
-  width: min(82%, 490px);
-  margin-top: clamp(-140px, -9.5vw, -64px);
-  margin-left: clamp(28px, 5vw, 96px);
+  width: min(88%, 530px);
+  margin-top: clamp(-110px, -7.5vw, -48px);
+  margin-left: clamp(12px, 3vw, 56px);
   pointer-events: auto;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 

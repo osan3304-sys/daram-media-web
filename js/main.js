@@ -420,20 +420,30 @@
       }
 
       if (manifestStage && manifestSquirrel) {
-        window.gsap.fromTo(
-          manifestSquirrel,
-          { y: 58 },
-          {
-            y: -52,
-            ease: "none",
-            scrollTrigger: {
-              trigger: manifestStage,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.4
-            }
+        const isMobile = window.innerWidth <= 768;
+        const swayLeft = isMobile ? -20 : -56;
+        const swayRight = isMobile ? 24 : 68;
+        const swayReturn = isMobile ? -16 : -44;
+
+        const charTl = window.gsap.timeline({
+          scrollTrigger: {
+            trigger: manifestStage,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.4
           }
-        );
+        });
+
+        charTl
+          .fromTo(
+            manifestSquirrel,
+            { x: swayLeft, y: 54, rotationY: 0, rotationZ: -5 },
+            { x: swayRight, y: 12, rotationY: 180, rotationZ: 5, ease: "sine.inOut", duration: 0.5 }
+          )
+          .to(
+            manifestSquirrel,
+            { x: swayReturn, y: -48, rotationY: 360, rotationZ: -4, ease: "sine.inOut", duration: 0.5 }
+          );
       }
 
       // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
