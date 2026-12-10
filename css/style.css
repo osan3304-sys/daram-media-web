@@ -1382,8 +1382,8 @@ img {
 .parallax-field {
   position: relative;
   max-width: var(--container-max);
-  margin: clamp(116px, 9.5vw, 156px) auto 0;
-  min-height: clamp(2480px, 178vw, 2680px);
+  margin: clamp(48px, 4.2vw, 68px) auto 0;
+  min-height: clamp(2440px, 175vw, 2640px);
   z-index: 6;
 }
 
@@ -1582,9 +1582,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 .p-card.item-7  { top: 45%;   left: 23%;   width: 29.5%; aspect-ratio: 4 / 5;   z-index: 6; }
 .p-card.item-8  { top: 54.5%; right: 0%;   width: 48%;   aspect-ratio: 16 / 10; z-index: 2; }
 .p-card.item-9  { top: 57.5%; left: 0.5%;  width: 30.5%; aspect-ratio: 1 / 1;   z-index: 5; }
-.p-card.item-11 { top: 68.5%; right: 0.5%; width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; }
-.p-card.item-12 { top: 71%;   left: 2%;    width: 41.5%; aspect-ratio: 16 / 10; z-index: 3; }
-.p-card.item-13 { top: 80.5%; left: 27%;   right: auto;  width: 46%;            aspect-ratio: 16 / 10; z-index: 7; }
+.p-card.item-11 { top: 68%;   right: 0.5%; width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; }
+.p-card.item-12 { top: 67%;   left: 2%;    width: 41.5%; aspect-ratio: 16 / 10; z-index: 3; }
+.p-card.item-13 { top: 81%;   left: 27%;   right: auto;  width: 46%;            aspect-ratio: 16 / 10; z-index: 7; }
 
 .p-card.item-2 .p-card-meta,
 .p-card.item-11 .p-card-meta {
@@ -2826,7 +2826,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     padding-top: 16px;
   }
   .parallax-field {
-    margin-top: clamp(80px, 8vw, 108px);
+    margin-top: clamp(40px, 4.5vw, 56px);
     min-height: clamp(2320px, 255vw, 2680px);
   }
   .p-card.item-3  { left: 32.5%; width: 35%; }
@@ -2916,7 +2916,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-top: 22px;
   }
   .parallax-field {
-    margin-top: 76px;
+    margin-top: 42px;
     min-height: 2680px;
   }
   .p-card.item-1  { top: 0%;    left: 0%;   right: auto; width: 52%; }
@@ -2928,8 +2928,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .p-card.item-7  { top: 47.5%; left: 22%;  right: auto; width: 45%; }
   .p-card.item-8  { top: 57%;   left: auto; right: 0%;   width: 52%; }
   .p-card.item-9  { top: 61%;   left: 0%;   right: auto; width: 44%; }
-  .p-card.item-11 { top: 71.5%; left: auto; right: 0%;   width: 50%; }
-  .p-card.item-12 { top: 74%;   left: 0%;   right: auto; width: 48%; }
+  .p-card.item-11 { top: 71%;   left: auto; right: 0%;   width: 50%; }
+  .p-card.item-12 { top: 70.5%; left: 0%;   right: auto; width: 48%; }
   .p-card.item-13 { top: 83.5%; left: 21%;  right: auto; width: 58%; }
   .insight-grid {
     grid-template-columns: 1fr;
@@ -3104,7 +3104,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-top: 18px;
   }
   .parallax-field {
-    margin-top: 48px;
+    margin-top: 28px;
     min-height: auto;
     display: flex;
     flex-direction: column;
