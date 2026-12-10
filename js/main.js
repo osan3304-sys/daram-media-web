@@ -466,12 +466,21 @@
         });
 
         if (viewer) {
-          viewer.addEventListener("load", () => {
+          const markViewerReady = () => {
             if (typeof viewer.resetTurntableRotation === "function") {
               viewer.resetTurntableRotation(0);
             }
             applyViewerOrbit();
-          });
+            requestAnimationFrame(() => {
+              applyViewerOrbit();
+              viewer.classList.add("is-ready");
+            });
+          };
+          if (viewer.loaded) {
+            markViewerReady();
+          } else {
+            viewer.addEventListener("load", markViewerReady, { once: true });
+          }
         }
 
         // Full 720° (2x complete 360° revolutions: 70° -> 790°) while visible on screen + scroll-velocity spin boost

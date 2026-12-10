@@ -1114,6 +1114,12 @@ img {
   outline: none;
   pointer-events: auto;
   cursor: grab;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+}
+
+.manifest-character-viewer.is-ready {
+  opacity: 1;
 }
 
 .manifest-character-viewer:active {
@@ -1607,11 +1613,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 .p-card.item-2  { top: 1.8%;  right: 0%;   width: 41%;   aspect-ratio: 16 / 10; z-index: 3; --float-amp: -8px; --float-dur: 5.3s; --float-delay: -2.1s; }
 .p-card.item-3  { top: 10.6%; left: 35%;   width: 30%;   aspect-ratio: 4 / 5;   z-index: 6; --float-amp: 6px;  --float-dur: 3.9s; --float-delay: -1.3s; }
 .p-card.item-4  { top: 20.4%; right: 0.5%; width: 48%;   aspect-ratio: 16 / 10; z-index: 2; --float-amp: -7px; --float-dur: 5.7s; --float-delay: -3.4s; }
-.p-card.item-5  { top: 22.8%; left: 0.5%;  width: 29.5%; aspect-ratio: 4 / 5;   z-index: 5; --float-amp: 8px;  --float-dur: 4.3s; --float-delay: -0.9s; }
-.p-card.item-6  { top: 40.4%; left: 19%;   right: auto;  width: 34.5%;          aspect-ratio: 16 / 10; z-index: 6; --float-amp: -6px; --float-dur: 5.1s; --float-delay: -2.7s; }
-.p-card.item-7  { top: 35.4%; left: auto;  right: 2%;    width: 28.5%;          aspect-ratio: 4 / 5;   z-index: 5; --float-amp: 9px;  --float-dur: 4.8s; --float-delay: -1.8s; }
-.p-card.item-8  { top: 53.0%; right: 0%;   width: 47%;   aspect-ratio: 16 / 10; z-index: 2; --float-amp: -7px; --float-dur: 5.5s; --float-delay: -4.1s; }
-.p-card.item-9  { top: 54.4%; left: 0%;    width: 29.5%; aspect-ratio: 1 / 1;   z-index: 5; --float-amp: 6px;  --float-dur: 4.1s; --float-delay: -2.4s; }
+.p-card.item-5  { top: 21.8%; left: 0%;    width: 29.5%; aspect-ratio: 4 / 5;   z-index: 5; --float-amp: 8px;  --float-dur: 4.3s; --float-delay: -0.9s; }
+.p-card.item-6  { top: 39.2%; left: 16%;   right: auto;  width: 45%;            aspect-ratio: 16 / 10; z-index: 6; --float-amp: -6px; --float-dur: 5.1s; --float-delay: -2.7s; }
+.p-card.item-7  { top: 35.2%; left: auto;  right: 1%;    width: 28%;            aspect-ratio: 4 / 5;   z-index: 5; --float-amp: 9px;  --float-dur: 4.8s; --float-delay: -1.8s; }
+.p-card.item-8  { top: 54.4%; right: 0%;   width: 47%;   aspect-ratio: 16 / 10; z-index: 2; --float-amp: -7px; --float-dur: 5.5s; --float-delay: -4.1s; }
+.p-card.item-9  { top: 55.2%; left: 0%;    width: 29.5%; aspect-ratio: 1 / 1;   z-index: 5; --float-amp: 6px;  --float-dur: 4.1s; --float-delay: -2.4s; }
 .p-card.item-11 { top: 70.2%; right: 0%;   width: 43.5%; aspect-ratio: 16 / 10; z-index: 4; --float-amp: -8px; --float-dur: 5.2s; --float-delay: -1.1s; }
 .p-card.item-12 { top: 70.2%; left: 3.5%;  width: 41%;   aspect-ratio: 16 / 10; z-index: 3; --float-amp: 7px;  --float-dur: 4.5s; --float-delay: -3.2s; }
 .p-card.item-13 { top: 81.4%; left: 27%;   right: auto;  width: 46%;            aspect-ratio: 16 / 10; z-index: 7; --float-amp: -7px; --float-dur: 4.9s; --float-delay: -0.7s; }
@@ -2862,7 +2868,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .p-card.item-3  { left: 32.5%; width: 35%; }
   .p-card.item-5  { width: 34%; }
-  .p-card.item-6  { left: 16%; right: auto; width: 38%; }
+  .p-card.item-6  { left: 14%; right: auto; width: 47%; }
   .p-card.item-7  { left: auto; right: 1.5%; width: 34%; }
   .p-card.item-9  { width: 34%; }
   .p-card.item-13 { left: 25%; width: 50%; }
@@ -2956,7 +2962,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .p-card.item-3  { top: 13%;   left: 27%;  right: auto; width: 46%; }
   .p-card.item-4  { top: 23.5%; left: auto; right: 0%;   width: 53%; }
   .p-card.item-5  { top: 28%;   left: 0%;   right: auto; width: 44%; }
-  .p-card.item-6  { top: 43%;   left: 10%;  right: auto; width: 48%; }
+  .p-card.item-6  { top: 42%;   left: 6%;   right: auto; width: 56%; }
   .p-card.item-7  { top: 37%;   left: auto; right: 1%;   width: 43%; }
   .p-card.item-8  { top: 56%;   left: auto; right: 0%;   width: 52%; }
   .p-card.item-9  { top: 58.5%; left: 0%;   right: auto; width: 43%; }
@@ -3180,7 +3186,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     align-self: center !important;
   }
   .p-card.item-6 {
-    width: 84% !important;
+    width: 96% !important;
     align-self: flex-start !important;
   }
   .p-card.item-7 {
