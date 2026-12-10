@@ -159,21 +159,24 @@
       if (titleEl.dataset.splitDone === "1") return;
       titleEl.dataset.splitDone = "1";
 
-      // Calm editorial line-by-line fade-up motion for the main Hero headline
-      if (titleEl.classList.contains("escape-hero__tagline")) {
+      // Calm editorial line-by-line fade-up motion for the main Hero & Subpage Hero headlines
+      if (
+        titleEl.classList.contains("escape-hero__tagline") ||
+        titleEl.classList.contains("about-hero__tagline-top")
+      ) {
         const lines = Array.from(titleEl.children);
         const ctaSlot = document.getElementById("heroPinSlot");
         if (hasGSAP && lines.length > 0) {
           window.gsap.fromTo(
             lines,
-            { y: 22, opacity: 0 },
+            { y: 24, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 1.9,
+              duration: 1.65,
               ease: "power2.out",
-              stagger: 0.28,
-              delay: 0.25
+              stagger: 0.2,
+              delay: 0.2
             }
           );
           if (ctaSlot) {
@@ -183,9 +186,9 @@
               {
                 y: 0,
                 opacity: 1,
-                duration: 1.5,
+                duration: 1.4,
                 ease: "power2.out",
-                delay: 1.05
+                delay: 0.9
               }
             );
           }

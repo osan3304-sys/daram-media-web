@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261210-25" />
+  <link rel="stylesheet" href="css/style.css?v=20261210-33" />
 </head>
 <body>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"><span>VIEW</span></div>
@@ -57,7 +57,7 @@
   </aside>
 
   <main>
-    <!-- 01. ESCAPE.CAFE /PAGES/ABOUT STYLE SUBPAGE HERO -->
+    <!-- 01. SUBPAGE HERO -->
     <section class="about-hero" id="heroSection" data-theme="dark">
       <div class="about-hero__media">
         <div class="about-hero__media-inner" id="heroParallaxImg">
@@ -65,136 +65,153 @@
         </div>
       </div>
       <div class="about-hero__inner">
-        <h1 class="about-hero__tagline-top js-anim-big-title" data-immediate="true">
-          <div>웹에서 시작해,</div>
-          <div>필요한 모든</div>
-          <div>채널로.</div>
-        </h1>
+        <div>
+          <div class="about-hero__eyebrow"><span class="dual-lenses"><i></i><i></i></span><span>02 · CORE CAPABILITIES</span></div>
+          <h1 class="about-hero__tagline-top js-anim-big-title" data-immediate="true">
+            <div>웹에서 시작해,</div>
+            <div>브랜드가 만나는</div>
+            <div>모든 채널로.</div>
+          </h1>
+        </div>
 
-        <p class="about-hero__text js-anim-lines">
-          <span class="line-mask"><span class="line-inner" style="--line-idx:0;">지금 필요한 한 가지 작업부터 시작할 수 있습니다.</span></span>
-          <span class="line-mask"><span class="line-inner" style="--line-idx:1;">웹사이트에 담은 브랜드의 이야기를 영상, SNS,</span></span>
-          <span class="line-mask"><span class="line-inner" style="--line-idx:2;">디지털 캠페인과 AI 실무 역량으로 이어갑니다.</span></span>
-        </p>
+        <div class="about-hero__bottom-bar">
+          <p class="about-hero__text js-anim-lines">
+            <span class="line-mask"><span class="line-inner" style="--line-idx:0;">지금 필요한 <strong>한 가지 작업부터 가볍게 시작</strong>할 수 있습니다.</span></span>
+            <span class="line-mask"><span class="line-inner" style="--line-idx:1;">웹사이트에 담은 브랜드의 이야기를 영상, SNS,</span></span>
+            <span class="line-mask"><span class="line-inner" style="--line-idx:2;">디지털 캠페인과 <strong>AI 실무 역량</strong>으로 한 흐름에 연결합니다.</span></span>
+          </p>
 
-        <div class="about-hero__tagline-bottom js-anim-big-title">
-          <div>FOUR</div>
-          <div>CAPABILITIES.</div>
+          <div class="about-hero__tagline-bottom js-anim-big-title">
+            <div>FOUR</div>
+            <div>SERVICES.</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 02. EDITORIAL INTRO -->
-    <section class="about-intro" data-theme="light">
+    <section class="about-intro" data-theme="light" style="padding-bottom:76px;">
       <div class="container">
         <nav class="sub-breadcrumbs" aria-label="Breadcrumb">
           <a href="index.html">HOME</a> <span>/</span> <span>02 SERVICES</span>
         </nav>
-        <p class="about-intro__statement js-anim-in">
-          목적에 맞지 않는 불필요한 기능은 덜어내고, 방문자가 찾고자 하는 정보와 문의 동선에 집중합니다. 필요한 서비스부터 선택해 단계적으로 확장할 수 있습니다.
+        <p class="about-intro__statement js-anim-in" style="margin-bottom:0;">
+          목적에 맞지 않는 불필요한 기능은 덜어내고, <strong>방문자가 찾는 핵심 정보와 자연스러운 문의 동선</strong>에 집중합니다. 조직의 일정과 예산에 맞춰 필요한 서비스부터 단계적으로 확장하세요.
         </p>
       </div>
     </section>
 
-    <!-- 03. 4 FULL SERVICE DETAIL MODULES -->
+    <!-- 03. 4 VISUAL SERVICE DETAIL MODULES -->
     <section class="sub-services-section" data-theme="dark">
       <div class="container">
         <div class="service-detail-list">
           <article class="service-detail-card" id="web">
+            <div class="service-detail-visual">
+              <img src="assets/studio-hero.jpg" alt="웹 디자인·구축 PC 모바일 반응형 화면" />
+            </div>
             <div class="service-detail-left">
-              <span class="svc-idx">01 · WEB DESIGN &amp; DEVELOPMENT</span>
+              <span class="svc-idx">01 · WEB DESIGN &amp; BUILD</span>
               <h3>웹 디자인·구축</h3>
-              <p>필요한 정보를 쉽게 찾고 문의로 이어지는 반응형 웹사이트를 기획, 디자인, 구현, 운영 인계까지 원스톱으로 제작합니다.</p>
-              <a href="contact.html?service=웹 디자인·구축" class="btn-lime" data-cursor="larger">웹 디자인 문의하기 ↗</a>
+              <p>필요한 정보를 쉽게 찾고 문의로 자연스럽게 이어지는 반응형 웹사이트를 기획부터 UI/UX 디자인, 프론트엔드 구현, 운영 인계까지 한 흐름으로 제작합니다.</p>
+              <a href="contact.html?service=웹 디자인·구축" class="btn-lime" data-cursor="larger">웹 디자인 문의 ↗</a>
             </div>
             <div class="service-detail-right">
               <div class="svc-meta-box">
-                <h4>WHO IT'S FOR · 이런 분께 맞습니다</h4>
+                <h4>WHO IT'S FOR · 추천 대상</h4>
                 <ul>
-                  <li>• 신뢰감 있게 조직과 사업을 소개하고 싶은 대학·기관·기업</li>
-                  <li>• 모바일 환경과 최신 브랜드 기준에 맞춰 리뉴얼이 필요한 팀</li>
+                  <li>신뢰감 있게 조직과 사업을 소개하고 싶은 대학·기관·기업</li>
+                  <li>모바일 환경과 최신 브랜드 기준에 맞춰 전면 리뉴얼이 필요한 팀</li>
                 </ul>
               </div>
               <div class="svc-meta-box">
-                <h4>DELIVERABLES · 받게 되는 결과물</h4>
+                <h4>DELIVERABLES · 제공 결과물</h4>
                 <ul>
-                  <li>• 사이트맵·투뎁스 GNB 기획안 &amp; UI 시안</li>
-                  <li>• PC·모바일 반응형 웹사이트 &amp; 운영 가이드 인계</li>
+                  <li>사이트맵·투뎁스 GNB 기획안 &amp; 3일 내 첫 화면 UI 시안</li>
+                  <li>PC·모바일 실기기 검수 반응형 웹사이트 &amp; 운영 매뉴얼</li>
                 </ul>
               </div>
             </div>
           </article>
 
           <article class="service-detail-card" id="content">
+            <div class="service-detail-visual">
+              <img src="assets/work-osan.jpg" alt="브랜드 콘텐츠 및 시각 아카이브 제작" />
+            </div>
             <div class="service-detail-left">
               <span class="svc-idx">02 · BRAND CONTENT</span>
               <h3>브랜드 콘텐츠</h3>
-              <p>브랜드의 이야기를 보고 기억하는 콘텐츠로 풀어냅니다. 웹사이트 핵심 메시지를 영상, 숏폼, SNS 그래픽으로 일관되게 확장합니다.</p>
-              <a href="contact.html?service=브랜드 콘텐츠" class="btn-lime" data-cursor="larger">콘텐츠 제작 문의하기 ↗</a>
+              <p>웹사이트에 정리한 브랜드의 이야기를 영상, 숏폼, SNS 그래픽으로 일관되게 확장해 고객이 보고 오래 기억하는 시각 콘텐츠를 제작합니다.</p>
+              <a href="contact.html?service=브랜드 콘텐츠" class="btn-lime" data-cursor="larger">콘텐츠 제작 문의 ↗</a>
             </div>
             <div class="service-detail-right">
               <div class="svc-meta-box">
-                <h4>WHO IT'S FOR · 이런 분께 맞습니다</h4>
+                <h4>WHO IT'S FOR · 추천 대상</h4>
                 <ul>
-                  <li>• 홈페이지 오픈 후 유튜브·릴스·인스타그램 접점을 넓히려는 브랜드</li>
-                  <li>• 서비스 강점을 짧은 영상과 직관적 그래픽으로 전하고 싶은 팀</li>
+                  <li>홈페이지 오픈 후 유튜브·릴스·인스타그램 접점을 넓히려는 브랜드</li>
+                  <li>서비스 강점을 짧은 영상과 직관적 그래픽으로 전하고 싶은 팀</li>
                 </ul>
               </div>
               <div class="svc-meta-box">
-                <h4>DELIVERABLES · 받게 되는 결과물</h4>
+                <h4>DELIVERABLES · 제공 결과물</h4>
                 <ul>
-                  <li>• 채널별 콘텐츠 기획안 및 스토리보드</li>
-                  <li>• 마스터 홍보 영상, 숏폼 패키지, SNS 디자인 템플릿</li>
+                  <li>채널별 시리즈 기획안 및 촬영·모션 스토리보드</li>
+                  <li>마스터 홍보 영상, 숏폼 패키지, SNS 브랜드 그래픽 템플릿</li>
                 </ul>
               </div>
             </div>
           </article>
 
           <article class="service-detail-card" id="campaign">
+            <div class="service-detail-visual">
+              <img src="assets/work-smbexel.jpg" alt="디지털 캠페인 전환 랜딩 및 소재" />
+            </div>
             <div class="service-detail-left">
               <span class="svc-idx">03 · DIGITAL CAMPAIGN</span>
               <h3>디지털 캠페인</h3>
-              <p>닿아야 할 사람에게 브랜드의 이야기가 정확히 도달하도록 전환형 랜딩 페이지, 광고 소재, 유입·전환 운영을 통합 설계합니다.</p>
-              <a href="contact.html?service=디지털 캠페인" class="btn-lime" data-cursor="larger">캠페인 문의하기 ↗</a>
+              <p>닿아야 할 사람에게 브랜드의 이야기가 정확히 도달하도록 전환형 랜딩 페이지와 매체별 캠페인 소재, 유입·전환 동선을 통합 설계합니다.</p>
+              <a href="contact.html?service=디지털 캠페인" class="btn-lime" data-cursor="larger">캠페인 문의 ↗</a>
             </div>
             <div class="service-detail-right">
               <div class="svc-meta-box">
-                <h4>WHO IT'S FOR · 이런 분께 맞습니다</h4>
+                <h4>WHO IT'S FOR · 추천 대상</h4>
                 <ul>
-                  <li>• 행사 모집, 신규 런칭, 입시·교육생 모집 등 명확한 전환 목표가 있는 팀</li>
-                  <li>• 광고 유입부터 문의 접수까지 끊김 없는 랜딩 동선이 필요한 곳</li>
+                  <li>행사 모집, 신규 런칭, 입시·교육생 모집 등 명확한 전환 목표가 있는 조직</li>
+                  <li>광고 유입부터 문의 접수까지 끊김 없는 설득 흐름이 필요한 브랜드</li>
                 </ul>
               </div>
               <div class="svc-meta-box">
-                <h4>DELIVERABLES · 받게 되는 결과물</h4>
+                <h4>DELIVERABLES · 제공 결과물</h4>
                 <ul>
-                  <li>• 타깃·메시지 캠페인 전략서 및 전용 랜딩 페이지</li>
-                  <li>• 매체별 배너·영상 소재 세트 및 전환 리포트</li>
+                  <li>타깃·오퍼 전략서 및 고전환 전용 랜딩 페이지</li>
+                  <li>메타·구글·국내 매체용 광고 소재 세트 및 성과 요약 리포트</li>
                 </ul>
               </div>
             </div>
           </article>
 
           <article class="service-detail-card" id="ai">
+            <div class="service-detail-visual">
+              <img src="assets/work-ai.svg" alt="생성형 AI 비주얼·영상 실무 교육" />
+            </div>
             <div class="service-detail-left">
               <span class="svc-idx">04 · AI CONTENT TRAINING</span>
               <h3>AI 실무 교육</h3>
-              <p>직접 만들며 배우는 실무형 AI 콘텐츠 제작 교육입니다. 생성형 이미지·영상 제작부터 브랜드 기준 품질 검수까지 실습합니다.</p>
-              <a href="contact.html?service=AI 실무 교육" class="btn-lime" data-cursor="larger">AI 교육 문의하기 ↗</a>
+              <p>직접 만들며 배우는 실무형 AI 콘텐츠 제작 교육입니다. 생성형 이미지·영상 제작부터 사람이 브랜드 품질 기준으로 다듬고 검수하는 노하우까지 실습합니다.</p>
+              <a href="contact.html?service=AI 실무 교육" class="btn-lime" data-cursor="larger">AI 교육 문의 ↗</a>
             </div>
             <div class="service-detail-right">
               <div class="svc-meta-box">
-                <h4>WHO IT'S FOR · 이런 분께 맞습니다</h4>
+                <h4>WHO IT'S FOR · 추천 대상</h4>
                 <ul>
-                  <li>• 홍보·마케팅·디자인 실무진의 AI 활용 역량을 높이고 싶은 기관·기업</li>
-                  <li>• 현업 수준의 생성형 비주얼·영상 워크플로우 실습을 원하는 대학</li>
+                  <li>홍보·마케팅·디자인 실무진의 AI 콘텐츠 역량을 높이고 싶은 기관·기업</li>
+                  <li>현업 수준의 생성형 비주얼·영상 워크플로우 실습을 원하는 대학 학과</li>
                 </ul>
               </div>
               <div class="svc-meta-box">
-                <h4>DELIVERABLES · 받게 되는 결과물</h4>
+                <h4>DELIVERABLES · 제공 결과물</h4>
                 <ul>
-                  <li>• 조직 맞춤형 커리큘럼 &amp; 실무 프롬프트북</li>
-                  <li>• 참가자별 이미지·영상 완성작 &amp; 품질 검수 가이드</li>
+                  <li>조직 실무 과제 기반 커스텀 강의안 &amp; 프롬프트북</li>
+                  <li>참가자별 이미지·영상 완성 산출물 &amp; 사내 AI 품질 검수 가이드</li>
                 </ul>
               </div>
             </div>
@@ -203,28 +220,104 @@
       </div>
     </section>
 
-    <!-- 04. CROSS-PAGE PUSH BANNER -->
-    <section class="page-push" data-theme="light">
-      <p class="page-push__title js-anim-big-title">SELECTED<br/>WORKS</p>
-      <a href="work.html" class="page-push__link" data-cursor="larger">03 · PORTFOLIO 보기 ↗</a>
-      <div class="page-push__image">
-        <img src="assets/sub-work.jpg" alt="다람미디어 대표 프로젝트" />
+    <!-- 04. ARCHITECTURAL SPLIT NEXT-PAGE BANNER -->
+    <section class="page-push" data-theme="light" style="padding-top:96px;">
+      <div class="page-push__card">
+        <div class="page-push__content">
+          <div>
+            <div class="page-push__eyebrow"><span class="dual-lenses"><i></i><i></i></span><span>NEXT · 03 PORTFOLIO</span></div>
+            <p class="page-push__title" style="margin-top:14px;">SELECTED WORKS.</p>
+            <p class="page-push__desc" style="margin-top:14px;">대학 학과, B2B 기업, 국제 컨퍼런스, 생성형 AI 워크숍까지 실제 현장에서 검증된 대표 프로젝트를 확인해 보세요.</p>
+          </div>
+          <a href="work.html" class="page-push__link" data-cursor="larger">VIEW PORTFOLIO ↗</a>
+        </div>
+        <div class="page-push__image">
+          <img src="assets/sub-work.jpg" alt="다람미디어 대표 프로젝트" />
+        </div>
       </div>
     </section>
 
-    <section class="contact-section" data-theme="dark">
+    <!-- 05. GLOBAL SENIOR EDITORIAL FOOTER -->
+    <footer class="site-footer site-footer--standalone" data-theme="dark">
       <div class="container">
-        <div class="contact-info-grid">
-          <div class="contact-info-item"><small>EMAIL</small><strong><a href="mailto:contact@darammedia.kr">CONTACT@DARAMMEDIA.KR</a></strong><span>평균 1영업일 이내 회신</span></div>
-          <div class="contact-info-item"><small>LEADERSHIP</small><strong>다람미디어 · 대표 안상일</strong><span>기획 · UI/UX · 콘텐츠 · AI 교육</span></div>
-          <div class="contact-info-item"><small>NAVIGATION</small><strong><a href="studio.html">STUDIO</a> · <a href="services.html">SERVICES</a> · <a href="work.html">PORTFOLIO</a> · <a href="contact.html">CONTACT</a></strong><span>다람미디어 리뉴얼 사이트맵</span></div>
+        <div class="footer-top-bar">
+          <div class="footer-brand-block">
+            <a href="index.html" class="footer-logo" aria-label="다람미디어 홈">
+              <svg viewBox="438 184 1292 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="daram media">
+                <g fill="#A3F552"><circle cx="825" cy="568" r="67.1"/><circle cx="1247" cy="568" r="67.1"/></g>
+                <g class="logo-ink">
+                  <path fill-rule="evenodd" d="M635 449V370a34 34 0 0 1 68 0v277a34 34 0 0 1-67 8c-20 17-45 26-71 26-70 0-126-56-126-126s56-128 126-128c25 0 48 8 70 22ZM568 488a66 66 0 1 0 0 132 66 66 0 0 0 0-132Z"/>
+                  <path fill-rule="evenodd" d="M710 554c0-69 56-126 125-126 16 0 31 3 49 3 29 0 43-10 68-34 47-47 94-85 173-94 8-1 13-2 8-10-10-16-6-36 6-45 10-8 24-8 33 1 11-11 30-8 37 7 4 7 5 15 4 22 23 9 47 27 49 51 3 24-14 41-39 45-14 2-25 6-35 12-3 2-5-1-3-5 4-12 14-18 31-21 17-3 29-12 29-26 0-20-20-36-43-43-7-2-9-5-7-13 2-8 0-18-8-18-5 0-8 5-8 12 0 8-3 12-7 12-5 0-6-5-7-10-2-10-8-15-14-12-8 4-7 16 0 28 11 18 5 29-18 32-75 9-116 50-159 98-18 20-25 27-30 35-6 10-1 22 4 33 11 22 16 43 16 66v93a34 34 0 0 1-63 16c-19 12-42 18-66 18-69 0-125-56-125-127ZM837 487a67 67 0 1 0 0 134 67 67 0 0 0 0-134Z"/>
+                  <path class="logo-ink-stroke" d="M918 380c-44 24-92-6-91-64 2-60 57-119 131-119 47 0 90 29 105 72" fill="none" stroke-width="22" stroke-linecap="round"/>
+                  <circle cx="1203" cy="322" r="10.5"/>
+                  <path d="M1022 420c53-44 126-48 179-5 6 5 6 11 3 15-4 4-9 3-14 0-48-34-104-32-165-6-4 2-6-1-3-4Z"/>
+                  <path d="M976 475a34 34 0 0 1 66-16c16-15 39-25 62-25 22 0 38 13 38 34 0 18-13 35-34 35h-12c-28 0-53 20-53 48v96a34 34 0 0 1-67 0Z"/>
+                  <path fill-rule="evenodd" d="M1132 554c0-70 57-126 127-126s128 56 128 126v93a34 34 0 0 1-63 17c-18 11-41 17-65 17-70 0-127-57-127-127ZM1259 487a67 67 0 1 0 0 134 67 67 0 0 0 0-134Z"/>
+                  <path d="M1397 537c0-57 43-101 98-101 26 0 49 9 68 26 18-17 42-26 68-26 55 0 98 44 98 101v110a34 34 0 0 1-68 0V536a32 32 0 1 0-64 0v111a34 34 0 0 1-68 0V536a32 32 0 1 0-64 0v111a34 34 0 0 1-68 0Z"/>
+                  <g><path d="M1277 733a12 12 0 0 1 22-6c12-11 28-11 39 0 6-5 14-8 23-8 21 0 35 15 35 36v33a11 11 0 1 1-23 0v-33a12 12 0 0 0-24 0v33a11 11 0 1 1-23 0v-33a13 13 0 0 0-26 0v33a11 11 0 1 1-23 0Z"/><path fill-rule="evenodd" d="M1449 719c23 0 41 17 41 39 0 6-4 9-10 9h-49c4 10 12 14 21 14 7 0 13-3 18-7 5-4 11-3 14 1 4 5 2 10-2 14-8 7-18 12-31 12-25 0-42-18-42-41 0-24 17-41 40-41Zm-18 30h37c-3-7-10-11-18-11-9 0-16 4-19 11Z"/><path fill-rule="evenodd" d="M1564 727v-27a11 11 0 1 1 23 0v88a11 11 0 0 1-21 6c-6 4-14 7-22 7-23 0-41-18-41-41s18-41 41-41c8 0 15 3 20 8Zm-19 13a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z"/><circle cx="1616" cy="700" r="11.5"/><rect x="1605" y="720" width="22" height="80" rx="11"/><path fill-rule="evenodd" d="M1683 719c9 0 17 3 23 8a12 12 0 0 1 23 5v56a12 12 0 0 1-22 6c-7 5-15 7-24 7-23 0-41-18-41-41s18-41 41-41Zm1 21a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z"/></g>
+                </g>
+              </svg>
+            </a>
+            <p class="footer-brand-tagline">
+              <strong>Humans × AI Agents</strong> — 고객의 진심과 방문자의 시선을 함께 바라보며, 웹사이트부터 브랜드를 만나는 모든 화면을 정성껏 설계합니다.
+            </p>
+          </div>
+          <div class="footer-direct-cta">
+            <span class="footer-mail-label">DIRECT PROJECT INQUIRY</span>
+            <a href="mailto:contact@darammedia.kr" class="footer-mail-big" data-cursor="larger">CONTACT@DARAMMEDIA.KR</a>
+          </div>
         </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>01 · SITEMAP</h4>
+            <div class="footer-links">
+              <a href="studio.html"><span class="f-num">01</span> Studio · 스튜디오 소개</a>
+              <a href="services.html"><span class="f-num">02</span> Services · 제공 서비스</a>
+              <a href="work.html"><span class="f-num">03</span> Portfolio · 대표 사례</a>
+              <a href="contact.html"><span class="f-num">04</span> Contact · 프로젝트 문의</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>02 · CAPABILITIES</h4>
+            <div class="footer-links">
+              <a href="#web">웹 디자인 · 반응형 구축</a>
+              <a href="#content">브랜드 영상 · 숏폼 콘텐츠</a>
+              <a href="#campaign">전환형 랜딩 · 디지털 캠페인</a>
+              <a href="#ai">생성형 AI 실무 제작 교육</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>03 · SELECTED WORKS</h4>
+            <div class="footer-links">
+              <a href="work.html">오산대학교 디지털콘텐츠디자인과</a>
+              <a href="work.html">SM 벡셀 (SM BEXEL) 공식 웹사이트</a>
+              <a href="work.html">Shepherd CCS Summit 2024</a>
+              <a href="work.html">생성형 AI 비주얼·영상 워크숍</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>04 · STUDIO &amp; LEADERSHIP</h4>
+            <ul class="footer-links">
+              <li>다람미디어 (DARAM MEDIA)</li>
+              <li>대표 · 총괄 디렉터 안상일</li>
+              <li>평균 1영업일 이내 직접 검토·회신</li>
+            </ul>
+            <a href="contact.html" class="footer-pill-cta" data-cursor="larger">START A PROJECT ↗</a>
+          </div>
+        </div>
+
         <div class="contact-footer-bottom">
-          <div>© DARAM MEDIA. All rights reserved.</div>
-          <div><a href="index.html">HOME</a> &nbsp;·&nbsp; <a href="contact.html">프로젝트 문의 ↗</a></div>
+          <div>© 2026 DARAM MEDIA. All rights reserved.</div>
+          <div class="footer-bottom-links">
+            <a href="index.html">HOME</a>
+            <a href="studio.html">STUDIO</a>
+            <a href="work.html">PORTFOLIO</a>
+            <a href="contact.html">CONTACT ↗</a>
+          </div>
         </div>
       </div>
-    </section>
+    </footer>
   </main>
 
   <div class="floating-corner-bar">
@@ -234,6 +327,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261210-25"></script>
+  <script src="js/main.js?v=20261210-33"></script>
 </body>
 </html>

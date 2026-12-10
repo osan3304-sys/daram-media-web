@@ -11,12 +11,11 @@
   <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261210-25" />
+  <link rel="stylesheet" href="css/style.css?v=20261210-33" />
 </head>
 <body>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"><span>VIEW</span></div>
 
-  <!-- Fixed Header (English GNB + 150% Logo + Hamburger) -->
   <header class="header is-dark-surface" id="siteHeader">
     <a href="index.html" class="brand-logo" data-cursor="larger" aria-label="다람미디어 홈">
       <svg viewBox="438 184 1292 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="daram media">
@@ -41,7 +40,6 @@
     </div>
   </header>
 
-  <!-- Full-Screen Overlay Menu -->
   <aside class="menu-overlay" id="menuOverlay" aria-hidden="true">
     <div class="menu-overlay-grid">
       <nav class="menu-nav" aria-label="전체화면 메뉴">
@@ -60,7 +58,7 @@
   </aside>
 
   <main>
-    <!-- 01. ESCAPE.CAFE /PAGES/ABOUT STYLE SUBPAGE HERO -->
+    <!-- 01. SUBPAGE HERO -->
     <section class="about-hero" id="heroSection" data-theme="dark">
       <div class="about-hero__media">
         <div class="about-hero__media-inner" id="heroParallaxImg">
@@ -68,27 +66,31 @@
         </div>
       </div>
       <div class="about-hero__inner">
-        <h1 class="about-hero__tagline-top js-anim-big-title" data-immediate="true">
-          <div>방향과</div>
-          <div>품질은</div>
-          <div>사람이</div>
-          <div>책임집니다.</div>
-        </h1>
+        <div>
+          <div class="about-hero__eyebrow"><span class="dual-lenses"><i></i><i></i></span><span>01 · STUDIO &amp; PHILOSOPHY</span></div>
+          <h1 class="about-hero__tagline-top js-anim-big-title" data-immediate="true">
+            <div>방향과 품질은</div>
+            <div>끝까지 사람이</div>
+            <div>책임집니다.</div>
+          </h1>
+        </div>
 
-        <p class="about-hero__text js-anim-lines">
-          <span class="line-mask"><span class="line-inner" style="--line-idx:0;">다람미디어는 고객의 이야기를 깊이 듣고,</span></span>
-          <span class="line-mask"><span class="line-inner" style="--line-idx:1;">그 진심이 웹과 디자인을 통해 사람들에게</span></span>
-          <span class="line-mask"><span class="line-inner" style="--line-idx:2;">온전히 닿도록 만드는 디지털 스튜디오입니다.</span></span>
-        </p>
+        <div class="about-hero__bottom-bar">
+          <p class="about-hero__text js-anim-lines">
+            <span class="line-mask"><span class="line-inner" style="--line-idx:0;">다람미디어는 <strong>고객의 이야기를 깊이 듣고,</strong></span></span>
+            <span class="line-mask"><span class="line-inner" style="--line-idx:1;">그 진심이 웹과 디자인을 통해 사람들에게</span></span>
+            <span class="line-mask"><span class="line-inner" style="--line-idx:2;"><strong>자연스럽게 닿도록 설계하는</strong> 디지털 스튜디오입니다.</span></span>
+          </p>
 
-        <div class="about-hero__tagline-bottom js-anim-big-title">
-          <div>DARAM</div>
-          <div>STUDIO.</div>
+          <div class="about-hero__tagline-bottom js-anim-big-title">
+            <div>DARAM</div>
+            <div>STUDIO.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. EDITORIAL INTRO + ASYMMETRIC MEDIA (escape.cafe .aboutIntro) -->
+    <!-- 02. EDITORIAL INTRO + ASYMMETRIC MEDIA -->
     <section class="about-intro" data-theme="light">
       <div class="container">
         <nav class="sub-breadcrumbs" aria-label="Breadcrumb">
@@ -96,7 +98,7 @@
         </nav>
 
         <p class="about-intro__statement js-anim-in">
-          빠르게 움직이고, 깊이 보고, 한 땀 한 땀 만듭니다. 좋은 웹사이트는 화려한 장식이 아니라, 처음 방문한 사람이 브랜드의 진심을 3초 안에 이해하고 다음 행동으로 자연스럽게 이동할 때 완성됩니다.
+          <strong>빠르게 움직이고, 깊이 관찰하며, 정성껏 완성합니다.</strong> 좋은 웹사이트는 화려한 장식이 아니라 처음 방문한 사람이 브랜드의 가치를 단숨에 이해하고 다음 행동으로 자연스럽게 이어질 때 완성됩니다.
         </p>
 
         <div class="about-intro__asymmetric">
@@ -106,24 +108,35 @@
             </div>
           </div>
           <div class="about-intro__lead-col js-anim-in">
+            <span class="lead-badge"><span class="dual-lenses"><i></i><i></i></span> LEADERSHIP &amp; CRAFT</span>
             <h2>안상일 대표 &amp; 크리에이티브 팀</h2>
             <p>
-              프로젝트의 목적과 필요한 범위를 가장 먼저 정리하고, 기획과 디자인의 방향을 대표가 직접 검토합니다. 대학 학과, B2B 기업, 국제 행사, 로컬 브랜드까지 조직의 규모와 예산에 맞춰 가장 실용적인 웹·콘텐츠·마케팅·AI 교육 범위를 조율합니다.
+              프로젝트의 목적과 필요한 범위를 가장 먼저 정리하고, 기획과 디자인의 핵심 방향을 대표가 직접 검토합니다. 대학 학과, B2B 기업, 국제 행사, 로컬 브랜드까지 조직의 규모와 예산에 맞춰 가장 실용적인 웹·콘텐츠·마케팅·AI 교육 범위를 조율합니다.
             </p>
             <p>
-              AI는 조사와 초안 탐색의 속도를 높이는 도구로 적극 활용하지만, 브랜드의 목소리를 다듬는 문장, 여백의 밀도, 모바일 첫 화면과 문의 버튼의 최종 품질 승인은 사람이 끝까지 책임집니다.
+              AI 에이전트는 조사와 초안 탐색의 속도를 높이는 파트너로 적극 활용하되, 브랜드의 목소리를 다듬는 문장, 여백의 밀도, 모바일 첫 화면과 문의 동선의 최종 품질 승인은 사람이 끝까지 책임집니다.
             </p>
           </div>
         </div>
 
         <div class="about-intro__lower-row">
-          <div class="about-intro__body-col1 js-anim-in">
-            <strong>진정성과 관찰 (Two Lenses)</strong><br/><br/>
-            다람미디어 로고 속 두 개의 라임색 원은 '고객의 진심'과 '방문자의 시선'을 함께 바라보는 두 개의 렌즈를 뜻합니다. 공급자 중심의 말이 아닌 방문자가 찾는 정보를 기준으로 화면을 설계합니다.
+          <div class="about-intro__body-col1 studio-value-card js-anim-in">
+            <div>
+              <span class="val-num">01 · TWO LENSES</span>
+              <h3 style="margin-top:12px;">고객의 진심과 방문자의 시선</h3>
+            </div>
+            <p>
+              로고 속 두 개의 라임색 렌즈는 공급자의 일방적인 설명이 아니라, '고객이 전하고 싶은 본질'과 '방문자가 실제로 찾는 정보'를 동시에 관찰하는 다람미디어의 설계 원칙을 상징합니다.
+            </p>
           </div>
-          <div class="about-intro__body-col2 js-anim-in">
-            <strong>민첩함과 정성 (Agile Craft)</strong><br/><br/>
-            방향이 잡히면 3일 안에 눈으로 확인할 수 있는 첫 화면과 선택지를 공유합니다. 공개 전 실제 PC와 모바일 기기에서 전수 검수한 뒤 담당자가 직접 운영할 수 있도록 깔끔하게 인계합니다.
+          <div class="about-intro__body-col2 studio-value-card js-anim-in">
+            <div>
+              <span class="val-num">02 · AGILE CRAFT</span>
+              <h3 style="margin-top:12px;">3일 내 첫 화면 공유 &amp; 실기기 검수</h3>
+            </div>
+            <p>
+              방향이 잡히면 3일 안에 눈으로 확인할 수 있는 첫 화면 시안과 선택지를 공유합니다. 공개 전 실제 PC와 모바일 기기에서 전수 검수한 뒤 담당자가 직접 운영할 수 있도록 깔끔하게 인계합니다.
+            </p>
           </div>
           <div class="about-intro__float-photo js-parallax-in">
             <div class="parallax-img-inner">
@@ -134,7 +147,7 @@
       </div>
     </section>
 
-    <!-- 03. 3 CORE PRINCIPLES + 5-STEP PROCESS -->
+    <!-- 03. 5-STEP PROCESS -->
     <section class="insight-section" id="process" data-theme="light">
       <div class="container">
         <div class="section-header-block">
@@ -142,38 +155,113 @@
           <h2 class="section-display-title">5 STEPS TO LAUNCH.</h2>
         </div>
         <div class="process-strip">
-          <div class="process-step"><small>STEP 01</small><strong>발견</strong><span>고객의 목표, 기존 자료, 방문자가 찾는 핵심 질문을 정리합니다.</span></div>
-          <div class="process-step"><small>STEP 02</small><strong>방향 제안</strong><span>사이트맵과 첫 화면 시안을 3일 내 빠르게 공유하고 범위를 확정합니다.</span></div>
-          <div class="process-step"><small>STEP 03</small><strong>디자인·구현</strong><span>PC·모바일 반응형 UI와 브랜드 콘텐츠를 정교하게 구현합니다.</span></div>
-          <div class="process-step"><small>STEP 04</small><strong>검수·공개</strong><span>실기기 탐색·문의 동선과 검색 노출(SEO) 기준을 전수 점검합니다.</span></div>
-          <div class="process-step"><small>STEP 05</small><strong>운영 인계</strong><span>공개 후에도 직접 공지·콘텐츠를 관리하도록 가이드를 인계합니다.</span></div>
+          <div class="process-step"><small>STEP 01</small><strong>발견 · 관찰</strong><span>고객의 목표, 기존 자료, 방문자가 찾는 핵심 질문을 정리합니다.</span></div>
+          <div class="process-step"><small>STEP 02</small><strong>3일 내 첫 화면</strong><span>사이트맵과 첫 화면 시안을 빠르게 공유하고 제작 범위를 확정합니다.</span></div>
+          <div class="process-step"><small>STEP 03</small><strong>디자인 · 구현</strong><span>PC·모바일 반응형 UI와 브랜드 콘텐츠를 정교하게 구현합니다.</span></div>
+          <div class="process-step"><small>STEP 04</small><strong>실기기 검수</strong><span>실제 데스크톱·모바일 탐색 동선과 검색 노출(SEO)을 전수 점검합니다.</span></div>
+          <div class="process-step"><small>STEP 05</small><strong>운영 인계</strong><span>공개 후 담당자가 직접 공지·콘텐츠를 관리하도록 가이드를 전달합니다.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 04. ESCAPE.CAFE CROSS-PAGE PUSH BANNER -->
-    <section class="page-push" data-theme="light">
-      <p class="page-push__title js-anim-big-title">EXPLORE<br/>SERVICES</p>
-      <a href="services.html" class="page-push__link" data-cursor="larger">02 · SERVICES 보기 ↗</a>
-      <div class="page-push__image">
-        <img src="assets/sub-services.jpg" alt="다람미디어 서비스 안내" />
+    <!-- 04. ARCHITECTURAL SPLIT NEXT-PAGE BANNER -->
+    <section class="page-push" data-theme="light" style="padding-top:96px;">
+      <div class="page-push__card">
+        <div class="page-push__content">
+          <div>
+            <div class="page-push__eyebrow"><span class="dual-lenses"><i></i><i></i></span><span>NEXT · 02 SERVICES</span></div>
+            <p class="page-push__title" style="margin-top:14px;">EXPLORE SERVICES.</p>
+            <p class="page-push__desc" style="margin-top:14px;">웹 디자인·구축부터 브랜드 콘텐츠, 디지털 캠페인, 생성형 AI 실무 교육까지 필요한 한 가지 작업부터 시작해 보세요.</p>
+          </div>
+          <a href="services.html" class="page-push__link" data-cursor="larger">VIEW SERVICES ↗</a>
+        </div>
+        <div class="page-push__image">
+          <img src="assets/sub-services.jpg" alt="다람미디어 서비스 안내" />
+        </div>
       </div>
     </section>
 
-    <!-- GLOBAL DARK FOOTER -->
-    <section class="contact-section" data-theme="dark">
+    <!-- 05. GLOBAL SENIOR EDITORIAL FOOTER -->
+    <footer class="site-footer site-footer--standalone" data-theme="dark">
       <div class="container">
-        <div class="contact-info-grid">
-          <div class="contact-info-item"><small>EMAIL</small><strong><a href="mailto:contact@darammedia.kr">CONTACT@DARAMMEDIA.KR</a></strong><span>평균 1영업일 이내 회신</span></div>
-          <div class="contact-info-item"><small>LEADERSHIP</small><strong>다람미디어 · 대표 안상일</strong><span>기획 · UI/UX · 콘텐츠 · AI 교육</span></div>
-          <div class="contact-info-item"><small>NAVIGATION</small><strong><a href="studio.html">STUDIO</a> · <a href="services.html">SERVICES</a> · <a href="work.html">PORTFOLIO</a> · <a href="contact.html">CONTACT</a></strong><span>다람미디어 리뉴얼 사이트맵</span></div>
+        <div class="footer-top-bar">
+          <div class="footer-brand-block">
+            <a href="index.html" class="footer-logo" aria-label="다람미디어 홈">
+              <svg viewBox="438 184 1292 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="daram media">
+                <g fill="#A3F552"><circle cx="825" cy="568" r="67.1"/><circle cx="1247" cy="568" r="67.1"/></g>
+                <g class="logo-ink">
+                  <path fill-rule="evenodd" d="M635 449V370a34 34 0 0 1 68 0v277a34 34 0 0 1-67 8c-20 17-45 26-71 26-70 0-126-56-126-126s56-128 126-128c25 0 48 8 70 22ZM568 488a66 66 0 1 0 0 132 66 66 0 0 0 0-132Z"/>
+                  <path fill-rule="evenodd" d="M710 554c0-69 56-126 125-126 16 0 31 3 49 3 29 0 43-10 68-34 47-47 94-85 173-94 8-1 13-2 8-10-10-16-6-36 6-45 10-8 24-8 33 1 11-11 30-8 37 7 4 7 5 15 4 22 23 9 47 27 49 51 3 24-14 41-39 45-14 2-25 6-35 12-3 2-5-1-3-5 4-12 14-18 31-21 17-3 29-12 29-26 0-20-20-36-43-43-7-2-9-5-7-13 2-8 0-18-8-18-5 0-8 5-8 12 0 8-3 12-7 12-5 0-6-5-7-10-2-10-8-15-14-12-8 4-7 16 0 28 11 18 5 29-18 32-75 9-116 50-159 98-18 20-25 27-30 35-6 10-1 22 4 33 11 22 16 43 16 66v93a34 34 0 0 1-63 16c-19 12-42 18-66 18-69 0-125-56-125-127ZM837 487a67 67 0 1 0 0 134 67 67 0 0 0 0-134Z"/>
+                  <path class="logo-ink-stroke" d="M918 380c-44 24-92-6-91-64 2-60 57-119 131-119 47 0 90 29 105 72" fill="none" stroke-width="22" stroke-linecap="round"/>
+                  <circle cx="1203" cy="322" r="10.5"/>
+                  <path d="M1022 420c53-44 126-48 179-5 6 5 6 11 3 15-4 4-9 3-14 0-48-34-104-32-165-6-4 2-6-1-3-4Z"/>
+                  <path d="M976 475a34 34 0 0 1 66-16c16-15 39-25 62-25 22 0 38 13 38 34 0 18-13 35-34 35h-12c-28 0-53 20-53 48v96a34 34 0 0 1-67 0Z"/>
+                  <path fill-rule="evenodd" d="M1132 554c0-70 57-126 127-126s128 56 128 126v93a34 34 0 0 1-63 17c-18 11-41 17-65 17-70 0-127-57-127-127ZM1259 487a67 67 0 1 0 0 134 67 67 0 0 0 0-134Z"/>
+                  <path d="M1397 537c0-57 43-101 98-101 26 0 49 9 68 26 18-17 42-26 68-26 55 0 98 44 98 101v110a34 34 0 0 1-68 0V536a32 32 0 1 0-64 0v111a34 34 0 0 1-68 0V536a32 32 0 1 0-64 0v111a34 34 0 0 1-68 0Z"/>
+                  <g><path d="M1277 733a12 12 0 0 1 22-6c12-11 28-11 39 0 6-5 14-8 23-8 21 0 35 15 35 36v33a11 11 0 1 1-23 0v-33a12 12 0 0 0-24 0v33a11 11 0 1 1-23 0v-33a13 13 0 0 0-26 0v33a11 11 0 1 1-23 0Z"/><path fill-rule="evenodd" d="M1449 719c23 0 41 17 41 39 0 6-4 9-10 9h-49c4 10 12 14 21 14 7 0 13-3 18-7 5-4 11-3 14 1 4 5 2 10-2 14-8 7-18 12-31 12-25 0-42-18-42-41 0-24 17-41 40-41Zm-18 30h37c-3-7-10-11-18-11-9 0-16 4-19 11Z"/><path fill-rule="evenodd" d="M1564 727v-27a11 11 0 1 1 23 0v88a11 11 0 0 1-21 6c-6 4-14 7-22 7-23 0-41-18-41-41s18-41 41-41c8 0 15 3 20 8Zm-19 13a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z"/><circle cx="1616" cy="700" r="11.5"/><rect x="1605" y="720" width="22" height="80" rx="11"/><path fill-rule="evenodd" d="M1683 719c9 0 17 3 23 8a12 12 0 0 1 23 5v56a12 12 0 0 1-22 6c-7 5-15 7-24 7-23 0-41-18-41-41s18-41 41-41Zm1 21a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z"/></g>
+                </g>
+              </svg>
+            </a>
+            <p class="footer-brand-tagline">
+              <strong>Humans × AI Agents</strong> — 고객의 진심과 방문자의 시선을 함께 바라보며, 웹사이트부터 브랜드를 만나는 모든 화면을 정성껏 설계합니다.
+            </p>
+          </div>
+          <div class="footer-direct-cta">
+            <span class="footer-mail-label">DIRECT PROJECT INQUIRY</span>
+            <a href="mailto:contact@darammedia.kr" class="footer-mail-big" data-cursor="larger">CONTACT@DARAMMEDIA.KR</a>
+          </div>
         </div>
+
+        <div class="footer-columns">
+          <div class="footer-col">
+            <h4>01 · SITEMAP</h4>
+            <div class="footer-links">
+              <a href="studio.html"><span class="f-num">01</span> Studio · 스튜디오 소개</a>
+              <a href="services.html"><span class="f-num">02</span> Services · 제공 서비스</a>
+              <a href="work.html"><span class="f-num">03</span> Portfolio · 대표 사례</a>
+              <a href="contact.html"><span class="f-num">04</span> Contact · 프로젝트 문의</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>02 · CAPABILITIES</h4>
+            <div class="footer-links">
+              <a href="services.html#web">웹 디자인 · 반응형 구축</a>
+              <a href="services.html#content">브랜드 영상 · 숏폼 콘텐츠</a>
+              <a href="services.html#campaign">전환형 랜딩 · 디지털 캠페인</a>
+              <a href="services.html#ai">생성형 AI 실무 제작 교육</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>03 · SELECTED WORKS</h4>
+            <div class="footer-links">
+              <a href="work.html">오산대학교 디지털콘텐츠디자인과</a>
+              <a href="work.html">SM 벡셀 (SM BEXEL) 공식 웹사이트</a>
+              <a href="work.html">Shepherd CCS Summit 2024</a>
+              <a href="work.html">생성형 AI 비주얼·영상 워크숍</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>04 · STUDIO &amp; LEADERSHIP</h4>
+            <ul class="footer-links">
+              <li>다람미디어 (DARAM MEDIA)</li>
+              <li>대표 · 총괄 디렉터 안상일</li>
+              <li>평균 1영업일 이내 직접 검토·회신</li>
+            </ul>
+            <a href="contact.html" class="footer-pill-cta" data-cursor="larger">START A PROJECT ↗</a>
+          </div>
+        </div>
+
         <div class="contact-footer-bottom">
-          <div>© DARAM MEDIA. All rights reserved.</div>
-          <div><a href="index.html">HOME</a> &nbsp;·&nbsp; <a href="contact.html">프로젝트 문의 ↗</a></div>
+          <div>© 2026 DARAM MEDIA. All rights reserved.</div>
+          <div class="footer-bottom-links">
+            <a href="index.html">HOME</a>
+            <a href="services.html">SERVICES</a>
+            <a href="work.html">PORTFOLIO</a>
+            <a href="contact.html">CONTACT ↗</a>
+          </div>
         </div>
       </div>
-    </section>
+    </footer>
   </main>
 
   <div class="floating-corner-bar">
@@ -183,6 +271,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261210-25"></script>
+  <script src="js/main.js?v=20261210-33"></script>
 </body>
 </html>
