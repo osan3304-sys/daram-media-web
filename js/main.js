@@ -446,6 +446,33 @@
           );
       }
 
+      // Gallery Big Typography Parallax (#galleryFloatingTypo):
+      // Smooth opposing horizontal + vertical parallax across the dark 13-card gallery
+      const gallerySection = document.getElementById("about");
+      const galleryLines = document.querySelectorAll("#galleryFloatingTypo .typo-line");
+      if (gallerySection && galleryLines.length > 0) {
+        const isMobile = window.innerWidth <= 680;
+        const xAmp = isMobile ? 14 : 42;
+        galleryLines.forEach((line, idx) => {
+          const dir = idx % 2 === 0 ? 1 : -1;
+          window.gsap.fromTo(
+            line,
+            { x: -xAmp * dir, y: 24 + idx * 10 },
+            {
+              x: xAmp * dir,
+              y: -(24 + idx * 10),
+              ease: "none",
+              scrollTrigger: {
+                trigger: gallerySection,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.5
+              }
+            }
+          );
+        });
+      }
+
       // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
       const manifestCtaBox = document.querySelector(".manifest-cta-box");
       if (manifestCtaBox) {
