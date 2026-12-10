@@ -1147,6 +1147,7 @@ img {
   right: auto;
   transform: none;
   text-align: left;
+  margin-top: clamp(72px, 8vw, 130px);
   margin-left: -0.04em;
   pointer-events: auto;
 }
