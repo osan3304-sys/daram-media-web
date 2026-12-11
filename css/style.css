@@ -1185,36 +1185,16 @@ img {
   padding-top: clamp(18px, 2.2vw, 34px);
 }
 
-.manifest-steps {
-  margin-top: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.manifest-steps li {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  align-items: baseline;
-  gap: 10px;
-  font-family: var(--font-condensed);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.38;
-}
-
-.manifest-steps li .step-no {
-  font-weight: 800;
-  color: rgba(21, 21, 21, 0.45);
-}
-
-.manifest-steps li .step-kor {
+.manifest-lead-copy {
   font-family: var(--font-suit);
-  font-size: clamp(18px, 1.38vw, 21px);
-  font-weight: 700;
+  font-size: clamp(18px, 1.56vw, 21.5px);
+  font-weight: 600;
+  line-height: 1.54;
   letter-spacing: -0.025em;
-  color: var(--color-text-dark);
+  color: #3a3c3a;
+  max-width: 540px;
+  margin: 0;
+  text-align: left;
   word-break: keep-all;
 }
 
@@ -3572,13 +3552,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-word-bottom {
     font-size: clamp(28px, 10.4vw, 44px);
   }
-  .manifest-steps li {
-    grid-template-columns: 32px 1fr;
-    font-size: 17px;
-  }
-  .manifest-steps li .step-kor {
-    font-size: 16px;
-    line-height: 1.48;
+  .manifest-lead-copy {
+    font-size: 16.5px;
+    line-height: 1.56;
   }
   .manifest-cta-copy {
     font-size: 16.5px;
