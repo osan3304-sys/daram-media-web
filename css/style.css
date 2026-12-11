@@ -696,18 +696,18 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 50% 0%;
-  filter: contrast(1.06) brightness(0.64);
+  filter: contrast(1.05) brightness(0.78);
 }
 
-/* Balanced Darker Editorial Wash & Film Grain for Tall Hero Readability */
+/* Balanced Editorial Wash (+20% Brighter Background) & Film Grain for Tall Hero Readability */
 .escape-hero__media::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 10, 12, 0.68) 0%, rgba(8, 10, 12, 0.34) 55%, rgba(8, 10, 12, 0.46) 100%),
-    linear-gradient(180deg, rgba(8, 10, 12, 0.64) 0%, rgba(8, 10, 12, 0.28) 38%, rgba(8, 10, 12, 0.36) 68%, rgba(8, 10, 12, 0.84) 100%);
+    linear-gradient(90deg, rgba(8, 10, 12, 0.54) 0%, rgba(8, 10, 12, 0.22) 55%, rgba(8, 10, 12, 0.32) 100%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.48) 0%, rgba(8, 10, 12, 0.18) 38%, rgba(8, 10, 12, 0.26) 68%, rgba(8, 10, 12, 0.72) 100%);
 }
 
 .escape-hero__media::after {
@@ -1104,22 +1104,73 @@ img {
   position: relative;
   z-index: 3;
   width: clamp(460px, 43.5vw, 635px);
-  aspect-ratio: 621 / 643;
-  margin-top: clamp(-76px, -5.2vw, -44px);
-  margin-bottom: clamp(-24px, -1.6vw, -8px);
-  margin-left: clamp(-18px, -1vw, -4px);
+  margin-top: clamp(-68px, -4.6vw, -36px);
+  margin-bottom: clamp(4px, 0.8vw, 14px);
+  margin-left: clamp(-14px, -0.8vw, -2px);
   pointer-events: none;
-  will-change: transform;
 }
 
-.manifest-squirrel-wrap img,
-.manifest-squirrel-img {
+.manifest-squirrel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 593 / 628;
+}
+
+.manifest-squirrel-body {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 28px 40px rgba(15, 18, 16, 0.17));
   user-select: none;
   will-change: transform;
+}
+
+/* 5 Lossless Separated Floating 3D Tool Icons (Multi-Depth Parallax + Organic Bob) */
+.manifest-float-icon {
+  position: absolute;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  filter: drop-shadow(0 12px 18px rgba(15, 18, 16, 0.11));
+}
+
+.manifest-float-icon.is-figma  { left: 1.518%;  top: 9.554%;  width: 11.298%; z-index: 4; }
+.manifest-float-icon.is-claude { left: 15.177%; top: 1.274%;  width: 16.526%; z-index: 4; }
+.manifest-float-icon.is-gpt    { left: 76.897%; top: 7.006%;  width: 19.73%;  z-index: 4; }
+.manifest-float-icon.is-phone  { left: 79.427%; top: 34.395%; width: 18.55%;  z-index: 4; }
+.manifest-float-icon.is-mug    { left: 10.961%; top: 79.299%; width: 14.84%;  z-index: 4; }
+
+/* Independent Ground-Plane SVG Soft Shadow Row (Anchored on Floor Below Character) */
+.manifest-floor-shadow-row {
+  position: relative;
+  width: 100%;
+  height: clamp(42px, 4.2vw, 62px);
+  margin-top: clamp(-12px, -0.8vw, -4px);
+  pointer-events: none;
+}
+
+.manifest-floor-shadow {
+  position: absolute;
+  left: 54.5%;
+  top: 50%;
+  width: 68%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.manifest-mug-shadow {
+  position: absolute;
+  left: 18.4%;
+  top: 42%;
+  width: 19%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
 }
 
 .manifest-right-col {

@@ -424,29 +424,116 @@
       }
 
       if (manifestStage && manifestSquirrel) {
-        const squirrelImg = document.getElementById("manifestSquirrelImg") || manifestSquirrel;
+        const squirrelBody = document.getElementById("manifestSquirrelBody");
+        const floorShadow = document.getElementById("manifestFloorShadow");
+        const mugShadow = document.getElementById("manifestMugShadow");
+        const floatIcons = Array.from(manifestSquirrel.querySelectorAll(".manifest-float-icon"));
+
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const yDown = isMobile ? 52 : isTablet ? 74 : 96;
-        const yUp = isMobile ? -56 : isTablet ? -80 : -104;
+        const scrollAmp = isMobile ? 30 : isTablet ? 44 : 56;
+        const breathAmp = isMobile ? 6.5 : 10.5;
+        const maxNormRange = scrollAmp + breathAmp;
 
-        // Smooth scroll-linked vertical up-and-down parallax across HUMAN
-        window.gsap.fromTo(
-          squirrelImg,
-          { y: yDown },
-          {
-            y: yUp,
-            ease: "none",
-            scrollTrigger: {
-              trigger: manifestStage,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.65,
-              invalidateOnRefresh: true
+        // Scroll-driven levitation proxy: smooth wave (down -> high float -> low dip -> high lift)
+        // so scrolling anywhere across the section visibly lifts and lowers the squirrel relative to its ground shadow
+        const scrollProxy = { y: scrollAmp * 0.55 };
+        const stTl = window.gsap.timeline({
+          scrollTrigger: {
+            trigger: manifestSquirrel,
+            start: "top 92%",
+            end: "bottom 8%",
+            scrub: 0.55,
+            invalidateOnRefresh: true
+          }
+        });
+
+        stTl
+          .fromTo(
+            scrollProxy,
+            { y: scrollAmp * 0.6 },
+            { y: -scrollAmp * 0.95, ease: "sine.inOut", duration: 0.36 }
+          )
+          .to(scrollProxy, { y: scrollAmp * 0.52, ease: "sine.inOut", duration: 0.32 })
+          .to(scrollProxy, { y: -scrollAmp * 0.85, ease: "sine.inOut", duration: 0.32 });
+
+        // Extra responsive wheel/touch scroll-velocity impulse so every scroll flick immediately feels buoyant
+        let velocityY = 0;
+        let prevScrollY = window.scrollY;
+        window.addEventListener(
+          "scroll",
+          () => {
+            const dy = window.scrollY - prevScrollY;
+            prevScrollY = window.scrollY;
+            velocityY = Math.max(-26, Math.min(26, velocityY - dy * 0.16));
+          },
+          { passive: true }
+        );
+
+        // Per-icon smoothed parallax state so each floating tool trails behind the squirrel with distinct depth inertia
+        const iconStates = floatIcons.map((el) => ({
+          el,
+          parallax: parseFloat(el.dataset.parallax || "1.35"),
+          lag: parseFloat(el.dataset.lag || "0.11"),
+          bobAmp: parseFloat(el.dataset.bobAmp || "8") * (isMobile ? 0.62 : 1),
+          bobSpeed: parseFloat(el.dataset.bobSpeed || "2.0"),
+          bobPhase: parseFloat(el.dataset.bobPhase || "0"),
+          tilt: parseFloat(el.dataset.tilt || "2.5"),
+          currentScrollY: scrollProxy.y,
+          isMug: el.id === "manifestFloatMug"
+        }));
+
+        const t0 = performance.now();
+
+        // Unified 60fps/120fps physics loop: couples Squirrel Y + Idle Breathing <-> Inverse SVG Floor Shadow + 5 Parallax Icons
+        window.gsap.ticker.add(() => {
+          const elapsed = (performance.now() - t0) / 1000;
+          velocityY *= 0.9;
+          if (Math.abs(velocityY) < 0.04) velocityY = 0;
+
+          // Option A: Scroll levitation + continuous breathing levitation
+          const breathY = Math.sin(elapsed * 1.85) * breathAmp;
+          const totalBodyY = scrollProxy.y + velocityY + breathY;
+
+          if (squirrelBody) {
+            squirrelBody.style.transform = `translate3d(0, ${totalBodyY.toFixed(2)}px, 0)`;
+          }
+
+          // Inverse floor-shadow physics:
+          // totalBodyY < 0 (squirrel UP high)   -> hNorm > 0 -> shadow shrinks & fades (0.70x, opacity 0.19)
+          // totalBodyY > 0 (squirrel DOWN low)  -> hNorm < 0 -> shadow widens & darkens (1.14x, opacity 0.68)
+          if (floorShadow) {
+            const hNorm = Math.max(-1, Math.min(1, -totalBodyY / maxNormRange));
+            const sX = 0.92 - hNorm * 0.22;
+            const sY = 0.93 - hNorm * 0.18;
+            const op = 0.44 - hNorm * 0.25;
+            floorShadow.style.transform = `translate(-50%, -50%) scale(${sX.toFixed(3)}, ${sY.toFixed(3)})`;
+            floorShadow.style.opacity = op.toFixed(3);
+          }
+
+          // Multi-depth parallax & organic phase-offset float for the 5 surrounding icons
+          for (let i = 0; i < iconStates.length; i++) {
+            const st = iconStates[i];
+            const targetScrollY = (scrollProxy.y + velocityY * 1.15) * st.parallax;
+            st.currentScrollY += (targetScrollY - st.currentScrollY) * st.lag;
+
+            const iconBobY = Math.sin(elapsed * st.bobSpeed + st.bobPhase) * st.bobAmp;
+            const iconBobX = Math.cos(elapsed * (st.bobSpeed * 0.72) + st.bobPhase) * (st.bobAmp * 0.28);
+            const iconRot = Math.sin(elapsed * (st.bobSpeed * 0.85) + st.bobPhase) * st.tilt;
+            const totalIconY = st.currentScrollY + iconBobY;
+
+            st.el.style.transform = `translate3d(${iconBobX.toFixed(2)}px, ${totalIconY.toFixed(2)}px, 0) rotate(${iconRot.toFixed(2)}deg)`;
+
+            if (st.isMug && mugShadow) {
+              const mNorm = Math.max(-1, Math.min(1, -totalIconY / (maxNormRange * 1.35)));
+              const msX = 0.92 - mNorm * 0.26;
+              const mOp = 0.42 - mNorm * 0.24;
+              mugShadow.style.transform = `translate(-50%, -50%) scale(${msX.toFixed(3)}, ${msX.toFixed(3)})`;
+              mugShadow.style.opacity = mOp.toFixed(3);
             }
           }
-        );
+        });
       }
 
       // 13-Card Dark Collage: Harmonious Multi-Plane Parallax (.p-card) & Natural Planar Hover Elevation (.p-card-inner)
