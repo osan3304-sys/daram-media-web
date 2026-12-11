@@ -1204,7 +1204,9 @@ img {
   right: auto;
   transform: none;
   text-align: left;
-  margin-top: clamp(210px, 18.5vw, 296px);
+  font-size: clamp(68px, 8.6vw, 134px);
+  line-height: 0.88;
+  margin-top: clamp(160px, 14vw, 236px);
   margin-left: -0.04em;
   color: var(--color-lime);
   pointer-events: auto;
@@ -3324,6 +3326,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-word-right {
     position: relative;
     transform: none;
+    font-size: clamp(58px, 13.6vw, 118px);
+    line-height: 0.9;
     margin-top: 22px;
   }
   .parallax-field {
@@ -3531,7 +3535,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-right: auto;
   }
   .manifest-word-right {
-    font-size: 25vw;
+    font-size: clamp(46px, 14.8vw, 72px);
+    line-height: 0.9;
     margin-top: 14px;
   }
   .manifest-word-bottom {
