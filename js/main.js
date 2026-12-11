@@ -409,104 +409,44 @@
       if (manifestStage && manifestHuman) {
         window.gsap.fromTo(
           manifestHuman,
-          { y: -14 },
+          { y: -22 },
           {
-            y: 26,
+            y: 36,
             ease: "none",
             scrollTrigger: {
               trigger: manifestStage,
               start: "top bottom",
               end: "bottom top",
-              scrub: 1.4
+              scrub: 1.1
             }
           }
         );
       }
 
       if (manifestStage && manifestSquirrel) {
-        const viewer = document.getElementById("manifestCharacterViewer");
+        const squirrelImg = document.getElementById("manifestSquirrelImg") || manifestSquirrel;
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const yTravel = isMobile ? 14 : isTablet ? 20 : 26;
+        const yDown = isMobile ? 52 : isTablet ? 74 : 96;
+        const yUp = isMobile ? -56 : isTablet ? -80 : -104;
 
-        // 240° exact scroll-synced rotation (-120° -> 0° front -> +120°, total delta = 240°)
-        const START_DEG = -120;
-        const END_DEG = 120;
-        const orbitProxy = { deg: START_DEG, polar: 78 };
-
-        const applyViewerOrbit = () => {
-          if (!viewer) return;
-          viewer.cameraOrbit = `${orbitProxy.deg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
-          if (typeof viewer.jumpCameraToGoal === "function") {
-            viewer.jumpCameraToGoal();
-          }
-        };
-
-        if (viewer) {
-          const markViewerReady = () => {
-            // Ensure embedded 360 clip stays paused at base front orientation so scroll controls exact 240°
-            if (typeof viewer.pause === "function") {
-              viewer.pause();
-            }
-            if ("currentTime" in viewer) {
-              viewer.currentTime = 0;
-            }
-            if (typeof viewer.resetTurntableRotation === "function") {
-              viewer.resetTurntableRotation(0);
-            }
-            applyViewerOrbit();
-            requestAnimationFrame(() => {
-              applyViewerOrbit();
-              viewer.classList.add("is-ready");
-            });
-          };
-
-          if (viewer.loaded) {
-            markViewerReady();
-          } else {
-            viewer.addEventListener("load", markViewerReady, { once: true });
-          }
-
-          // Synchronized Start-to-End 240° Scroll Scrubbing:
-          // - Starts at START_DEG (-120°) when the character enters the lower viewport
-          // - Passes dead-center front (0°) in the prime mid-screen reading zone
-          // - Finishes at END_DEG (+120°, exact +240° total rotation) while still visible below the top header
-          const startPos = isMobile ? "top 74%" : "top 62%";
-          const endPos = isMobile ? "top 8%" : "top 2%";
-
-          const charTl = window.gsap.timeline({
+        // Smooth scroll-linked vertical up-and-down parallax across HUMAN
+        window.gsap.fromTo(
+          squirrelImg,
+          { y: yDown },
+          {
+            y: yUp,
+            ease: "none",
             scrollTrigger: {
-              trigger: manifestSquirrel,
-              start: startPos,
-              end: endPos,
-              scrub: 0.5,
-              invalidateOnRefresh: true,
-              onUpdate: applyViewerOrbit
-            },
-            onUpdate: applyViewerOrbit
-          });
-
-          charTl
-            .fromTo(
-              orbitProxy,
-              { deg: START_DEG, polar: 80 },
-              {
-                deg: END_DEG,
-                polar: 76,
-                ease: "none",
-                duration: 1,
-                onUpdate: applyViewerOrbit
-              },
-              0
-            )
-            .fromTo(
-              viewer,
-              { y: yTravel },
-              { y: -yTravel, ease: "sine.inOut", duration: 1 },
-              0
-            );
-        }
+              trigger: manifestStage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.65,
+              invalidateOnRefresh: true
+            }
+          }
+        );
       }
 
       // 13-Card Dark Collage: Harmonious Multi-Plane Parallax (.p-card) & Natural Planar Hover Elevation (.p-card-inner)

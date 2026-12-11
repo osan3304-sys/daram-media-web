@@ -12,8 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261212-03" />
-  <script type="module" src="js/model-viewer.min.js?v=20261212-03"></script>
+  <link rel="stylesheet" href="css/style.css?v=20261212-04" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -228,25 +227,14 @@
             <p class="manifest-giant-word manifest-word-human js-anim-big-title" id="manifestHumanWord">HUMAN</p>
 
             <div class="manifest-squirrel-wrap" id="manifestSquirrel" data-cursor="title">
-              <model-viewer
-                id="manifestCharacterViewer"
-                class="manifest-character-viewer"
-                src="assets/daram-360-detailed.glb?v=20261212-01"
-                alt="다람미디어 3D 다람쥐 크리에이터 캐릭터"
-                camera-controls
-                disable-zoom
-                disable-pan
-                interaction-prompt="none"
-                shadow-intensity="0"
-                camera-orbit="-120deg 78deg 105%"
-                min-camera-orbit="auto 70deg 105%"
-                max-camera-orbit="auto 86deg 105%"
-                field-of-view="30deg"
-                touch-action="pan-y"
-                exposure="1.05"
-                loading="eager"
-                reveal="auto"
-              ></model-viewer>
+              <img
+                src="assets/daram-squirrel-cutout.png?v=20261212-04"
+                alt="다람미디어 다람쥐 크리에이터 캐릭터"
+                class="manifest-squirrel-img"
+                id="manifestSquirrelImg"
+                width="621"
+                height="643"
+              />
             </div>
           </div>
 
@@ -757,6 +745,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261212-03"></script>
+  <script src="js/main.js?v=20261212-04"></script>
 </body>
 </html>
