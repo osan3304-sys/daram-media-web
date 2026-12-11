@@ -424,112 +424,141 @@
       }
 
       if (manifestStage && manifestSquirrel) {
-        const viewer = document.getElementById("manifestCharacterViewer");
+        const scrollCanvas = document.getElementById("manifestScrollCanvas");
+        const scrollPoster = document.getElementById("manifestScrollPoster");
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const swayLeft = isMobile ? -10 : isTablet ? -18 : -28;
-        const swayRight = isMobile ? 14 : isTablet ? 24 : 34;
-        const swayReturn = isMobile ? -8 : isTablet ? -14 : -20;
-        const yTravel = isMobile ? 24 : isTablet ? 34 : 46;
+        const yTravel = isMobile ? 12 : isTablet ? 18 : 22;
 
-        const orbitProxy = { deg: 70, polar: 82 };
-        let velocitySpinBoost = 0;
-        let lastScrollY = window.scrollY;
+        if (scrollCanvas) {
+          const ctx = scrollCanvas.getContext("2d");
+          const frameDir = scrollCanvas.dataset.frameDir || "assets/scroll-squirrel";
+          const totalFrames = parseInt(scrollCanvas.dataset.frameCount || "96", 10);
+          const ver = scrollCanvas.dataset.version || "20261211-02";
+          const frames = new Array(totalFrames);
+          const loadedFlags = new Array(totalFrames).fill(false);
 
-        const applyViewerOrbit = () => {
-          if (!viewer) return;
-          const totalDeg = orbitProxy.deg + velocitySpinBoost;
-          viewer.cameraOrbit = `${totalDeg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
-          if (typeof viewer.jumpCameraToGoal === "function") {
-            viewer.jumpCameraToGoal();
-          }
-        };
+          let currentDrawnFrame = -1;
+          const playhead = { frame: 0 };
 
-        // Extra scroll-velocity rotational kick so every wheel/touch scroll visibly spins the character more dynamically
-        window.addEventListener(
-          "scroll",
-          () => {
-            const dy = window.scrollY - lastScrollY;
-            lastScrollY = window.scrollY;
-            velocitySpinBoost = Math.max(-90, Math.min(90, velocitySpinBoost + dy * 0.22));
-          },
-          { passive: true }
-        );
-
-        window.gsap.ticker.add(() => {
-          if (Math.abs(velocitySpinBoost) > 0.08) {
-            velocitySpinBoost *= 0.91;
-            applyViewerOrbit();
-          } else if (velocitySpinBoost !== 0) {
-            velocitySpinBoost = 0;
-          }
-        });
-
-        if (viewer) {
-          const markViewerReady = () => {
-            if (typeof viewer.resetTurntableRotation === "function") {
-              viewer.resetTurntableRotation(0);
+          const findNearestLoaded = (targetIdx) => {
+            if (loadedFlags[targetIdx]) return targetIdx;
+            for (let d = 1; d < totalFrames; d++) {
+              const prev = targetIdx - d;
+              const next = targetIdx + d;
+              if (prev >= 0 && loadedFlags[prev]) return prev;
+              if (next < totalFrames && loadedFlags[next]) return next;
             }
-            applyViewerOrbit();
-            requestAnimationFrame(() => {
-              applyViewerOrbit();
-              viewer.classList.add("is-ready");
-            });
+            return -1;
           };
-          if (viewer.loaded) {
-            markViewerReady();
-          } else {
-            viewer.addEventListener("load", markViewerReady, { once: true });
+
+          const drawFrame = (force = false) => {
+            const targetIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(playhead.frame)));
+            const bestIdx = findNearestLoaded(targetIdx);
+            if (bestIdx === -1) return;
+            if (!force && bestIdx === currentDrawnFrame) return;
+
+            const img = frames[bestIdx];
+            if (!img || !ctx) return;
+
+            ctx.clearRect(0, 0, scrollCanvas.width, scrollCanvas.height);
+            ctx.drawImage(img, 0, 0, scrollCanvas.width, scrollCanvas.height);
+            currentDrawnFrame = bestIdx;
+
+            if (!scrollCanvas.classList.contains("is-ready")) {
+              scrollCanvas.classList.add("is-ready");
+            }
+          };
+
+          // Progressive multi-stride loader:
+          // [0, 95] first (exact start & end), then stride 8 -> 4 -> 2 -> 1
+          const loadOrder = [];
+          const seen = new Set();
+          const pushIdx = (idx) => {
+            if (idx >= 0 && idx < totalFrames && !seen.has(idx)) {
+              seen.add(idx);
+              loadOrder.push(idx);
+            }
+          };
+          pushIdx(0);
+          pushIdx(totalFrames - 1);
+          for (const step of [8, 4, 2, 1]) {
+            for (let i = 0; i < totalFrames; i += step) {
+              pushIdx(i);
+            }
           }
-        }
 
-        // Full 720° (2x complete 360° revolutions: 70° -> 790°) while visible on screen + scroll-velocity spin boost
-        const charTl = window.gsap.timeline({
-          scrollTrigger: {
-            trigger: manifestSquirrel,
-            start: "top 95%",
-            end: "bottom 5%",
-            scrub: 0.55,
-            onUpdate: applyViewerOrbit
-          },
-          onUpdate: applyViewerOrbit
-        });
+          let cursor = 0;
+          const CONCURRENCY = 6;
+          const loadNext = () => {
+            if (cursor >= loadOrder.length) return;
+            const idx = loadOrder[cursor++];
+            const img = new Image();
+            img.decoding = "async";
+            img.src = `${frameDir}/f${String(idx).padStart(3, "0")}.webp?v=${ver}`;
+            const onDone = () => {
+              frames[idx] = img;
+              loadedFlags[idx] = true;
+              const targetIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(playhead.frame)));
+              if (
+                currentDrawnFrame === -1 ||
+                Math.abs(idx - targetIdx) < Math.abs(currentDrawnFrame - targetIdx)
+              ) {
+                drawFrame(true);
+              }
+              loadNext();
+            };
+            img.onload = () => {
+              if (typeof img.decode === "function") {
+                img.decode().then(onDone, onDone);
+              } else {
+                onDone();
+              }
+            };
+            img.onerror = () => loadNext();
+          };
 
-        if (viewer) {
+          for (let c = 0; c < CONCURRENCY; c++) {
+            loadNext();
+          }
+
+          // Synchronized Start-to-End Scroll Scrubbing:
+          // - Starts at exact Frame 0 (0.00s) when the squirrel's face & glasses are clearly visible in the lower viewport
+          // - Completes at exact Final Frame 95 (6.04s) while the full character is still 100% visible below the top header
+          const startPos = isMobile ? "top 72%" : "top 58%";
+          const endPos = isMobile ? "top 10%" : "top 3%";
+          const motionTargets = scrollPoster ? [scrollCanvas, scrollPoster] : [scrollCanvas];
+
+          const charTl = window.gsap.timeline({
+            scrollTrigger: {
+              trigger: manifestSquirrel,
+              start: startPos,
+              end: endPos,
+              scrub: 0.45,
+              invalidateOnRefresh: true,
+              onUpdate: () => drawFrame(false)
+            },
+            onUpdate: () => drawFrame(false)
+          });
+
           charTl
             .fromTo(
-              manifestSquirrel,
-              { x: swayLeft, y: yTravel, rotationZ: -3.2 },
-              { x: swayRight, y: 0, rotationZ: 3.2, ease: "sine.inOut", duration: 0.5 },
+              playhead,
+              { frame: 0 },
+              {
+                frame: totalFrames - 1,
+                ease: "none",
+                duration: 1,
+                onUpdate: () => drawFrame(false)
+              },
               0
             )
-            .to(
-              manifestSquirrel,
-              { x: swayReturn, y: -yTravel, rotationZ: -2.4, ease: "sine.inOut", duration: 0.5 },
-              0.5
-            )
             .fromTo(
-              orbitProxy,
-              { deg: 70, polar: 84 },
-              { deg: 430, polar: 74, ease: "none", duration: 0.5 },
+              motionTargets,
+              { y: yTravel, scale: 0.98 },
+              { y: -yTravel, scale: 1.01, ease: "sine.inOut", duration: 1 },
               0
-            )
-            .to(
-              orbitProxy,
-              { deg: 790, polar: 82, ease: "none", duration: 0.5 },
-              0.5
-            );
-        } else {
-          charTl
-            .fromTo(
-              manifestSquirrel,
-              { x: swayLeft, y: yTravel, rotationY: 0, rotationZ: -5 },
-              { x: swayRight, y: 0, rotationY: 180, rotationZ: 5, ease: "sine.inOut", duration: 0.5 }
-            )
-            .to(
-              manifestSquirrel,
-              { x: swayReturn, y: -yTravel, rotationY: 360, rotationZ: -4, ease: "sine.inOut", duration: 0.5 }
             );
         }
       }
@@ -1378,6 +1407,12 @@
     initProjectFilter();
     initDrawers();
     initLangSwitch();
+
+    window.addEventListener("load", () => {
+      if (window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
+    });
 
     // Footer One-Click Email Copy & Back-to-Top Triggers
     document.querySelectorAll(".js-copy-email").forEach((btn) => {
