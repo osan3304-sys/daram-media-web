@@ -241,11 +241,12 @@
       }
 
       if (hasGSAP && allChars.length > 0) {
-        // Initialize each character with escape.cafe alternating scatter offsets
+        const isCompactViewport = window.innerWidth <= 1080;
+        // Clean editorial character assembly (subtle vertical rise on tablet/mobile so display words never look scattered)
         allChars.forEach((charEl, idx) => {
           const wordIdx = Math.floor(idx / 4);
-          const initX = (idx + wordIdx) % 3 === 0 ? (idx % 2 === 0 ? 50 : -50) : 0;
-          const initY = initX === 0 ? (wordIdx % 2 === 0 ? -70 : 70) : 0;
+          const initX = isCompactViewport ? 0 : ((idx + wordIdx) % 3 === 0 ? (idx % 2 === 0 ? 34 : -34) : 0);
+          const initY = isCompactViewport ? 28 : (initX === 0 ? (wordIdx % 2 === 0 ? -46 : 46) : 0);
           window.gsap.set(charEl, { xPercent: initX, yPercent: initY, opacity: 0 });
         });
 
@@ -254,18 +255,18 @@
             xPercent: 0,
             yPercent: 0,
             opacity: 1,
-            duration: 1.4,
+            duration: isCompactViewport ? 0.82 : 1.08,
             ease: "expo.out",
-            stagger: { amount: 0.45, from: "random" }
+            stagger: isCompactViewport ? { amount: 0.2, from: "start" } : { amount: 0.3, from: "random" }
           });
         };
 
         if (titleEl.dataset.immediate === "true") {
-          window.gsap.delayedCall(0.18, animateChars);
+          window.gsap.delayedCall(0.16, animateChars);
         } else if (hasST) {
           window.ScrollTrigger.create({
             trigger: titleEl,
-            start: "top 86%",
+            start: "top 95%",
             once: true,
             onEnter: animateChars
           });
@@ -1390,7 +1391,7 @@
     // Footer One-Click Email Copy & Back-to-Top Triggers
     document.querySelectorAll(".js-copy-email").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const email = btn.dataset.email || "contact@darammedia.kr";
+        const email = btn.dataset.email || "info@darammedia.com";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email);
         }
