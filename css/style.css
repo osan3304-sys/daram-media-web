@@ -2013,6 +2013,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   margin: 0;
 }
 
+.studio-editorial-headline .section-display-title .accent-lime {
+  color: var(--color-lime);
+}
+
 .studio-editorial-lead {
   grid-column: 3 / 4;
   font-family: var(--font-suit);
@@ -2039,7 +2043,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .insight-card {
   background: #f7f6f3;
-  border: 1px solid rgba(21, 21, 21, 0.09);
+  border: 2px solid rgba(21, 21, 21, 0.08);
   border-radius: 22px;
   padding: 0;
   overflow: hidden;
@@ -2053,7 +2057,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .insight-card:hover {
   transform: translateY(-7px);
-  border-color: rgba(21, 21, 21, 0.28);
+  border-color: var(--color-lime);
   box-shadow: 0 26px 56px rgba(0, 0, 0, 0.1);
 }
 
