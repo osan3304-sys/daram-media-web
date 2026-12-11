@@ -1097,6 +1097,9 @@ img {
 .manifest-word-human {
   position: relative;
   z-index: 1;
+  font-size: clamp(58px, 7.5vw, 118px);
+  line-height: 0.88;
+  white-space: nowrap;
   will-change: transform;
 }
 
@@ -3309,6 +3312,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-giant-word {
     font-size: 20.5vw;
   }
+  .manifest-word-human {
+    font-size: clamp(52px, 12.2vw, 108px);
+  }
   .manifest-word-bottom {
     font-size: clamp(64px, 16.6vw, 148px);
     letter-spacing: -0.025em;
@@ -3525,6 +3531,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .manifest-giant-word {
     font-size: 26vw;
+  }
+  .manifest-word-human {
+    font-size: clamp(40px, 13.4vw, 62px);
   }
   .manifest-squirrel-wrap {
     width: 88%;
