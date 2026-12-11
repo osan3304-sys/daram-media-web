@@ -3226,15 +3226,21 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     letter-spacing: -0.025em;
   }
   .parallax-field {
-    margin-top: clamp(40px, 4.5vw, 56px);
-    min-height: clamp(2320px, 255vw, 2680px);
+    margin-top: clamp(32px, 3.8vw, 48px);
+    min-height: clamp(1920px, 205vw, 2240px);
   }
-  .p-card.item-3  { left: 32.5%; width: 35%; }
-  .p-card.item-5  { width: 34%; }
-  .p-card.item-6  { left: 14%; right: auto; width: 47%; }
-  .p-card.item-7  { left: auto; right: 1.5%; width: 34%; }
-  .p-card.item-9  { width: 34%; }
-  .p-card.item-13 { left: 25%; width: 50%; }
+  .p-card.item-1  { width: 52%; }
+  .p-card.item-2  { width: 47%; }
+  .p-card.item-3  { left: 30%; width: 40%; }
+  .p-card.item-4  { width: 54%; }
+  .p-card.item-5  { width: 39%; }
+  .p-card.item-6  { left: 9%; right: auto; width: 53%; }
+  .p-card.item-7  { left: auto; right: 1%; width: 38%; }
+  .p-card.item-8  { width: 53%; }
+  .p-card.item-9  { width: 39%; }
+  .p-card.item-11 { width: 50%; }
+  .p-card.item-12 { width: 50%; }
+  .p-card.item-13 { top: 82.5%; left: 18%; width: 64%; }
   .menu-row {
     flex-direction: column;
     align-items: flex-start;
@@ -3336,22 +3342,25 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     line-height: 0.9;
     margin-top: 22px;
   }
-  .parallax-field {
-    margin-top: 42px;
-    min-height: 2680px;
+  .gallery-section {
+    padding-bottom: 36px;
   }
-  .p-card.item-1  { top: 0%;    left: 0%;   right: auto; width: 52%; }
-  .p-card.item-2  { top: 3.5%;  left: auto; right: 0%;   width: 47%; }
-  .p-card.item-3  { top: 13%;   left: 27%;  right: auto; width: 46%; }
-  .p-card.item-4  { top: 23.5%; left: auto; right: 0%;   width: 53%; }
-  .p-card.item-5  { top: 28%;   left: 0%;   right: auto; width: 44%; }
-  .p-card.item-6  { top: 42%;   left: 6%;   right: auto; width: 56%; }
-  .p-card.item-7  { top: 37%;   left: auto; right: 1%;   width: 43%; }
-  .p-card.item-8  { top: 56%;   left: auto; right: 0%;   width: 52%; }
-  .p-card.item-9  { top: 58.5%; left: 0%;   right: auto; width: 43%; }
-  .p-card.item-11 { top: 71%;   left: auto; right: 0%;   width: 50%; }
-  .p-card.item-12 { top: 70.5%; left: 0%;   right: auto; width: 48%; }
-  .p-card.item-13 { top: 83.5%; left: 21%;  right: auto; width: 58%; }
+  .parallax-field {
+    margin-top: 32px;
+    min-height: 1960px;
+  }
+  .p-card.item-1  { top: 0%;    left: 0%;   right: auto; width: 58%; }
+  .p-card.item-2  { top: 3%;    left: auto; right: 0%;   width: 52%; }
+  .p-card.item-3  { top: 13.5%; left: 22%;  right: auto; width: 56%; }
+  .p-card.item-4  { top: 24.5%; left: auto; right: 0%;   width: 58%; }
+  .p-card.item-5  { top: 28%;   left: 0%;   right: auto; width: 49%; }
+  .p-card.item-6  { top: 43%;   left: 2%;   right: auto; width: 62%; }
+  .p-card.item-7  { top: 38%;   left: auto; right: 0%;   width: 48%; }
+  .p-card.item-8  { top: 57%;   left: auto; right: 0%;   width: 58%; }
+  .p-card.item-9  { top: 58.5%; left: 0%;   right: auto; width: 48%; }
+  .p-card.item-11 { top: 71.5%; left: auto; right: 0%;   width: 55%; }
+  .p-card.item-12 { top: 71%;   left: 0%;   right: auto; width: 54%; }
+  .p-card.item-13 { top: 83%;   left: 14%;  right: auto; width: 72%; }
   .studio-editorial-head {
     grid-template-columns: 1fr;
     gap: 16px;
