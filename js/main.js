@@ -424,140 +424,86 @@
       }
 
       if (manifestStage && manifestSquirrel) {
-        const scrollCanvas = document.getElementById("manifestScrollCanvas");
-        const scrollPoster = document.getElementById("manifestScrollPoster");
+        const viewer = document.getElementById("manifestCharacterViewer");
         const vw = window.innerWidth;
         const isMobile = vw <= 680;
         const isTablet = vw > 680 && vw <= 1024;
-        const yTravel = isMobile ? 12 : isTablet ? 18 : 22;
+        const yTravel = isMobile ? 14 : isTablet ? 20 : 26;
 
-        if (scrollCanvas) {
-          const ctx = scrollCanvas.getContext("2d");
-          const frameDir = scrollCanvas.dataset.frameDir || "assets/scroll-squirrel";
-          const totalFrames = parseInt(scrollCanvas.dataset.frameCount || "96", 10);
-          const ver = scrollCanvas.dataset.version || "20261211-02";
-          const frames = new Array(totalFrames);
-          const loadedFlags = new Array(totalFrames).fill(false);
+        // 240° exact scroll-synced rotation (-120° -> 0° front -> +120°, total delta = 240°)
+        const START_DEG = -120;
+        const END_DEG = 120;
+        const orbitProxy = { deg: START_DEG, polar: 78 };
 
-          let currentDrawnFrame = -1;
-          const playhead = { frame: 0 };
+        const applyViewerOrbit = () => {
+          if (!viewer) return;
+          viewer.cameraOrbit = `${orbitProxy.deg.toFixed(2)}deg ${orbitProxy.polar.toFixed(2)}deg 105%`;
+          if (typeof viewer.jumpCameraToGoal === "function") {
+            viewer.jumpCameraToGoal();
+          }
+        };
 
-          const findNearestLoaded = (targetIdx) => {
-            if (loadedFlags[targetIdx]) return targetIdx;
-            for (let d = 1; d < totalFrames; d++) {
-              const prev = targetIdx - d;
-              const next = targetIdx + d;
-              if (prev >= 0 && loadedFlags[prev]) return prev;
-              if (next < totalFrames && loadedFlags[next]) return next;
+        if (viewer) {
+          const markViewerReady = () => {
+            // Ensure embedded 360 clip stays paused at base front orientation so scroll controls exact 240°
+            if (typeof viewer.pause === "function") {
+              viewer.pause();
             }
-            return -1;
+            if ("currentTime" in viewer) {
+              viewer.currentTime = 0;
+            }
+            if (typeof viewer.resetTurntableRotation === "function") {
+              viewer.resetTurntableRotation(0);
+            }
+            applyViewerOrbit();
+            requestAnimationFrame(() => {
+              applyViewerOrbit();
+              viewer.classList.add("is-ready");
+            });
           };
 
-          const drawFrame = (force = false) => {
-            const targetIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(playhead.frame)));
-            const bestIdx = findNearestLoaded(targetIdx);
-            if (bestIdx === -1) return;
-            if (!force && bestIdx === currentDrawnFrame) return;
-
-            const img = frames[bestIdx];
-            if (!img || !ctx) return;
-
-            ctx.clearRect(0, 0, scrollCanvas.width, scrollCanvas.height);
-            ctx.drawImage(img, 0, 0, scrollCanvas.width, scrollCanvas.height);
-            currentDrawnFrame = bestIdx;
-
-            if (!scrollCanvas.classList.contains("is-ready")) {
-              scrollCanvas.classList.add("is-ready");
-            }
-          };
-
-          // Progressive multi-stride loader:
-          // [0, 95] first (exact start & end), then stride 8 -> 4 -> 2 -> 1
-          const loadOrder = [];
-          const seen = new Set();
-          const pushIdx = (idx) => {
-            if (idx >= 0 && idx < totalFrames && !seen.has(idx)) {
-              seen.add(idx);
-              loadOrder.push(idx);
-            }
-          };
-          pushIdx(0);
-          pushIdx(totalFrames - 1);
-          for (const step of [8, 4, 2, 1]) {
-            for (let i = 0; i < totalFrames; i += step) {
-              pushIdx(i);
-            }
+          if (viewer.loaded) {
+            markViewerReady();
+          } else {
+            viewer.addEventListener("load", markViewerReady, { once: true });
           }
 
-          let cursor = 0;
-          const CONCURRENCY = 6;
-          const loadNext = () => {
-            if (cursor >= loadOrder.length) return;
-            const idx = loadOrder[cursor++];
-            const img = new Image();
-            img.decoding = "async";
-            img.src = `${frameDir}/f${String(idx).padStart(3, "0")}.webp?v=${ver}`;
-            const onDone = () => {
-              frames[idx] = img;
-              loadedFlags[idx] = true;
-              const targetIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(playhead.frame)));
-              if (
-                currentDrawnFrame === -1 ||
-                Math.abs(idx - targetIdx) < Math.abs(currentDrawnFrame - targetIdx)
-              ) {
-                drawFrame(true);
-              }
-              loadNext();
-            };
-            img.onload = () => {
-              if (typeof img.decode === "function") {
-                img.decode().then(onDone, onDone);
-              } else {
-                onDone();
-              }
-            };
-            img.onerror = () => loadNext();
-          };
-
-          for (let c = 0; c < CONCURRENCY; c++) {
-            loadNext();
-          }
-
-          // Synchronized Start-to-End Scroll Scrubbing:
-          // - Starts at exact Frame 0 (0.00s) when the squirrel's face & glasses are clearly visible in the lower viewport
-          // - Completes at exact Final Frame 95 (6.04s) while the full character is still 100% visible below the top header
-          const startPos = isMobile ? "top 72%" : "top 58%";
-          const endPos = isMobile ? "top 10%" : "top 3%";
-          const motionTargets = scrollPoster ? [scrollCanvas, scrollPoster] : [scrollCanvas];
+          // Synchronized Start-to-End 240° Scroll Scrubbing:
+          // - Starts at START_DEG (-120°) when the character enters the lower viewport
+          // - Passes dead-center front (0°) in the prime mid-screen reading zone
+          // - Finishes at END_DEG (+120°, exact +240° total rotation) while still visible below the top header
+          const startPos = isMobile ? "top 74%" : "top 62%";
+          const endPos = isMobile ? "top 8%" : "top 2%";
 
           const charTl = window.gsap.timeline({
             scrollTrigger: {
               trigger: manifestSquirrel,
               start: startPos,
               end: endPos,
-              scrub: 0.45,
+              scrub: 0.5,
               invalidateOnRefresh: true,
-              onUpdate: () => drawFrame(false)
+              onUpdate: applyViewerOrbit
             },
-            onUpdate: () => drawFrame(false)
+            onUpdate: applyViewerOrbit
           });
 
           charTl
             .fromTo(
-              playhead,
-              { frame: 0 },
+              orbitProxy,
+              { deg: START_DEG, polar: 80 },
               {
-                frame: totalFrames - 1,
+                deg: END_DEG,
+                polar: 76,
                 ease: "none",
                 duration: 1,
-                onUpdate: () => drawFrame(false)
+                onUpdate: applyViewerOrbit
               },
               0
             )
             .fromTo(
-              motionTargets,
-              { y: yTravel, scale: 0.98 },
-              { y: -yTravel, scale: 1.01, ease: "sine.inOut", duration: 1 },
+              viewer,
+              { y: yTravel },
+              { y: -yTravel, ease: "sine.inOut", duration: 1 },
               0
             );
         }
