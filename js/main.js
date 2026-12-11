@@ -65,7 +65,7 @@
       badge: "04 · SERVICE / AI CONTENT TRAINING",
       title: "AI 실무 교육",
       lead: "직접 만들며 배우는 실무형 AI 콘텐츠 제작 교육입니다. 생성형 AI로 이미지·영상을 제작하고 브랜드 품질 기준에 맞춰 검수하는 법을 다룹니다.",
-      image: "assets/work-ai.svg",
+      image: "assets/work-ai.svg?v=20261212-03",
       target: [
         "홍보·마케팅·디자인 실무진의 AI 콘텐츠 제작 역량을 빠르게 끌어올리고 싶은 기업·기관",
         "학생들이 현업 수준의 생성형 비주얼·영상 워크플로우를 실습하길 원하는 대학 학과"
@@ -104,7 +104,7 @@
       badge: "CASE 03 · 행사 · 웹 구축 (/work/shepherd-ccs-summit-2024)",
       title: "Shepherd CCS Summit 2024",
       lead: "글로벌 탄소포집·저장(CCS) 서밋의 행사 취지, 주요 연사 및 세션 프로그램, 현장 참가 안내를 한 흐름에 담은 국제 행사 공식 웹사이트입니다.",
-      image: "assets/work-ccs.svg",
+      image: "assets/work-ccs.svg?v=20261212-03",
       request: "국내외 에너지·산업계 참가자들에게 행사의 권위와 핵심 일정을 명확히 전달하고, 현장에서도 모바일로 타임테이블을 즉시 확인할 수 있어야 했습니다.",
       approach: "강렬한 타이포그래피 포스터 스타일의 첫 화면 아래 행사 개요 → 세션 타임테이블 → 연사 소개 → 오시는 길·참가 등록을 단일 몰입 흐름으로 배치했습니다.",
       result: "빠른 일정 내 안정적인 다국어·반응형 웹 구축을 완료하여 사전 참가 안내부터 행사 당일 모바일 현장 가이드 역할까지 성공적으로 수행했습니다.",
@@ -114,7 +114,7 @@
       badge: "CASE 04 · AI 교육 · 실습 프로그램",
       title: "생성형 AI 비주얼·영상 제작 실무 교육",
       lead: "대학 학과 및 기관 홍보 담당자들이 직접 생성형 AI로 브랜드 이미지와 숏폼 영상을 기획·제작·검수하는 실습형 워크숍 프로그램입니다.",
-      image: "assets/work-ai.svg",
+      image: "assets/work-ai.svg?v=20261212-03",
       request: "단순 툴 기능 소개가 아니라, 실제 홍보·디자인 실무에 즉시 투입 가능한 고품질 비주얼 생성과 일관성 제어 노하우가 필요했습니다.",
       approach: "다람미디어의 '사람 방향 결정 × AI 속도 × 사람 책임 검수' 3원칙을 바탕으로 기획→이미지 생성→영상화→편집 완주형 실습으로 구성했습니다.",
       result: "참가자 전원이 자체 브랜드 포스터와 숏폼 영상을 직접 완성하고, 조직 내 AI 콘텐츠 활용 가이드라인을 수립했습니다.",
@@ -1401,7 +1401,7 @@
         const name = pageForm.querySelector("[name='clientName']")?.value || "고객";
         pageForm.innerHTML = `
           <div class="inquiry-thanks" style="background:#111;color:#fff;padding:48px 32px;border-radius:14px;">
-            <h4 style="color:#a3f552;font-size:30px;margin-bottom:14px;">문의가 접수되었습니다.</h4>
+            <h4 style="color:#66C303;font-size:30px;margin-bottom:14px;">문의가 접수되었습니다.</h4>
             <p style="margin-bottom:24px;color:rgba(255,255,255,0.84);line-height:1.65;">
               <strong>${name}</strong>님, 남겨주신 프로젝트 기본 정보를 확인했습니다.<br/>
               안상일 대표가 직접 검토한 뒤 남겨주신 이메일로 1영업일 이내에 회신드리겠습니다.

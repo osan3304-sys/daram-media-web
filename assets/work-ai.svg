@@ -9,11 +9,11 @@
     <line x1="400" y1="0" x2="400" y2="500"/>
     <line x1="600" y1="0" x2="600" y2="500"/>
   </g>
-  <circle cx="350" cy="240" r="88" fill="#A3F552"/>
-  <circle cx="510" cy="240" r="88" fill="#A3F552"/>
+  <circle cx="350" cy="240" r="88" fill="#66C303"/>
+  <circle cx="510" cy="240" r="88" fill="#66C303"/>
   <circle cx="364" cy="226" r="88" fill="none" stroke="#FFFFFF" stroke-width="3"/>
   <circle cx="524" cy="226" r="88" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-  <text x="52" y="80" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#A3F552">DARAM MEDIA · HANDS-ON AI LAB</text>
+  <text x="52" y="80" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#66C303">DARAM MEDIA · HANDS-ON AI LAB</text>
   <text x="52" y="424" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">Human Direction × AI Speed</text>
   <text x="52" y="458" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="500" fill="#A0A0A0">GENERATIVE VISUAL &amp; VIDEO PRODUCTION TRAINING</text>
 </svg>

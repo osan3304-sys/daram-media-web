@@ -1,6 +1,6 @@
 /* ==========================================================================
    DARAM MEDIA — escape.cafe Hero & Manifesto + VINYL X Interactive Architecture
-   Brand Guide v2.1: #000000 Black, #A3F552 Lime, #F5F4F2 / #F0EBE4 Warm Ground
+   Brand Guide v2.1: #000000 Black, #66C303 Lime, #F5F4F2 / #F0EBE4 Warm Ground
    ========================================================================== */
 
 :root {
@@ -13,7 +13,7 @@
   --color-text-light: #f5f4f2;
   --color-muted-dark: rgba(245, 244, 242, 0.62);
   --color-muted-light: rgba(21, 21, 21, 0.64);
-  --color-lime: #a3f552;
+  --color-lime: #66C303;
   --border-light: rgba(21, 21, 21, 0.13);
   --border-dark: rgba(255, 255, 255, 0.16);
   --section-padding-x: 52px;
@@ -296,7 +296,7 @@ img {
 
 .header-cta-pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(163, 245, 82, 0.34);
+  box-shadow: 0 8px 24px rgba(102, 195, 3, 0.34);
 }
 
 .hamburger-btn {
@@ -408,8 +408,8 @@ img {
 }
 
 .gnb-sub-card:hover {
-  background: rgba(163, 245, 82, 0.08);
-  border-color: rgba(163, 245, 82, 0.38);
+  background: rgba(102, 195, 3, 0.08);
+  border-color: rgba(102, 195, 3, 0.38);
   transform: translateX(4px);
 }
 
@@ -529,7 +529,7 @@ img {
 }
 
 .menu-row:hover {
-  border-bottom-color: rgba(163, 245, 82, 0.38);
+  border-bottom-color: rgba(102, 195, 3, 0.38);
 }
 
 .menu-link {
@@ -1474,7 +1474,7 @@ img {
   opacity: 0;
   background: radial-gradient(
     460px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(163, 245, 82, 0.15),
+    rgba(102, 195, 3, 0.15),
     rgba(255, 255, 255, 0.04) 38%,
     transparent 70%
   );
@@ -1483,8 +1483,8 @@ img {
 
 body:not(.is-wheel-scrolling) .p-card:hover .p-card-inner,
 .p-card.is-hovered .p-card-inner {
-  border-color: rgba(163, 245, 82, 0.82);
-  box-shadow: 0 46px 115px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(163, 245, 82, 0.25);
+  border-color: rgba(102, 195, 3, 0.82);
+  box-shadow: 0 46px 115px rgba(0, 0, 0, 0.94), 0 0 0 1px rgba(102, 195, 3, 0.25);
 }
 
 body:not(.is-wheel-scrolling) .p-card:hover .p-card-inner::after,
@@ -2028,7 +2028,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 /* Card 01 Visual: Sage 3x3 Bento Tile Grid */
 .insight-card-visual.is-bento-sage {
-  background: #8cc29b;
+  background: #66c303;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2055,8 +2055,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .sage-tile.is-soft {
-  background: rgba(235, 247, 237, 0.46);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 .sage-tile.is-figure {
@@ -2092,7 +2092,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   gap: 6px;
   padding: 10px;
   text-align: center;
-  box-shadow: 0 10px 24px rgba(18, 42, 26, 0.14);
+  box-shadow: 0 10px 24px rgba(24, 52, 0, 0.18);
 }
 
 .sage-tile.is-white-brand .sb-lenses {
@@ -2290,7 +2290,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #70c989;
+  background: #66c303;
   flex-shrink: 0;
 }
 
@@ -2527,8 +2527,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   gap: 8px;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(163, 245, 82, 0.1);
-  border: 1px solid rgba(163, 245, 82, 0.32);
+  background: rgba(102, 195, 3, 0.1);
+  border: 1px solid rgba(102, 195, 3, 0.32);
   font-family: var(--font-condensed);
   font-size: 12.5px;
   font-weight: 800;
@@ -2542,7 +2542,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   height: 7px;
   border-radius: 50%;
   background: var(--color-lime);
-  box-shadow: 0 0 10px rgba(163, 245, 82, 0.9);
+  box-shadow: 0 0 10px rgba(102, 195, 3, 0.9);
   animation: footerPulse 2.2s ease-in-out infinite;
 }
 
@@ -2623,7 +2623,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 .footer-copy-btn:hover,
 .footer-copy-btn.is-copied {
   border-color: var(--color-lime);
-  background: rgba(163, 245, 82, 0.15);
+  background: rgba(102, 195, 3, 0.15);
   color: var(--color-lime);
 }
 
@@ -2709,8 +2709,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .footer-nav-cards a:hover {
-  background: rgba(163, 245, 82, 0.1);
-  border-color: rgba(163, 245, 82, 0.45);
+  background: rgba(102, 195, 3, 0.1);
+  border-color: rgba(102, 195, 3, 0.45);
   color: #ffffff;
   transform: translateX(3px);
 }
@@ -2765,7 +2765,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .footer-links a:hover {
   color: var(--color-lime);
-  border-bottom-color: rgba(163, 245, 82, 0.45);
+  border-bottom-color: rgba(102, 195, 3, 0.45);
   padding-left: 4px;
 }
 
@@ -2858,7 +2858,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .site-footer:hover .footer-monument-wordmark {
-  color: rgba(163, 245, 82, 0.14);
+  color: rgba(102, 195, 3, 0.14);
 }
 
 .site-footer:hover .footer-monument-logo .logo-ink {
@@ -3152,7 +3152,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .inquiry-thanks {
-  background: rgba(163, 245, 82, 0.12);
+  background: rgba(102, 195, 3, 0.12);
   border: 1px solid var(--color-lime);
   border-radius: 12px;
   padding: 32px 24px;
@@ -3769,7 +3769,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 80% 25%, rgba(163, 245, 82, 0.14), transparent 50%),
+    radial-gradient(circle at 80% 25%, rgba(102, 195, 3, 0.14), transparent 50%),
     linear-gradient(180deg, rgba(10, 11, 12, 0.62) 0%, rgba(10, 11, 12, 0.3) 50%, rgba(10, 11, 12, 0.84) 100%);
 }
 
@@ -4081,7 +4081,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .service-detail-card:hover {
-  border-color: rgba(163, 245, 82, 0.52);
+  border-color: rgba(102, 195, 3, 0.52);
   transform: translateY(-3px);
 }
 
@@ -4433,7 +4433,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   outline: none;
   background: #ffffff;
   border-color: #111111;
-  box-shadow: 0 0 0 3px rgba(163, 245, 82, 0.35);
+  box-shadow: 0 0 0 3px rgba(102, 195, 3, 0.35);
 }
 
 .contact-page-form select option {
