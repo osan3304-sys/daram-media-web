@@ -2031,6 +2031,24 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   flex-shrink: 0;
 }
 
+/* Card 01 Visual: Full-Bleed Studio Photo Cover */
+.insight-card-visual.is-photo-cover {
+  background: #e6dfd6;
+}
+
+.insight-card-visual.is-photo-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.insight-card:hover .insight-card-visual.is-photo-cover img {
+  transform: scale(1.045);
+}
+
 /* Card 01 Visual: Sage 3x3 Bento Tile Grid */
 .insight-card-visual.is-bento-sage {
   background: #66c303;
@@ -3236,6 +3254,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     gap: 10px;
     padding-top: 16px;
   }
+  .manifest-word-bottom {
+    font-size: clamp(72px, 16.4vw, 168px);
+    letter-spacing: -0.025em;
+  }
   .parallax-field {
     margin-top: clamp(40px, 4.5vw, 56px);
     min-height: clamp(2320px, 255vw, 2680px);
@@ -3324,7 +3346,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: 20.5vw;
   }
   .manifest-word-bottom {
-    font-size: clamp(42px, 12.6vw, 112px);
+    font-size: clamp(64px, 16.6vw, 148px);
+    letter-spacing: -0.025em;
   }
   .manifest-squirrel-wrap {
     width: min(78%, 450px);
@@ -3550,7 +3573,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     margin-top: 14px;
   }
   .manifest-word-bottom {
-    font-size: clamp(28px, 10.4vw, 44px);
+    font-size: clamp(46px, 15.6vw, 96px);
+    letter-spacing: -0.025em;
   }
   .manifest-lead-copy {
     font-size: 16.5px;
