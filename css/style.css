@@ -2033,17 +2033,18 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   overflow: hidden;
 }
 
-.insight-section::before {
-  content: "";
+.insight-amoeba-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../assets/how-we-work-organic-bg.svg?v=20261212-35");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
-  opacity: 0.9;
+  display: block;
+}
+
+.insight-amoeba-bg .amoeba-blob {
+  will-change: d, transform;
 }
 
 .insight-section .container {

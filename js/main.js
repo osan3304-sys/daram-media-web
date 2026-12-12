@@ -1511,6 +1511,125 @@
       });
     });
 
+    // Living Breathing Amoeba Organic Monotone Canvas (#insightAmoebaBg in HOW WE WORK.)
+    const amoebaSvg = document.getElementById("insightAmoebaBg");
+    const studioSec = document.getElementById("studio");
+    if (amoebaSvg && studioSec) {
+      const paths = Array.from(amoebaSvg.querySelectorAll(".amoeba-blob"));
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isCompact = window.innerWidth <= 680;
+      const speedMul = isCompact ? 0.78 : 1.0;
+
+      // 7 organic amoeba organisms positioned across the 1440x960 canvas
+      const specs = [
+        { cx: 190,  cy: 235, rx: 285, ry: 215, n: 8, driftX: 26, driftY: 20, dSpd: 0.16, pFactor:  28, seed: 0.4 },
+        { cx: 660,  cy:  95, rx: 195, ry: 138, n: 7, driftX: 22, driftY: 16, dSpd: 0.19, pFactor: -20, seed: 1.9 },
+        { cx: 1245, cy: 210, rx: 270, ry: 225, n: 8, driftX: 28, driftY: 22, dSpd: 0.14, pFactor:  32, seed: 3.1 },
+        { cx: 745,  cy: 505, rx: 315, ry: 220, n: 9, driftX: 24, driftY: 24, dSpd: 0.13, pFactor: -26, seed: 4.7 },
+        { cx: 120,  cy: 790, rx: 235, ry: 185, n: 8, driftX: 22, driftY: 18, dSpd: 0.17, pFactor:  24, seed: 6.2 },
+        { cx: 525,  cy: 895, rx: 195, ry: 135, n: 7, driftX: 20, driftY: 15, dSpd: 0.21, pFactor: -18, seed: 7.8 },
+        { cx: 1275, cy: 770, rx: 260, ry: 215, n: 8, driftX: 26, driftY: 20, dSpd: 0.15, pFactor:  30, seed: 9.3 }
+      ];
+
+      // Precompute deterministic per-lobe harmonic parameters so each amoeba undulates organically
+      const blobs = specs.map((s, idx) => {
+        const lobes = [];
+        for (let k = 0; k < s.n; k++) {
+          const angle = (k / s.n) * Math.PI * 2;
+          const h = s.seed + k * 1.73 + idx * 0.61;
+          lobes.push({
+            angle,
+            baseScale: 0.88 + 0.22 * Math.sin(h * 1.9),
+            amp1: 0.11 + 0.06 * Math.abs(Math.cos(h * 2.3)),
+            freq1: (0.24 + 0.14 * Math.abs(Math.sin(h * 1.4))) * speedMul,
+            phase1: h * 2.1,
+            amp2: 0.06 + 0.04 * Math.abs(Math.sin(h * 3.1)),
+            freq2: (0.41 + 0.17 * Math.abs(Math.cos(h * 1.7))) * speedMul,
+            phase2: h * 3.7
+          });
+        }
+        return { ...s, lobes, el: paths[idx] };
+      }).filter((b) => b.el);
+
+      // Closed Catmull-Rom spline -> smooth C1/C2 cubic Bezier SVG path string
+      function buildSmoothPath(pts) {
+        const len = pts.length;
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 0; i < len; i++) {
+          const p0 = pts[(i - 1 + len) % len];
+          const p1 = pts[i];
+          const p2 = pts[(i + 1) % len];
+          const p3 = pts[(i + 2) % len];
+          const c1x = p1.x + (p2.x - p0.x) / 6;
+          const c1y = p1.y + (p2.y - p0.y) / 6;
+          const c2x = p2.x - (p3.x - p1.x) / 6;
+          const c2y = p2.y - (p3.y - p1.y) / 6;
+          d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+        return d + " Z";
+      }
+
+      let isVisible = true;
+      let rafId = null;
+      const startTime = performance.now();
+
+      function renderAmoebas(now) {
+        const t = (now - startTime) / 1000;
+        const rect = studioSec.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const normScroll = Math.max(-1, Math.min(1, ((vh * 0.5) - (rect.top + rect.height * 0.5)) / (vh + rect.height)));
+
+        for (let i = 0; i < blobs.length; i++) {
+          const b = blobs[i];
+          const dx = Math.sin(t * b.dSpd * speedMul + b.seed) * b.driftX;
+          const dy = Math.cos(t * (b.dSpd * 0.82) * speedMul + b.seed * 1.4) * b.driftY + normScroll * b.pFactor;
+          const cx = b.cx + dx;
+          const cy = b.cy + dy;
+          const rot = Math.sin(t * 0.09 * speedMul + b.seed) * 0.14;
+
+          const pts = new Array(b.lobes.length);
+          for (let k = 0; k < b.lobes.length; k++) {
+            const l = b.lobes[k];
+            const morph =
+              l.baseScale +
+              Math.sin(t * l.freq1 + l.phase1) * l.amp1 +
+              Math.cos(t * l.freq2 + l.phase2) * l.amp2;
+            const a = l.angle + rot;
+            pts[k] = {
+              x: cx + Math.cos(a) * b.rx * morph,
+              y: cy + Math.sin(a) * b.ry * morph
+            };
+          }
+          b.el.setAttribute("d", buildSmoothPath(pts));
+        }
+
+        if (!reduceMotion && isVisible) {
+          rafId = window.requestAnimationFrame(renderAmoebas);
+        } else {
+          rafId = null;
+        }
+      }
+
+      // Always render initial organic frame immediately
+      renderAmoebas(startTime);
+
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0]?.isIntersecting ?? true;
+            if (isVisible && !rafId) {
+              rafId = window.requestAnimationFrame(renderAmoebas);
+            } else if (!isVisible && rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          },
+          { rootMargin: "120px 0px" }
+        );
+        io.observe(studioSec);
+      }
+    }
+
     // Standalone Contact Page Form Handler (contact.html)
     const pageForm = document.getElementById("daramContactPageForm");
     if (pageForm) {
