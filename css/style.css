@@ -902,7 +902,7 @@ img {
   font-family: var(--font-suit);
   font-weight: 900;
   font-size: clamp(38px, 6.2vw, 96px);
-  line-height: 1.04;
+  line-height: 1.16;
   letter-spacing: -0.04em;
   color: var(--color-bg-offwhite);
   user-select: none;
@@ -3414,7 +3414,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .escape-hero__tagline {
     font-size: clamp(46px, 7.6vw, 82px);
-    line-height: 1.04;
+    line-height: 1.16;
   }
   .escape-hero__pin-slot {
     margin-top: 26px;
@@ -3902,7 +3902,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .escape-hero__tagline {
     font-size: clamp(38px, 11vw, 50px);
-    line-height: 1.03;
+    line-height: 1.18;
     letter-spacing: -0.04em;
     margin-left: -0.02em;
   }
@@ -4387,7 +4387,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   font-family: var(--font-suit);
   font-weight: 900;
   font-size: clamp(42px, 6.4vw, 96px);
-  line-height: 1.06;
+  line-height: 1.18;
   letter-spacing: -0.042em;
   color: var(--color-bg-offwhite);
   text-align: left;
@@ -4420,7 +4420,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   font-family: var(--font-suit);
   font-size: clamp(18px, 1.55vw, 23px);
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.64;
   letter-spacing: -0.025em;
   color: rgba(245, 244, 242, 0.86);
   word-break: keep-all;
@@ -4477,7 +4477,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   font-family: var(--font-suit);
   font-size: clamp(24px, 2.85vw, 42px);
   font-weight: 400;
-  line-height: 1.42;
+  line-height: 1.5;
   letter-spacing: -0.032em;
   color: rgba(21, 21, 21, 0.78);
   max-width: 1120px;
@@ -5245,7 +5245,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .about-hero__text {
     width: min(460px, 60%);
     font-size: clamp(16.5px, 2vw, 19.5px);
-    line-height: 1.6;
+    line-height: 1.66;
   }
   .about-hero__tagline-bottom {
     text-align: right;
@@ -5388,7 +5388,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .about-hero__tagline-top {
     font-size: clamp(32px, 9.2vw, 44px);
-    line-height: 1.08;
+    line-height: 1.2;
   }
   .about-hero__bottom-bar {
     flex-direction: column;
@@ -5399,7 +5399,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .about-hero__text {
     width: 100%;
     font-size: 15.5px;
-    line-height: 1.62;
+    line-height: 1.68;
     text-align: left;
   }
   .about-hero__text .line-mask {
@@ -5421,7 +5421,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .about-intro__statement {
     font-size: clamp(20px, 5.4vw, 24px);
-    line-height: 1.48;
+    line-height: 1.54;
     margin-bottom: 34px;
   }
   .about-intro__main-photo,
