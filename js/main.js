@@ -1705,74 +1705,104 @@
         // Start point: Acorn house doorway center
         const x0 = (aRect.left - hRect.left) + aRect.width * 0.56;
         const y0 = (aRect.top - hRect.top) + aRect.height * 0.64;
+        // Mid-header bounce point (Hop #1 landing -> Hop #2 spring)
+        const xMid = x0 + (lRect.left - hRect.left + lRect.width * 0.48 - x0) * 0.48;
+        const yMid = Math.min(hRect.height - 20, y0 + 2);
         // Target point: Exact squirrel perch on official "daram media" logo (above "a-r-a")
         const x1 = (lRect.left - hRect.left) + lRect.width * 0.48;
-        const y1 = (lRect.top - hRect.top) + lRect.height * 0.30;
-        // Clean parabolic apex comfortably inside the 72px header (zero top-edge clipping!)
-        const cx = (x0 + x1) * 0.52;
-        const cy = Math.max(16, Math.min(y0, y1) - 14);
+        const y1 = (lRect.top - hRect.top) + lRect.height * 0.28;
 
-        sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 18).toFixed(1)}px, 0) scale(0.4)`;
+        // Helper: switch exact frame in 6-frame horizontal sprite strip (0..5 -> 0%..100%)
+        function setFrame(idx) {
+          squirrelEl.style.backgroundPosition = `${idx * 20}% 0%`;
+        }
+
+        sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(0.4)`;
         sparklesEl.style.opacity = "0";
+        setFrame(0);
 
         // Beat 01: Hide official logo squirrel while 3D Daram is still in his acorn house
         logoEl.classList.remove("is-logo-pop");
         logoEl.classList.add("is-squirrel-away");
 
         const tStart = performance.now();
-        const D_PEEK = 680;
-        const D_LEAP = 740;
-        const D_LAND = 440;
-        const D_LOCK = 420;
-        const TOTAL = D_PEEK + D_LEAP + D_LAND + D_LOCK;
+        const T1_PEEK   = 460;             // 01: Crouch & peek out of acorn house
+        const T2_HOP1   = T1_PEEK + 620;   // 02: Hop #1 ("팔짝!") to mid-header
+        const T3_SPRING = T2_HOP1 + 170;   // 03: Quick crouch spring at mid-header
+        const T4_HOP2   = T3_SPRING + 640; // 04: Hop #2 ("팔짝!") soaring onto logo
+        const T5_PERCH  = T4_HOP2 + 380;   // 05: Happy upright perch + #66C303 sparkles
+        const T6_LOCK   = T5_PERCH + 400;  // 06: Seamless cross-fade into official SVG logo
+
+        function placeSprite(cx, cy, sx, sy, rotDeg) {
+          squirrelEl.style.transform = `translate3d(${(cx - 19).toFixed(1)}px, ${(cy - 20).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${rotDeg.toFixed(1)}deg)`;
+        }
 
         function tick(now) {
           const elapsed = now - tStart;
 
-          if (elapsed < D_PEEK) {
-            // 01 · PEEK out of the wooden acorn doorway
-            const p = elapsed / D_PEEK;
+          if (elapsed < T1_PEEK) {
+            // 01 · PEEK & CROUCH (Frame 0)
+            const p = elapsed / T1_PEEK;
             const ep = easeOutCubic(p);
-            const px = x0 - 3 + ep * 5;
-            const py = y0 + 2 - ep * 3;
-            const sc = 0.44 + ep * 0.28;
-            const rot = Math.sin(p * Math.PI * 2) * 7;
-            squirrelEl.style.opacity = String(Math.min(1, p * 2.4));
-            squirrelEl.style.transform = `translate3d(${(px - 17).toFixed(1)}px, ${(py - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-          } else if (elapsed < D_PEEK + D_LEAP) {
-            // 02 · CLEAN LEAP along smooth quadratic Bézier arc (zero dotted line)
-            const p = (elapsed - D_PEEK) / D_LEAP;
+            setFrame(0);
+            squirrelEl.style.opacity = String(Math.min(1, p * 2.6));
+            placeSprite(x0 - 2 + ep * 4, y0 + 2 - ep * 2, 0.56 + ep * 0.24, 0.56 + ep * 0.24, 0);
+          } else if (elapsed < T2_HOP1) {
+            // 02 · HOP #1 ("팔짝!") across frames 1 -> 2 -> 3 -> 4
+            const p = (elapsed - T1_PEEK) / (T2_HOP1 - T1_PEEK);
+            const frame = p < 0.24 ? 1 : (p < 0.58 ? 2 : (p < 0.84 ? 3 : 4));
+            setFrame(frame);
             const u = easeInOutQuad(p);
             const inv = 1 - u;
-            const bx = inv * inv * x0 + 2 * inv * u * cx + u * u * x1;
-            const by = inv * inv * y0 + 2 * inv * u * cy + u * u * y1;
-            const sc = 0.74 + Math.sin(p * Math.PI) * 0.30;
-            const rot = -14 + p * 22;
+            const apexY = Math.max(18, Math.min(y0, yMid) - 22);
+            const bx = inv * inv * x0 + 2 * inv * u * ((x0 + xMid) * 0.5) + u * u * xMid;
+            const by = inv * inv * y0 + 2 * inv * u * apexY + u * u * yMid;
+            const sc = 0.84 + Math.sin(p * Math.PI) * 0.14;
             squirrelEl.style.opacity = "1";
-            squirrelEl.style.transform = `translate3d(${(bx - 17).toFixed(1)}px, ${(by - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
-          } else if (elapsed < D_PEEK + D_LEAP + D_LAND) {
-            // 03 · TOUCHDOWN on top of "daram media" with soft squash-bounce + sparkles
-            const p = (elapsed - D_PEEK - D_LEAP) / D_LAND;
-            const bounce = Math.sin(p * Math.PI) * -4.0;
-            const sx = 1.0 + Math.sin(p * Math.PI) * 0.08;
-            const sy = 1.0 - Math.sin(p * Math.PI) * 0.08;
+            placeSprite(bx, by, sc, sc, 0);
+          } else if (elapsed < T3_SPRING) {
+            // 03 · QUICK SPRING CROUCH at mid-header (Frame 0)
+            const p = (elapsed - T2_HOP1) / (T3_SPRING - T2_HOP1);
+            setFrame(0);
+            const squash = Math.sin(p * Math.PI) * 0.08;
             squirrelEl.style.opacity = "1";
-            squirrelEl.style.transform = `translate3d(${(x1 - 17).toFixed(1)}px, ${(y1 - 15 + bounce).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+            placeSprite(xMid, yMid + squash * 14, 0.88 + squash, 0.88 - squash, 0);
+          } else if (elapsed < T4_HOP2) {
+            // 04 · HOP #2 ("팔짝!") soaring onto daram media logo (Frames 1 -> 2 -> 3 -> 4)
+            const p = (elapsed - T3_SPRING) / (T4_HOP2 - T3_SPRING);
+            const frame = p < 0.24 ? 1 : (p < 0.58 ? 2 : (p < 0.86 ? 3 : 4));
+            setFrame(frame);
+            const u = easeInOutQuad(p);
+            const inv = 1 - u;
+            const apexY = Math.max(15, Math.min(yMid, y1) - 18);
+            const bx = inv * inv * xMid + 2 * inv * u * ((xMid + x1) * 0.52) + u * u * x1;
+            const by = inv * inv * yMid + 2 * inv * u * apexY + u * u * y1;
+            const sc = 0.88 + Math.sin(p * Math.PI) * 0.14;
+            squirrelEl.style.opacity = "1";
+            placeSprite(bx, by, sc, sc, 0);
+          } else if (elapsed < T5_PERCH) {
+            // 05 · HAPPY TA-DA PERCH (Frame 5) + #66C303 sparkles
+            const p = (elapsed - T4_HOP2) / (T5_PERCH - T4_HOP2);
+            setFrame(5);
+            const bounce = Math.sin(p * Math.PI) * -3.5;
+            squirrelEl.style.opacity = "1";
+            placeSprite(x1, y1 + bounce, 0.94, 0.94, 0);
             const spOp = Math.sin(p * Math.PI);
             const spSc = 0.55 + easeOutCubic(p) * 0.52;
             sparklesEl.style.opacity = spOp.toFixed(3);
-            sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 18).toFixed(1)}px, 0) scale(${spSc.toFixed(3)})`;
-          } else if (elapsed < TOTAL) {
-            // 04 · LOGO LOCK: Smoothly morph 3D Daram into the 100% exact official SVG logo squirrel!
-            const p = (elapsed - D_PEEK - D_LEAP - D_LAND) / D_LOCK;
+            sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(${spSc.toFixed(3)})`;
+          } else if (elapsed < T6_LOCK) {
+            // 06 · OFFICIAL LOGO LOCK: Frame 5 morphs cleanly into exact official SVG logo squirrel!
+            const p = (elapsed - T5_PERCH) / (T6_LOCK - T5_PERCH);
+            setFrame(5);
             if (p > 0.08 && logoEl.classList.contains("is-squirrel-away")) {
               logoEl.classList.remove("is-squirrel-away");
               logoEl.classList.add("is-logo-pop");
             }
             const fade = Math.max(0, 1 - p * 1.35);
-            const sc = 0.96 - p * 0.18;
+            const sc = 0.94 - p * 0.16;
             squirrelEl.style.opacity = fade.toFixed(3);
-            squirrelEl.style.transform = `translate3d(${(x1 - 17).toFixed(1)}px, ${(y1 - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+            placeSprite(x1, y1, sc, sc, 0);
             sparklesEl.style.opacity = "0";
           } else {
             squirrelEl.style.opacity = "0";

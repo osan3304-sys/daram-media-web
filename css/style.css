@@ -234,12 +234,17 @@ img {
   position: absolute;
   top: 0;
   left: 0;
-  width: 34px;
-  height: auto;
+  display: block;
+  width: 38px;
+  height: 38px;
   opacity: 0;
-  transform-origin: 50% 60%;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.34));
+  background-image: url("../assets/daram-hop-strip.png?v=20261212-46");
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  background-position: 0% 0%;
+  transform-origin: 50% 65%;
+  will-change: transform, opacity, background-position;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.34));
 }
 
 .header-land-sparkles {
