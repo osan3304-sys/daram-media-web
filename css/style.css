@@ -1298,6 +1298,9 @@ img {
   user-select: none;
   pointer-events: none;
   will-change: transform;
+  filter:
+    drop-shadow(0 18px 18px rgba(15, 18, 14, 0.13))
+    drop-shadow(0 4px 5px rgba(15, 18, 14, 0.09));
 }
 
 .manifest-designer-front-wrap {
