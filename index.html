@@ -137,7 +137,38 @@
     <section class="escape-hero" id="heroSection" data-theme="dark" aria-label="메인 히어로">
       <div class="escape-hero__media">
         <div class="escape-hero__media-inner" id="heroParallaxImg">
-          <img src="assets/hero-main-long.jpg" alt="다람미디어 Humans x AI Agents 메인 비주얼" />
+          <img id="heroMainImg" src="assets/hero-main-long.jpg" alt="다람미디어 Humans x AI Agents 메인 비주얼" />
+          <script>
+            (function () {
+              var img = document.getElementById("heroMainImg");
+              if (!img) return;
+              var heroes = [
+                {
+                  src: "assets/hero-main-diorama.jpg?v=20261213-02",
+                  alt: "다람미디어 웹사이트 구축 미니어처 메인 비주얼",
+                  pos: "50% 45%"
+                },
+                {
+                  src: "assets/hero-main-long.jpg",
+                  alt: "다람미디어 Humans x AI Agents 메인 비주얼",
+                  pos: "50% 0%"
+                }
+              ];
+              var key = "daram_hero_img_idx";
+              var next = 0;
+              try {
+                var prev = parseInt(localStorage.getItem(key), 10);
+                next = isNaN(prev) ? 0 : (prev + 1) % heroes.length;
+                localStorage.setItem(key, String(next));
+              } catch (e) {
+                next = Math.floor(Math.random() * heroes.length);
+              }
+              var picked = heroes[next];
+              img.src = picked.src;
+              img.alt = picked.alt;
+              img.style.objectPosition = picked.pos;
+            })();
+          </script>
         </div>
       </div>
 
