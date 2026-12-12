@@ -1802,6 +1802,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   letter-spacing: -0.02em;
 }
 
+.mission-section .section-display-title {
+  font-size: clamp(72px, 11.4vw, 162px);
+}
+
 .section-subtitle-row {
   display: flex;
   align-items: flex-end;
@@ -3412,6 +3416,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .section-display-title {
     font-size: clamp(54px, 8.2vw, 94px);
   }
+  .mission-section .section-display-title {
+    font-size: clamp(70px, 10.6vw, 122px);
+  }
   .section-subtitle {
     font-size: 16.5px;
     max-width: 580px;
@@ -3944,6 +3951,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .section-display-title {
     font-size: clamp(46px, 13.5vw, 68px);
+  }
+  .mission-section .section-display-title {
+    font-size: clamp(60px, 17.5vw, 88px);
   }
   .section-subtitle {
     font-size: 15px;
