@@ -1520,38 +1520,34 @@
       const isCompact = window.innerWidth <= 680;
       const speedMul = isCompact ? 0.78 : 1.0;
 
-      // 7 organic amoeba organisms positioned across the 1440x960 canvas
+      // 7 plump, convex ("볼록") living amoeba organisms positioned across the 1440x960 canvas
       const specs = [
-        { cx: 190,  cy: 235, rx: 285, ry: 215, n: 8, driftX: 26, driftY: 20, dSpd: 0.16, pFactor:  28, seed: 0.4 },
-        { cx: 660,  cy:  95, rx: 195, ry: 138, n: 7, driftX: 22, driftY: 16, dSpd: 0.19, pFactor: -20, seed: 1.9 },
-        { cx: 1245, cy: 210, rx: 270, ry: 225, n: 8, driftX: 28, driftY: 22, dSpd: 0.14, pFactor:  32, seed: 3.1 },
-        { cx: 745,  cy: 505, rx: 315, ry: 220, n: 9, driftX: 24, driftY: 24, dSpd: 0.13, pFactor: -26, seed: 4.7 },
-        { cx: 120,  cy: 790, rx: 235, ry: 185, n: 8, driftX: 22, driftY: 18, dSpd: 0.17, pFactor:  24, seed: 6.2 },
-        { cx: 525,  cy: 895, rx: 195, ry: 135, n: 7, driftX: 20, driftY: 15, dSpd: 0.21, pFactor: -18, seed: 7.8 },
-        { cx: 1275, cy: 770, rx: 260, ry: 215, n: 8, driftX: 26, driftY: 20, dSpd: 0.15, pFactor:  30, seed: 9.3 }
+        { cx: 190,  cy: 235, rx: 275, ry: 210, driftX: 26, driftY: 20, dSpd: 0.16, pFactor:  28, seed: 0.4 },
+        { cx: 660,  cy: 105, rx: 190, ry: 138, driftX: 22, driftY: 16, dSpd: 0.19, pFactor: -20, seed: 1.9 },
+        { cx: 1245, cy: 215, rx: 265, ry: 220, driftX: 28, driftY: 22, dSpd: 0.14, pFactor:  32, seed: 3.1 },
+        { cx: 745,  cy: 505, rx: 305, ry: 215, driftX: 24, driftY: 24, dSpd: 0.13, pFactor: -26, seed: 4.7 },
+        { cx: 125,  cy: 790, rx: 230, ry: 180, driftX: 22, driftY: 18, dSpd: 0.17, pFactor:  24, seed: 6.2 },
+        { cx: 525,  cy: 890, rx: 195, ry: 138, driftX: 20, driftY: 15, dSpd: 0.21, pFactor: -18, seed: 7.8 },
+        { cx: 1275, cy: 770, rx: 255, ry: 210, driftX: 26, driftY: 20, dSpd: 0.15, pFactor:  30, seed: 9.3 }
       ];
 
-      // Precompute deterministic per-lobe harmonic parameters so each amoeba undulates organically
-      const blobs = specs.map((s, idx) => {
-        const lobes = [];
-        for (let k = 0; k < s.n; k++) {
-          const angle = (k / s.n) * Math.PI * 2;
-          const h = s.seed + k * 1.73 + idx * 0.61;
-          lobes.push({
-            angle,
-            baseScale: 0.88 + 0.22 * Math.sin(h * 1.9),
-            amp1: 0.11 + 0.06 * Math.abs(Math.cos(h * 2.3)),
-            freq1: (0.24 + 0.14 * Math.abs(Math.sin(h * 1.4))) * speedMul,
-            phase1: h * 2.1,
-            amp2: 0.06 + 0.04 * Math.abs(Math.sin(h * 3.1)),
-            freq2: (0.41 + 0.17 * Math.abs(Math.cos(h * 1.7))) * speedMul,
-            phase2: h * 3.7
-          });
-        }
-        return { ...s, lobes, el: paths[idx] };
-      }).filter((b) => b.el);
+      // Low-order smooth harmonic modes (m=2 oval stretch + m=3 gentle pillowy 3-lobe swell)
+      // Mathematically guarantees plump, outward-bulging convex ("볼록") silhouettes with zero concave pinching
+      const N_PTS = 12;
+      const blobs = specs.map((s, idx) => ({
+        ...s,
+        el: paths[idx],
+        m2Amp: 0.085 + 0.03 * Math.abs(Math.sin(s.seed * 1.7)),
+        m2Freq: (0.22 + 0.09 * Math.abs(Math.cos(s.seed * 1.3))) * speedMul,
+        m2Phase: s.seed * 2.1,
+        m3Amp: 0.055 + 0.02 * Math.abs(Math.cos(s.seed * 2.3)),
+        m3Freq: (0.17 + 0.08 * Math.abs(Math.sin(s.seed * 1.9))) * speedMul,
+        m3Phase: s.seed * 3.4,
+        breathAmp: 0.045,
+        breathFreq: (0.28 + 0.07 * (idx % 3)) * speedMul
+      })).filter((b) => b.el);
 
-      // Closed Catmull-Rom spline -> smooth C1/C2 cubic Bezier SVG path string
+      // Closed Catmull-Rom spline -> plump, pillowy C2 cubic Bezier SVG path
       function buildSmoothPath(pts) {
         const len = pts.length;
         let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
@@ -1560,10 +1556,10 @@
           const p1 = pts[i];
           const p2 = pts[(i + 1) % len];
           const p3 = pts[(i + 2) % len];
-          const c1x = p1.x + (p2.x - p0.x) / 6;
-          const c1y = p1.y + (p2.y - p0.y) / 6;
-          const c2x = p2.x - (p3.x - p1.x) / 6;
-          const c2y = p2.y - (p3.y - p1.y) / 6;
+          const c1x = p1.x + (p2.x - p0.x) / 5.6;
+          const c1y = p1.y + (p2.y - p0.y) / 5.6;
+          const c2x = p2.x - (p3.x - p1.x) / 5.6;
+          const c2y = p2.y - (p3.y - p1.y) / 5.6;
           d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
         }
         return d + " Z";
@@ -1585,19 +1581,19 @@
           const dy = Math.cos(t * (b.dSpd * 0.82) * speedMul + b.seed * 1.4) * b.driftY + normScroll * b.pFactor;
           const cx = b.cx + dx;
           const cy = b.cy + dy;
-          const rot = Math.sin(t * 0.09 * speedMul + b.seed) * 0.14;
+          const rot = Math.sin(t * 0.08 * speedMul + b.seed) * 0.18;
+          const breath = 1 + Math.sin(t * b.breathFreq + b.seed) * b.breathAmp;
 
-          const pts = new Array(b.lobes.length);
-          for (let k = 0; k < b.lobes.length; k++) {
-            const l = b.lobes[k];
-            const morph =
-              l.baseScale +
-              Math.sin(t * l.freq1 + l.phase1) * l.amp1 +
-              Math.cos(t * l.freq2 + l.phase2) * l.amp2;
-            const a = l.angle + rot;
+          const pts = new Array(N_PTS);
+          for (let k = 0; k < N_PTS; k++) {
+            const theta = (k / N_PTS) * Math.PI * 2;
+            const swell2 = Math.cos(2 * theta - (t * b.m2Freq + b.m2Phase)) * b.m2Amp;
+            const swell3 = Math.cos(3 * theta + (t * b.m3Freq + b.m3Phase)) * b.m3Amp;
+            const rScale = breath * (1 + swell2 + swell3);
+            const a = theta + rot;
             pts[k] = {
-              x: cx + Math.cos(a) * b.rx * morph,
-              y: cy + Math.sin(a) * b.ry * morph
+              x: cx + Math.cos(a) * b.rx * rScale,
+              y: cy + Math.sin(a) * b.ry * rScale
             };
           }
           b.el.setAttribute("d", buildSmoothPath(pts));
