@@ -1275,10 +1275,11 @@ img {
   transform: translateY(-2px);
 }
 
-/* Row 3: Full-Width Luxury 3D WEB DESIGN & AI + Miniature Designer Daram Cutout */
+/* Row 3: 200px Spaced 2-Plane Parallax Luxury 3D WEB DESIGN & AI + Foreground Designer Daram */
 .escape-manifest__row3 {
-  margin-top: clamp(48px, 5.6vw, 82px);
+  margin-top: 200px;
   width: 100%;
+  padding-bottom: 12px;
 }
 
 .manifest-crew-diorama {
@@ -1286,15 +1287,50 @@ img {
   margin: 0;
   width: 100%;
   line-height: 0;
-  will-change: transform, opacity;
 }
 
-.manifest-crew-diorama img {
+.manifest-3d-typo-back {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
   user-select: none;
   pointer-events: none;
+  will-change: transform;
+}
+
+.manifest-designer-front-wrap {
+  position: absolute;
+  left: 26.8%;
+  bottom: -7.5%;
+  width: 21.6%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.manifest-designer-shadow {
+  position: absolute;
+  left: 53%;
+  bottom: -3.2%;
+  width: 78%;
+  height: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 50%;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.manifest-designer-front {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 16px 24px rgba(14, 18, 13, 0.14));
 }
 
 .manifest-word-bottom {
@@ -1457,7 +1493,7 @@ img {
 .parallax-field {
   position: relative;
   max-width: var(--container-max);
-  margin: clamp(48px, 4.2vw, 68px) auto -36px;
+  margin: clamp(48px, 4.2vw, 68px) auto 0;
   min-height: clamp(2520px, 182vw, 2680px);
   z-index: 6;
 }
@@ -1711,7 +1747,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   z-index: 10;
   background: var(--color-bg-dark);
   color: var(--color-text-light);
-  padding: 16px var(--section-padding-x) var(--section-padding-y);
+  padding: 76px var(--section-padding-x) var(--section-padding-y);
 }
 
 .section-header-block {
@@ -2538,10 +2574,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 /* ==========================================================================
-   FLAGSHIP ARCHITECTURAL BENTO + MONUMENTAL SIGNATURE FOOTER (.site-footer)
+   CONCEPT B: DEEP FOREST BOTANICAL GREEN + MONUMENTAL SVG LOGO FOOTER
    ========================================================================== */
 .site-footer {
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .site-footer--standalone {
@@ -2549,409 +2585,242 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   z-index: 10;
   background: #050505;
   color: var(--color-text-light);
-  padding: 96px var(--section-padding-x) 44px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 88px var(--section-padding-x) 64px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   margin-top: 0;
 }
 
-.footer-bento {
+.footer-forest-shell {
+  background: linear-gradient(180deg, #13280f 0%, #0f210c 100%);
+  border: 1px solid rgba(245, 244, 242, 0.13);
+  border-radius: 26px;
+  overflow: hidden;
+  color: #f5f4f2;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.48);
+}
+
+.footer-forest-main {
   display: grid;
-  grid-template-columns: 1.08fr 1.32fr;
-  gap: 28px;
+  grid-template-columns: 1.76fr 1fr;
   align-items: stretch;
 }
 
-/* Left Showcase Bento Card */
-.footer-bento-lead {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.048) 0%, rgba(255, 255, 255, 0.018) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  padding: clamp(28px, 3.2vw, 44px);
+.footer-forest-left {
+  padding: clamp(38px, 4.4vw, 58px) clamp(36px, 4.2vw, 56px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
+  align-items: flex-start;
+  gap: clamp(48px, 6.2vw, 86px);
 }
 
-.footer-lead-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+.footer-monument-logo {
+  display: block;
+  width: min(100%, 548px);
+  color: #f5f4f2;
+  line-height: 0;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-expo);
 }
 
-.footer-logo {
-  display: inline-flex;
-  align-items: center;
-  color: #ffffff;
-}
-
-.footer-logo svg {
-  height: 44px;
-  width: auto;
-}
-
-.footer-logo .logo-ink {
-  fill: currentColor;
-}
-
-.footer-logo .logo-ink-stroke {
-  stroke: currentColor;
-}
-
-.footer-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: rgba(102, 195, 3, 0.1);
-  border: 1px solid rgba(102, 195, 3, 0.32);
-  font-family: var(--font-condensed);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-lime);
-}
-
-.footer-status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-lime);
-  box-shadow: 0 0 10px rgba(102, 195, 3, 0.9);
-  animation: footerPulse 2.2s ease-in-out infinite;
-}
-
-@keyframes footerPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.82); }
-}
-
-.footer-lead-copy h3 {
-  font-family: var(--font-suit);
-  font-size: clamp(23px, 2.15vw, 31px);
-  font-weight: 800;
-  line-height: 1.32;
-  letter-spacing: -0.032em;
-  color: #ffffff;
-  margin-bottom: 10px;
-  word-break: keep-all;
-}
-
-.footer-brand-tagline {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: rgba(245, 244, 242, 0.62);
-  letter-spacing: -0.02em;
-  word-break: keep-all;
-}
-
-.footer-brand-tagline strong {
-  color: var(--color-lime);
-  font-weight: 700;
-}
-
-.footer-lead-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.footer-mail-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.footer-mail-big {
-  font-family: var(--font-condensed);
-  font-size: clamp(24px, 2.45vw, 34px);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  color: #ffffff;
-  transition: color 0.25s ease;
-}
-
-.footer-mail-big:hover {
-  color: var(--color-lime);
-}
-
-.footer-copy-btn {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(245, 244, 242, 0.84);
-  font-family: var(--font-condensed);
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
-}
-
-.footer-copy-btn:hover,
-.footer-copy-btn.is-copied {
-  border-color: var(--color-lime);
-  background: rgba(102, 195, 3, 0.15);
-  color: var(--color-lime);
-}
-
-.footer-cta-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.footer-lime-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border-radius: 8px;
-  background: var(--color-lime);
-  color: #000000 !important;
-  font-family: var(--font-condensed);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: background-color 0.25s ease, transform 0.25s var(--ease-expo);
-}
-
-.footer-lime-cta:hover {
-  background: #ffffff;
+.footer-monument-logo:hover {
+  opacity: 0.94;
   transform: translateY(-2px);
 }
 
-/* Right 3-Column Bento Navigation Matrix */
-.footer-bento-nav {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 24px;
-  padding: clamp(28px, 3.2vw, 44px);
-  display: grid;
-  grid-template-columns: 1.05fr 1.05fr 1fr;
-  gap: 32px;
+.footer-monument-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.footer-col {
+.footer-monument-logo .logo-ink {
+  fill: currentColor;
+}
+
+.footer-monument-logo .logo-ink-stroke {
+  stroke: currentColor;
+}
+
+.footer-service-pills {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px clamp(20px, 2.4vw, 32px);
 }
 
-.footer-col + .footer-col {
-  padding-left: 28px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+.footer-svc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f5f4f2;
+  text-decoration: none;
+  transition: color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 
-.footer-col h4 {
-  font-family: var(--font-condensed);
-  font-size: 13px;
+.footer-svc-pill:hover {
+  color: var(--color-lime);
+  transform: translateY(-2px);
+}
+
+.f-pill-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  color: #0b1609;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, transform 0.28s var(--ease-expo);
+}
+
+.footer-svc-pill:hover .f-pill-circle {
+  background: #f5f4f2;
+  transform: scale(1.06);
+}
+
+.f-pill-label {
+  font-family: var(--font-condensed);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-lime);
-  margin-bottom: 20px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.footer-nav-cards {
+.footer-forest-right {
+  padding: clamp(38px, 4.4vw, 58px) clamp(32px, 3.8vw, 52px);
+  border-left: 1px solid rgba(245, 244, 242, 0.13);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.footer-nav-cards a {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 11px 13px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 14.5px;
-  font-weight: 600;
-  color: rgba(245, 244, 242, 0.88);
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-expo);
+  gap: clamp(36px, 4.8vw, 64px);
 }
 
-.footer-nav-cards a:hover {
-  background: rgba(102, 195, 3, 0.1);
-  border-color: rgba(102, 195, 3, 0.45);
-  color: #ffffff;
-  transform: translateX(3px);
+.footer-explore-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.footer-nav-cards .fn-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.footer-nav-cards .f-num {
+.footer-explore-heading {
   font-family: var(--font-condensed);
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--color-lime);
-  opacity: 0.85;
-}
-
-.footer-nav-cards .fn-arrow {
-  font-size: 13px;
-  opacity: 0.42;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-expo), color 0.22s ease;
-}
-
-.footer-nav-cards a:hover .fn-arrow {
-  opacity: 1;
-  color: var(--color-lime);
-  transform: translate(2px, -2px);
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-links a {
   font-size: 14.5px;
-  font-weight: 500;
-  color: rgba(245, 244, 242, 0.76);
-  line-height: 1.45;
-  letter-spacing: -0.015em;
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: color 0.22s ease, border-color 0.22s ease, padding-left 0.22s var(--ease-expo);
-  word-break: keep-all;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5f4f2;
+  line-height: 1;
 }
 
-.footer-links a:hover {
-  color: var(--color-lime);
-  border-bottom-color: rgba(102, 195, 3, 0.45);
-  padding-left: 4px;
-}
-
-.footer-spec-list {
+.footer-explore-list {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.footer-spec-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.footer-spec-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.footer-spec-item small {
-  font-family: var(--font-condensed);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: rgba(245, 244, 242, 0.42);
-  text-transform: uppercase;
-}
-
-.footer-spec-item strong {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: rgba(245, 244, 242, 0.9);
-  letter-spacing: -0.015em;
-  word-break: keep-all;
-}
-
-/* Monumental Architectural Wordmark Signature (darammedia.com) */
-.footer-monument-wordmark {
-  margin-top: 44px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  font-family: var(--font-condensed);
-  font-weight: 800;
-  font-size: clamp(38px, 11.2vw, 178px);
-  line-height: 0.84;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.09);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-  transition: color 0.5s ease;
-}
-
-.site-footer:hover .footer-monument-wordmark {
-  color: rgba(102, 195, 3, 0.16);
-}
-
-.contact-footer-bottom {
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: rgba(245, 244, 242, 0.48);
-}
-
-.footer-bottom-meta {
-  font-family: var(--font-condensed);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(245, 244, 242, 0.44);
-}
-
-.footer-top-trigger {
+.footer-explore-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-condensed);
-  font-size: 13.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(245, 244, 242, 0.78);
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-  transition: color 0.22s ease, transform 0.22s var(--ease-expo);
+  gap: 12px;
+  width: fit-content;
+  font-family: var(--font-suit);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(245, 244, 242, 0.88);
+  text-decoration: none;
+  transition: color 0.22s ease, transform 0.25s var(--ease-expo);
 }
 
-.footer-top-trigger:hover {
+.footer-explore-item:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.f-icon-tile {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--color-lime);
+  color: #0b1609;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.25s var(--ease-expo);
+}
+
+.f-icon-tile svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.footer-explore-item:hover .f-icon-tile {
+  background: #f5f4f2;
+  transform: scale(1.06);
+}
+
+.footer-direct-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.footer-direct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-condensed);
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-lime);
-  transform: translateY(-2px);
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color 0.22s ease, transform 0.25s var(--ease-expo);
+}
+
+.footer-direct-link:hover {
+  color: #f5f4f2;
+}
+
+.footer-direct-link .f-dir-arrow {
+  display: inline-block;
+  font-size: 16px;
+  transition: transform 0.25s var(--ease-expo);
+}
+
+.footer-direct-link:hover .f-dir-arrow {
+  transform: translateX(5px);
+}
+
+.footer-forest-bottom {
+  border-top: 1px solid rgba(245, 244, 242, 0.13);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-align: center;
+  font-family: var(--font-suit);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(245, 244, 242, 0.56);
+}
+
+.footer-forest-bottom .f-sep {
+  opacity: 0.5;
 }
 
 .floating-corner-bar {
@@ -3335,7 +3204,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     color: #3a3c3a;
   }
   .escape-manifest__row3 {
-    margin-top: 38px;
+    margin-top: 148px;
   }
   .manifest-crew-diorama {
     margin-left: 0;
@@ -3412,7 +3281,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     color: rgba(245, 244, 242, 0.72);
   }
   .mission-section {
-    padding-top: 56px;
+    padding-top: 84px;
   }
   .section-header-block {
     margin-bottom: 48px;
@@ -3566,6 +3435,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .manifest-word-bottom {
     font-size: clamp(64px, 16.4vw, 142px);
     letter-spacing: -0.025em;
+  }
+  .escape-manifest__row3 {
+    margin-top: 128px;
   }
   .gallery-section {
     padding-bottom: 32px;
@@ -3832,7 +3704,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     padding: 13px 22px;
   }
   .escape-manifest__row3 {
-    margin-top: 28px;
+    margin-top: 96px;
   }
   .manifest-word-bottom {
     font-size: clamp(48px, 15.8vw, 96px);
@@ -3929,7 +3801,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: 16px;
   }
   .mission-section {
-    padding-top: 48px;
+    padding-top: 116px;
   }
   .section-header-block {
     margin-bottom: 36px;
@@ -5123,19 +4995,26 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: 15px;
   }
   .site-footer--standalone {
-    padding: 72px var(--section-padding-x) 40px;
+    padding: 68px var(--section-padding-x) 48px;
   }
-  .footer-bento {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .footer-forest-main {
+    grid-template-columns: 1.52fr 1fr;
   }
-  .footer-bento-nav {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+  .footer-forest-left {
+    padding: 36px 34px;
+    gap: 44px;
   }
-  .footer-col + .footer-col {
-    padding-left: 20px;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  .footer-monument-logo {
+    width: min(100%, 420px);
+  }
+  .footer-service-pills {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 14px 26px;
+  }
+  .footer-forest-right {
+    padding: 36px 32px;
+    gap: 36px;
   }
 }
 
@@ -5338,20 +5217,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     background: linear-gradient(180deg, #111111 0%, rgba(17, 17, 17, 0.2) 30%, transparent 100%);
   }
   .site-footer--standalone {
-    padding: 52px 20px 36px;
-  }
-  .footer-bento-lead,
-  .footer-bento-nav {
-    padding: 24px 20px;
-    border-radius: 18px;
-  }
-  .footer-lead-copy h3 {
-    font-size: 21px;
-    line-height: 1.34;
-  }
-  .footer-brand-tagline {
-    font-size: 14px;
-    line-height: 1.62;
+    padding: 48px 20px 36px;
   }
   .about-intro__lower-row {
     grid-template-columns: 1fr;
@@ -5361,35 +5227,50 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .about-intro__float-photo {
     grid-column: 1 / -1;
   }
-  .footer-col + .footer-col {
-    padding-left: 0;
-    border-left: none;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  .footer-forest-shell {
+    border-radius: 20px;
   }
-  .footer-bento-nav {
+  .footer-forest-main {
     grid-template-columns: 1fr;
-    gap: 22px;
   }
-  .footer-logo svg {
-    height: 36px;
+  .footer-forest-left {
+    padding: 30px 24px 26px;
+    gap: 28px;
   }
-  .footer-mail-big {
-    font-size: clamp(20px, 5.9vw, 27px);
+  .footer-monument-logo {
+    width: min(100%, 284px);
   }
-  .footer-lime-cta {
+  .footer-service-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
     width: 100%;
   }
-  .footer-monument-wordmark {
-    margin-top: 26px;
-    padding-top: 20px;
-    font-size: clamp(28px, 10.6vw, 52px);
+  .f-pill-circle {
+    width: 34px;
+    height: 34px;
+    font-size: 14.5px;
   }
-  .contact-footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
+  .f-pill-label {
+    font-size: 14.5px;
+  }
+  .footer-forest-right {
+    padding: 26px 24px 28px;
+    border-left: none;
+    border-top: 1px solid rgba(245, 244, 242, 0.13);
+    gap: 28px;
+  }
+  .footer-explore-group {
+    gap: 16px;
+  }
+  .footer-explore-list {
     gap: 12px;
-    margin-top: 18px;
-    padding-top: 18px;
+  }
+  .footer-direct-link {
+    font-size: 17px;
+  }
+  .footer-forest-bottom {
+    padding: 16px 20px;
+    font-size: 12px;
   }
 }

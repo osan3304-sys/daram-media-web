@@ -537,25 +537,79 @@
         });
       }
 
-      // Bottom Row 3: 5-Squirrel WEB DESIGN & AI Cutout Diorama Entrance & Gentle Parallax
+      // Bottom Row 3: 2-Plane Opposite Scroll Parallax (Back 3D WEB DESIGN & AI Letters <-> Front UI Designer Daram + Shadow)
       const crewDiorama = document.getElementById("manifestCrewDiorama");
-      if (crewDiorama) {
+      const typoBack = document.getElementById("manifest3dTypoBack");
+      const designerFront = document.getElementById("manifestDesignerFront");
+      const designerShadow = document.getElementById("manifestDesignerShadow");
+
+      if (crewDiorama && typoBack && designerFront) {
+        const isMobileRow3 = window.innerWidth <= 680;
+        const backAmp = isMobileRow3 ? 16 : 30;
+        const frontAmp = isMobileRow3 ? 22 : 42;
+
+        // Smooth entrance reveal on first scroll-in
         window.gsap.fromTo(
           crewDiorama,
-          { y: 36, opacity: 0, scale: 0.975 },
+          { opacity: 0 },
           {
-            y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 1.15,
-            ease: "expo.out",
+            duration: 0.9,
+            ease: "power2.out",
             scrollTrigger: {
               trigger: crewDiorama,
-              start: "top 92%",
+              start: "top 94%",
               once: true
             }
           }
         );
+
+        // Plane 1 (Back): Monumental 3D WEB DESIGN & AI letters glide downward gently as user scrolls down
+        window.gsap.fromTo(
+          typoBack,
+          { y: -backAmp },
+          {
+            y: backAmp,
+            ease: "none",
+            scrollTrigger: {
+              trigger: crewDiorama,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.05
+            }
+          }
+        );
+
+        // Plane 2 (Front): Foreground UI Designer Daram glides upward in counter-parallax + subtle breathing float
+        const frontScrollProxy = { y: frontAmp };
+        window.gsap.to(frontScrollProxy, {
+          y: -frontAmp,
+          ease: "none",
+          scrollTrigger: {
+            trigger: crewDiorama,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.85
+          }
+        });
+
+        const row3T0 = performance.now();
+        const frontBobAmp = isMobileRow3 ? 2.4 : 4.2;
+
+        window.gsap.ticker.add(() => {
+          const t = (performance.now() - row3T0) / 1000;
+          const bobY = Math.sin(t * 2.05 + 0.9) * frontBobAmp;
+          const totalFrontY = frontScrollProxy.y + bobY;
+          designerFront.style.transform = `translate3d(0, ${totalFrontY.toFixed(2)}px, 0)`;
+
+          if (designerShadow) {
+            const liftNorm = Math.max(-1, Math.min(1, -totalFrontY / (frontAmp + frontBobAmp)));
+            const shScale = 0.96 - liftNorm * 0.14;
+            const shOp = 0.54 - liftNorm * 0.18;
+            designerShadow.style.transform = `translateX(-50%) translate3d(0, ${(frontScrollProxy.y * 0.88).toFixed(2)}px, 0) scale(${shScale.toFixed(3)}, ${shScale.toFixed(3)})`;
+            designerShadow.style.opacity = shOp.toFixed(3);
+          }
+        });
       }
 
       // 13-Card Dark Collage: Harmonious Multi-Plane Parallax (.p-card) & Natural Planar Hover Elevation (.p-card-inner)
