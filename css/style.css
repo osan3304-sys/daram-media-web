@@ -1115,10 +1115,8 @@ img {
 .manifest-squirrel-wrap {
   position: relative;
   z-index: 3;
-  width: clamp(460px, 43.5vw, 635px);
-  margin-top: clamp(4px, 0.8vw, 18px);
-  margin-bottom: clamp(4px, 0.8vw, 14px);
-  margin-left: clamp(-14px, -0.8vw, -2px);
+  width: clamp(322px, 30.45vw, 445px);
+  margin: clamp(8px, 1.1vw, 20px) auto clamp(4px, 0.8vw, 12px);
   pointer-events: none;
 }
 
@@ -1223,7 +1221,7 @@ img {
   font-size: clamp(118px, 14.3vw, 212px);
   line-height: 0.85;
   letter-spacing: -0.025em;
-  margin-top: clamp(150px, 13vw, 214px);
+  margin-top: clamp(56px, 5.4vw, 88px);
   margin-left: 0;
   white-space: nowrap;
   color: var(--color-lime);
@@ -3320,9 +3318,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: clamp(140px, 18.6vw, 202px);
   }
   .manifest-squirrel-wrap {
-    width: min(100%, 440px);
-    margin-top: 12px;
-    margin-left: 0;
+    width: min(74%, 308px);
+    margin: 12px auto 4px;
   }
   .manifest-lead-copy {
     font-size: 18px;
@@ -3330,7 +3327,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .manifest-word-right {
     font-size: clamp(104px, 13.8vw, 152px);
-    margin-top: clamp(84px, 10vw, 128px);
+    margin-top: clamp(42px, 5.2vw, 68px);
   }
   .manifest-cta-copy {
     font-size: 18px;
@@ -3534,7 +3531,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: clamp(190px, 39vw, 336px);
   }
   .manifest-squirrel-wrap {
-    width: min(72%, 450px);
+    width: min(52%, 315px);
     margin: 12px auto 4px;
   }
   .manifest-right-col {
@@ -3801,8 +3798,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: clamp(114px, 37.8vw, 240px);
   }
   .manifest-squirrel-wrap {
-    width: 90%;
-    max-width: 336px;
+    width: 66%;
+    max-width: 236px;
     margin: 10px auto 2px;
   }
   .manifest-right-col {
