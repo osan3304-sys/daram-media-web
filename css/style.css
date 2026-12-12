@@ -2627,10 +2627,12 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   transform: translateY(-2px);
 }
 
-.footer-monument-logo svg {
+.footer-monument-logo svg,
+.footer-monument-logo img {
   display: block;
   width: 100%;
   height: auto;
+  user-select: none;
 }
 
 .footer-monument-logo .logo-ink {
