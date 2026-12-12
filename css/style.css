@@ -2039,7 +2039,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../assets/how-we-work-organic-bg.svg?v=20261212-33");
+  background-image: url("../assets/how-we-work-organic-bg.svg?v=20261212-35");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
