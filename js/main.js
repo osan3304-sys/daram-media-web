@@ -1648,6 +1648,169 @@
       }
     }
 
+    // Mobile Header Style B 4-Beat Motion: Acorn House (Peek) -> Leap Arc -> Touchdown -> Official Logo Lock
+    (function initHeaderSquirrelStory() {
+      const headerEl = document.getElementById("siteHeader");
+      const acornBtn = document.getElementById("headerAcornHome");
+      const logoEl = document.getElementById("headerBrandLogo");
+      const squirrelEl = document.getElementById("headerLeapSquirrel");
+      const trailSvg = document.getElementById("headerLeapTrail");
+      const trailPath = document.getElementById("headerTrailPath");
+      const sparklesEl = document.getElementById("headerLandSparkles");
+      if (!headerEl || !acornBtn || !logoEl || !squirrelEl || !trailSvg || !trailPath || !sparklesEl) return;
+
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      let animRaf = null;
+      let isPlaying = false;
+      let autoLoopTimer = null;
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+      function playStory() {
+        if (window.innerWidth > 680 || isPlaying) return;
+        const hRect = headerEl.getBoundingClientRect();
+        const aRect = acornBtn.getBoundingClientRect();
+        const lRect = logoEl.getBoundingClientRect();
+        if (!aRect.width || !lRect.width) return;
+
+        isPlaying = true;
+        if (animRaf) window.cancelAnimationFrame(animRaf);
+
+        // Start point: Acorn house doorway center
+        const x0 = (aRect.left - hRect.left) + aRect.width * 0.56;
+        const y0 = (aRect.top - hRect.top) + aRect.height * 0.62;
+        // Target point: Exact squirrel perch on official "daram media" logo (above "a-r-a")
+        const x1 = (lRect.left - hRect.left) + lRect.width * 0.48;
+        const y1 = (lRect.top - hRect.top) + lRect.height * 0.28;
+        // Parabolic apex control point
+        const cx = (x0 + x1) * 0.52;
+        const cy = Math.min(y0, y1) - 22;
+
+        // Build quadratic dotted SVG arc trail
+        trailSvg.setAttribute("viewBox", `0 0 ${hRect.width} ${hRect.height}`);
+        trailPath.setAttribute("d", `M ${x0.toFixed(1)} ${y0.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+        const pathLen = trailPath.getTotalLength ? trailPath.getTotalLength() : 160;
+        trailPath.style.strokeDashoffset = String(pathLen);
+
+        // Position sparkles right over the logo perch
+        sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(0.4)`;
+        sparklesEl.style.opacity = "0";
+
+        // Beat 01: Hide official logo squirrel while 3D Daram is still in his acorn house
+        logoEl.classList.remove("is-logo-pop");
+        logoEl.classList.add("is-squirrel-away");
+
+        const tStart = performance.now();
+        const D_PEEK = 680;
+        const D_LEAP = 720;
+        const D_LAND = 460;
+        const D_LOCK = 420;
+        const TOTAL = D_PEEK + D_LEAP + D_LAND + D_LOCK;
+
+        function tick(now) {
+          const elapsed = now - tStart;
+
+          if (elapsed < D_PEEK) {
+            // 01 · PEEK out of the wooden acorn doorway
+            const p = elapsed / D_PEEK;
+            const ep = easeOutCubic(p);
+            const px = x0 - 3 + ep * 5;
+            const py = y0 + 2 - ep * 3;
+            const sc = 0.42 + ep * 0.28;
+            const rot = Math.sin(p * Math.PI * 2) * 7;
+            squirrelEl.style.opacity = String(Math.min(1, p * 2.4));
+            squirrelEl.style.transform = `translate3d(${(px - 17).toFixed(1)}px, ${(py - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+            trailSvg.style.opacity = "0";
+          } else if (elapsed < D_PEEK + D_LEAP) {
+            // 02 · LEAP along quadratic Bézier arc with dotted #66C303 trail
+            const p = (elapsed - D_PEEK) / D_LEAP;
+            const u = easeInOutQuad(p);
+            const inv = 1 - u;
+            const bx = inv * inv * x0 + 2 * inv * u * cx + u * u * x1;
+            const by = inv * inv * y0 + 2 * inv * u * cy + u * u * y1;
+            const sc = 0.72 + Math.sin(p * Math.PI) * 0.34;
+            const rot = -14 + p * 22;
+            squirrelEl.style.opacity = "1";
+            squirrelEl.style.transform = `translate3d(${(bx - 17).toFixed(1)}px, ${(by - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+            trailSvg.style.opacity = String(Math.min(0.85, Math.sin(p * Math.PI) * 1.15));
+            trailPath.style.strokeDashoffset = String((1 - u) * pathLen);
+          } else if (elapsed < D_PEEK + D_LEAP + D_LAND) {
+            // 03 · TOUCHDOWN on top of "daram media" with soft bounce + #66C303 sparkles
+            const p = (elapsed - D_PEEK - D_LEAP) / D_LAND;
+            const bounce = Math.sin(p * Math.PI) * -4.5;
+            const sx = 1.0 + Math.sin(p * Math.PI) * 0.08;
+            const sy = 1.0 - Math.sin(p * Math.PI) * 0.08;
+            squirrelEl.style.opacity = "1";
+            squirrelEl.style.transform = `translate3d(${(x1 - 17).toFixed(1)}px, ${(y1 - 15 + bounce).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+            trailSvg.style.opacity = String(Math.max(0, 0.75 * (1 - p * 1.4)));
+            const spOp = Math.sin(p * Math.PI);
+            const spSc = 0.55 + easeOutCubic(p) * 0.55;
+            sparklesEl.style.opacity = spOp.toFixed(3);
+            sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(${spSc.toFixed(3)})`;
+          } else if (elapsed < TOTAL) {
+            // 04 · LOGO LOCK: Smoothly morph 3D Daram into the 100% exact official SVG logo squirrel!
+            const p = (elapsed - D_PEEK - D_LEAP - D_LAND) / D_LOCK;
+            if (p > 0.08 && logoEl.classList.contains("is-squirrel-away")) {
+              logoEl.classList.remove("is-squirrel-away");
+              logoEl.classList.add("is-logo-pop");
+            }
+            const fade = Math.max(0, 1 - p * 1.35);
+            const sc = 0.96 - p * 0.18;
+            squirrelEl.style.opacity = fade.toFixed(3);
+            squirrelEl.style.transform = `translate3d(${(x1 - 17).toFixed(1)}px, ${(y1 - 15).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+            trailSvg.style.opacity = "0";
+            sparklesEl.style.opacity = "0";
+          } else {
+            // Finished: Locked cleanly as official logo
+            squirrelEl.style.opacity = "0";
+            trailSvg.style.opacity = "0";
+            sparklesEl.style.opacity = "0";
+            logoEl.classList.remove("is-squirrel-away");
+            setTimeout(() => logoEl.classList.remove("is-logo-pop"), 320);
+            isPlaying = false;
+            animRaf = null;
+            return;
+          }
+
+          animRaf = window.requestAnimationFrame(tick);
+        }
+
+        animRaf = window.requestAnimationFrame(tick);
+      }
+
+      // Play once on mobile page load after header paints
+      if (window.innerWidth <= 680) {
+        setTimeout(playStory, 420);
+        // Gentle periodic replay every 11s while visible & not in menu
+        autoLoopTimer = setInterval(() => {
+          if (window.innerWidth <= 680 && !document.body.classList.contains("menu-open") && !document.hidden) {
+            playStory();
+          }
+        }, 11000);
+      }
+
+      // On index.html, tapping the left acorn house scrolls smoothly to top AND replays the story!
+      if (acornBtn.getAttribute("href") === "#top") {
+        acornBtn.addEventListener("click", () => {
+          setTimeout(playStory, 120);
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 680) {
+          logoEl.classList.remove("is-squirrel-away", "is-logo-pop");
+          squirrelEl.style.opacity = "0";
+          trailSvg.style.opacity = "0";
+          sparklesEl.style.opacity = "0";
+          isPlaying = false;
+          if (animRaf) window.cancelAnimationFrame(animRaf);
+        }
+      });
+    })();
+
     // Standalone Contact Page Form Handler (contact.html)
     const pageForm = document.getElementById("daramContactPageForm");
     if (pageForm) {

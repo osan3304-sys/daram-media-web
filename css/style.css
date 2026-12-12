@@ -190,22 +190,86 @@ img {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 48px;
   color: currentColor;
   position: relative;
-  z-index: 210;
-  transition: color 0.22s ease, transform 0.25s var(--ease-expo);
+  z-index: 215;
+  transition: transform 0.25s var(--ease-expo);
 }
 
-.header-home-btn svg {
-  width: 26px;
-  height: 26px;
+.header-home-btn .acorn-house-img {
+  width: 36px;
+  height: auto;
   display: block;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+  transition: transform 0.28s var(--ease-expo);
 }
 
-.header-home-btn:hover {
-  color: var(--color-lime);
+.header-home-btn:active .acorn-house-img {
+  transform: scale(0.92);
+}
+
+/* Mobile Style B 4-Beat Header Motion Stage */
+.header-squirrel-stage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 220;
+  overflow: visible;
+}
+
+.header-leap-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+}
+
+.header-leap-squirrel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: auto;
+  opacity: 0;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.34));
+}
+
+.header-land-sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 34px;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 6px rgba(102, 195, 3, 0.72));
+}
+
+.brand-logo .logo-squirrel-mask-cut {
+  transition: fill 0.34s ease;
+}
+
+.brand-logo.is-squirrel-away .logo-squirrel-mask-cut {
+  fill: #000000;
+}
+
+.brand-logo .logo-lime-dots circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.36s var(--ease-expo);
+}
+
+.brand-logo.is-logo-pop .logo-lime-dots circle {
+  transform: scale(1.22);
 }
 
 .brand-logo {
@@ -3665,6 +3729,9 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .header-home-btn {
     display: inline-flex;
+  }
+  .header-squirrel-stage {
+    display: block;
   }
   .brand-logo {
     position: absolute;
