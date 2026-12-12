@@ -1662,12 +1662,38 @@
 
       let animRaf = null;
       let isPlaying = false;
+      let isScrolling = false;
+      let scrollIdleTimer = null;
+
+      function resetToOfficialLogo() {
+        if (animRaf) {
+          window.cancelAnimationFrame(animRaf);
+          animRaf = null;
+        }
+        isPlaying = false;
+        squirrelEl.style.opacity = "0";
+        sparklesEl.style.opacity = "0";
+        logoEl.classList.remove("is-squirrel-away", "is-logo-pop");
+      }
+
+      window.addEventListener("scroll", () => {
+        isScrolling = true;
+        // Immediately pause & lock official logo whenever user scrolls so sticky header never distracts
+        if (isPlaying) {
+          resetToOfficialLogo();
+        }
+        if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(() => {
+          isScrolling = false;
+        }, 420);
+      }, { passive: true });
 
       function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
       function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
-      function playStory() {
+      function playStory(forceAtTop) {
         if (window.innerWidth > 680 || isPlaying) return;
+        if (!forceAtTop && (isScrolling || (window.scrollY || window.pageYOffset) > 24)) return;
         const hRect = headerEl.getBoundingClientRect();
         const aRect = acornBtn.getBoundingClientRect();
         const lRect = logoEl.getBoundingClientRect();
@@ -1765,27 +1791,33 @@
       }
 
       if (window.innerWidth <= 680) {
-        setTimeout(playStory, 420);
+        setTimeout(() => playStory(false), 420);
         setInterval(() => {
-          if (window.innerWidth <= 680 && !document.body.classList.contains("menu-open") && !document.hidden) {
-            playStory();
+          if (
+            window.innerWidth <= 680 &&
+            !isScrolling &&
+            (window.scrollY || window.pageYOffset) <= 24 &&
+            !document.body.classList.contains("menu-open") &&
+            !document.hidden
+          ) {
+            playStory(false);
           }
         }, 11000);
       }
 
       if (acornBtn.getAttribute("href") === "#top") {
         acornBtn.addEventListener("click", () => {
-          setTimeout(playStory, 120);
+          setTimeout(() => {
+            if ((window.scrollY || window.pageYOffset) <= 24) {
+              playStory(true);
+            }
+          }, 480);
         });
       }
 
       window.addEventListener("resize", () => {
         if (window.innerWidth > 680) {
-          logoEl.classList.remove("is-squirrel-away", "is-logo-pop");
-          squirrelEl.style.opacity = "0";
-          sparklesEl.style.opacity = "0";
-          isPlaying = false;
-          if (animRaf) window.cancelAnimationFrame(animRaf);
+          resetToOfficialLogo();
         }
       });
     })();
