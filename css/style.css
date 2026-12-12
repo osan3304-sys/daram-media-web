@@ -186,6 +186,28 @@ img {
   border-bottom-color: var(--border-dark) !important;
 }
 
+.header-home-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: currentColor;
+  position: relative;
+  z-index: 210;
+  transition: color 0.22s ease, transform 0.25s var(--ease-expo);
+}
+
+.header-home-btn svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.header-home-btn:hover {
+  color: var(--color-lime);
+}
+
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -3614,28 +3636,35 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     gap: 16px;
     flex-wrap: wrap;
   }
+  .header-home-btn {
+    display: inline-flex;
+  }
   .brand-logo {
-    height: 46px;
-    min-width: 110px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 50px;
+    min-width: auto;
   }
   .brand-logo svg {
-    height: 41px;
+    height: 45px;
   }
   .hamburger-btn {
-    width: 52px;
-    height: 48px;
-    gap: 7px;
-    padding: 6px;
+    width: 47px;
+    height: 43px;
+    gap: 6px;
+    padding: 5px;
   }
   .hamburger-line {
-    width: 40px;
-    height: 4.5px;
+    width: 36px;
+    height: 4px;
   }
   .hamburger-btn.is-open .hamburger-line:nth-child(1) {
-    transform: translateY(11.5px) rotate(45deg);
+    transform: translateY(10px) rotate(45deg);
   }
   .hamburger-btn.is-open .hamburger-line:nth-child(3) {
-    transform: translateY(-11.5px) rotate(-45deg);
+    transform: translateY(-10px) rotate(-45deg);
   }
   .escape-hero {
     min-height: auto;
