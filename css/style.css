@@ -235,14 +235,14 @@ img {
   top: 0;
   left: 0;
   display: block;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   opacity: 0;
-  background-image: url("../assets/daram-hop-strip.png?v=20261212-46");
+  background-image: url("../assets/daram-hop-strip.png?v=20261212-47");
   background-repeat: no-repeat;
   background-size: 600% 100%;
   background-position: 0% 0%;
-  transform-origin: 50% 65%;
+  transform-origin: 50% 92%;
   will-change: transform, opacity, background-position;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.34));
 }
@@ -400,11 +400,19 @@ img {
   gap: 9px;
   padding: 8px;
   color: currentColor;
-  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color 0.25s ease, transform 0.18s ease;
 }
 
-.hamburger-btn:hover {
-  color: var(--color-lime);
+.hamburger-btn:active {
+  transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hamburger-btn:hover {
+    color: var(--color-lime);
+  }
 }
 
 .hamburger-line {
@@ -421,8 +429,10 @@ img {
   color: #ffffff;
 }
 
-.hamburger-btn.is-open:hover {
-  color: var(--color-lime);
+@media (hover: hover) and (pointer: fine) {
+  .hamburger-btn.is-open:hover {
+    color: var(--color-lime);
+  }
 }
 
 .hamburger-btn.is-open .hamburger-line:nth-child(1) {
@@ -615,12 +625,14 @@ img {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.menu-nav:hover .menu-row:not(:hover) {
-  opacity: 0.28;
-}
+@media (hover: hover) and (pointer: fine) {
+  .menu-nav:hover .menu-row:not(:hover) {
+    opacity: 0.28;
+  }
 
-.menu-row:hover {
-  border-bottom-color: rgba(102, 195, 3, 0.38);
+  .menu-row:hover {
+    border-bottom-color: rgba(102, 195, 3, 0.38);
+  }
 }
 
 .menu-link {
@@ -632,12 +644,21 @@ img {
   letter-spacing: -0.015em;
   color: #f5f4f2;
   display: inline-block;
-  transition: color 0.26s ease, transform 0.36s var(--ease-expo);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color 0.22s ease, transform 0.28s var(--ease-expo);
 }
 
-.menu-row:hover .menu-link {
+.menu-link:active {
   color: var(--color-lime);
-  transform: translateX(10px);
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-row:hover .menu-link {
+    color: var(--color-lime);
+    transform: translateX(10px);
+  }
 }
 
 /* Integrated Horizontal 2-Depth Sub-Navigation */
@@ -661,7 +682,9 @@ img {
   letter-spacing: -0.02em;
   color: rgba(245, 244, 242, 0.46);
   padding: 4px 0;
-  transition: color 0.24s ease, transform 0.24s var(--ease-expo);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-expo);
 }
 
 .menu-sublinks a:not(:last-child)::after {
@@ -674,13 +697,19 @@ img {
   pointer-events: none;
 }
 
-.menu-row:hover .menu-sublinks a {
-  color: rgba(245, 244, 242, 0.88);
+.menu-sublinks a:active {
+  color: var(--color-lime);
 }
 
-.menu-sublinks a:hover {
-  color: var(--color-lime) !important;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .menu-row:hover .menu-sublinks a {
+    color: rgba(245, 244, 242, 0.88);
+  }
+
+  .menu-sublinks a:hover {
+    color: var(--color-lime) !important;
+    transform: translateY(-2px);
+  }
 }
 
 .menu-footer {
@@ -1905,13 +1934,28 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   grid-template-columns: 1.2fr 1fr 56px;
   align-items: center;
   gap: 24px;
-  transition: padding-left 0.35s var(--ease-expo), background-color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: padding-left 0.35s var(--ease-expo), background-color 0.25s ease;
   cursor: pointer;
 }
 
-.mission-row:hover {
-  padding-left: 28px;
-  background: rgba(255, 255, 255, 0.03);
+.mission-row:active {
+  background: rgba(102, 195, 3, 0.08);
+}
+
+.mission-row:active .circle-arrow {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: #000000;
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mission-row:hover {
+    padding-left: 28px;
+    background: rgba(255, 255, 255, 0.03);
+  }
 }
 
 .mission-num {
@@ -1958,11 +2002,13 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease-expo);
 }
 
-.mission-row:hover .circle-arrow {
-  background: var(--color-lime);
-  border-color: var(--color-lime);
-  color: #000000;
-  transform: rotate(45deg);
+@media (hover: hover) and (pointer: fine) {
+  .mission-row:hover .circle-arrow {
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+    color: #000000;
+    transform: rotate(45deg);
+  }
 }
 
 /* ==========================================================================
@@ -1991,14 +2037,27 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   font-size: 13.5px;
   font-weight: 700;
   color: var(--color-text-dark);
-  transition: all 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
 }
 
-.filter-tab:hover,
+.filter-tab:active {
+  transform: scale(0.96);
+}
+
 .filter-tab.active {
   background: #000000;
   border-color: #000000;
   color: var(--color-lime);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter-tab:hover {
+    background: #000000;
+    border-color: #000000;
+    color: var(--color-lime);
+  }
 }
 
 .projects-list {
@@ -3719,14 +3778,29 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     line-height: 0.9;
   }
   .menu-sublinks {
-    column-gap: 10px;
-    row-gap: 4px;
+    gap: 8px;
+    margin-top: 4px;
   }
   .menu-sublinks a {
     font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(245, 244, 242, 0.84);
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    line-height: 1.2;
   }
   .menu-sublinks a:not(:last-child)::after {
-    margin-left: 10px;
+    display: none;
+    content: none;
+    margin-left: 0;
+  }
+  .menu-sublinks a:active {
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+    color: #0a0a0a;
+    transform: scale(0.96);
   }
   .menu-footer-links {
     gap: 16px;

@@ -281,46 +281,54 @@
       }
     });
 
-    // GSAP ScrollTrigger Hero Parallax:
-    // Giant headline lifts swiftly UPWARD (-34%) while background photo trails slowly DOWNWARD (+22%)
+    // GSAP ScrollTrigger Hero Parallax (Calibrated smoothly across PC, iPad, and Mobile):
     if (hasGSAP && hasST) {
+      const vwNow = window.innerWidth;
+      const isMobView = vwNow <= 680;
+      const isTabView = vwNow > 680 && vwNow <= 1080;
+      const isCompactView = vwNow <= 1080;
+
       const heroSection = document.getElementById("heroSection");
       const heroImg = document.getElementById("heroParallaxImg");
       const heroTitle = document.querySelector(".escape-hero__left-stack, .about-hero__tagline-top");
+      const isSubpageHero = heroSection && heroSection.classList.contains("about-hero");
 
       if (heroSection && heroImg) {
         window.gsap.fromTo(
           heroImg,
           { yPercent: 0, scale: 1.04 },
           {
-            yPercent: 12,
+            yPercent: isCompactView ? 7 : 11,
             scale: 1.04,
             ease: "none",
             scrollTrigger: {
               trigger: heroSection,
               start: "top top",
               end: "bottom top",
-              scrub: 1.8
+              scrub: 1.25
             }
           }
         );
       }
 
       if (heroSection && heroTitle) {
+        const titleLift = isSubpageHero
+          ? (isCompactView ? -3.5 : -6.5)
+          : (isMobView ? -4 : isTabView ? -7 : -11);
         window.gsap.to(heroTitle, {
-          yPercent: -12,
+          yPercent: titleLift,
           ease: "none",
           scrollTrigger: {
             trigger: heroSection,
             start: "top top",
             end: "bottom top",
-            scrub: 1.8
+            scrub: 1.25
           }
         });
       }
 
       // Hero Lower-Right Korean Statement (.escape-hero__aside):
-      // Calm staggered line rise-up + gentle continuous scroll parallax glide
+      // Smooth once-only entrance (never vanishes on scroll-up!) + refined viewport-calibrated glide
       const heroAside = document.querySelector(".escape-hero__aside");
       const heroDescLines = document.querySelectorAll("#heroDescLines .line-inner");
 
@@ -330,75 +338,78 @@
 
         window.gsap.fromTo(
           heroDescLines,
-          { yPercent: 55, opacity: 0 },
+          { yPercent: 42, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 1.45,
-            ease: "power2.out",
-            stagger: 0.22,
+            duration: 1.15,
+            ease: "power3.out",
+            stagger: 0.16,
             scrollTrigger: {
               trigger: heroAside,
-              start: "top 88%",
-              toggleActions: "play none none reverse"
+              start: "top 92%",
+              once: true
             }
           }
         );
 
-        window.gsap.fromTo(
-          heroAside,
-          { y: 36 },
-          {
-            y: -48,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroAside,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.8
+        if (!isMobView) {
+          window.gsap.fromTo(
+            heroAside,
+            { y: isTabView ? 16 : 28 },
+            {
+              y: isTabView ? -18 : -34,
+              ease: "none",
+              scrollTrigger: {
+                trigger: heroAside,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.35
+              }
             }
-          }
-        );
+          );
+        }
       }
 
-      // Hero Bottom 4 Cards (.escape-hero__push):
-      // 1. Slow, calm staggered upward rise-in when scrolled into view
-      // 2. Gentle scroll-linked upward lift matching the hero parallax rhythm
+      // Hero Bottom 3 Service Cards (.escape-hero__push):
+      // Smooth once-only staggered rise-in (zero blink-out on scroll-up) + gentle desktop/iPad glide
       const heroPush = document.querySelector(".escape-hero__push");
       const heroPushCards = document.querySelectorAll(".escape-hero__push .escape-block");
 
       if (heroPush && heroPushCards.length > 0) {
         window.gsap.fromTo(
           heroPushCards,
-          { y: 52, opacity: 0 },
+          { y: isCompactView ? 28 : 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1.55,
-            ease: "power2.out",
-            stagger: 0.18,
+            duration: 1.1,
+            ease: "power3.out",
+            stagger: 0.12,
             scrollTrigger: {
               trigger: heroPush,
-              start: "top 90%",
-              toggleActions: "play none none reverse"
+              start: "top 92%",
+              once: true
             }
           }
         );
 
-        window.gsap.fromTo(
-          heroPush,
-          { y: 16 },
-          {
-            y: -32,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroPush,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.8
+        if (!isMobView) {
+          window.gsap.fromTo(
+            heroPush,
+            { y: isTabView ? 10 : 14 },
+            {
+              y: isTabView ? -14 : -24,
+              ease: "none",
+              scrollTrigger: {
+                trigger: heroPush,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.35
+              }
             }
-          }
-        );
+          );
+        }
       }
 
       // Manifest Overlapping Parallax:
@@ -445,7 +456,7 @@
             trigger: manifestSquirrel,
             start: "top 92%",
             end: "bottom 8%",
-            scrub: 0.55,
+            scrub: 0.95,
             invalidateOnRefresh: true
           }
         });
@@ -459,7 +470,7 @@
           .to(scrollProxy, { y: scrollAmp * 0.52, ease: "sine.inOut", duration: 0.32 })
           .to(scrollProxy, { y: -scrollAmp * 0.85, ease: "sine.inOut", duration: 0.32 });
 
-        // Extra responsive wheel/touch scroll-velocity impulse so every scroll flick immediately feels buoyant
+        // Soft, silk-damped scroll-velocity buoyancy (zero sudden touchpad/iPad jolt)
         let velocityY = 0;
         let prevScrollY = window.scrollY;
         window.addEventListener(
@@ -467,7 +478,7 @@
           () => {
             const dy = window.scrollY - prevScrollY;
             prevScrollY = window.scrollY;
-            velocityY = Math.max(-26, Math.min(26, velocityY - dy * 0.16));
+            velocityY = Math.max(-10, Math.min(10, velocityY - dy * 0.06));
           },
           { passive: true }
         );
@@ -815,20 +826,20 @@
         }
       }
 
-      // Manifest Right Column Copy & CTA (.manifest-cta-box): smooth scroll-up glide
+      // Manifest Right Column Copy & CTA (.manifest-cta-box): refined, collision-free scroll glide
       const manifestCtaBox = document.querySelector(".manifest-cta-box");
-      if (manifestCtaBox) {
+      if (manifestCtaBox && !isMobView) {
         window.gsap.fromTo(
           manifestCtaBox,
-          { y: 48 },
+          { y: isTabView ? 14 : 24 },
           {
-            y: -26,
+            y: isTabView ? -10 : -16,
             ease: "none",
             scrollTrigger: {
               trigger: manifestCtaBox,
               start: "top bottom",
               end: "bottom top",
-              scrub: 1.6
+              scrub: 1.3
             }
           }
         );
@@ -838,23 +849,60 @@
       const contactBanner = document.querySelector(".contact-section .contact-lime-banner");
       const contactSection = document.getElementById("contact");
       if (contactBanner && contactSection) {
-        const isMobContact = window.innerWidth <= 680;
-        const pAmp = isMobContact ? 22 : 46;
+        const pAmp = isMobView ? 18 : isTabView ? 26 : 42;
         window.gsap.fromTo(
           contactBanner,
           { y: -pAmp },
           {
-            y: pAmp * 0.72,
+            y: pAmp * 0.68,
             ease: "none",
             scrollTrigger: {
               trigger: contactSection,
               start: "top bottom",
               end: "bottom bottom",
-              scrub: 0.95
+              scrub: 1.05
             }
           }
         );
       }
+
+      // Refined Unified Editorial Scroll Entrances (Main & Subpages — calm, zero-jitter, once-only)
+      const editorialGroups = [
+        ".mission-row",
+        ".insight-card",
+        ".service-detail-card",
+        ".sub-work-card",
+        ".process-step",
+        ".page-push__card"
+      ];
+      editorialGroups.forEach((sel) => {
+        const items = document.querySelectorAll(sel);
+        if (!items.length) return;
+        items.forEach((el, idx) => {
+          window.gsap.fromTo(
+            el,
+            { y: isMobView ? 20 : 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.85,
+              delay: Math.min(idx % 3, 2) * 0.08,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 92%",
+                once: true
+              }
+            }
+          );
+        });
+      });
+
+      // Keep ScrollTrigger geometry 100% locked after fonts/images settle or iPad rotates
+      window.addEventListener("load", () => {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      });
     }
   }
 
@@ -1096,6 +1144,9 @@
       const next = typeof forceState === "boolean" ? forceState : !menuOverlay.classList.contains("active");
       panel?.classList.remove("is-open");
       header?.classList.remove("has-2depth-open");
+      if (next) {
+        window.dispatchEvent(new CustomEvent("daram:lockHeaderLogo"));
+      }
       menuOverlay.classList.toggle("active", next);
       menuOverlay.setAttribute("aria-hidden", String(!next));
       menuToggleBtn.classList.toggle("is-open", next);
@@ -1702,97 +1753,98 @@
         isPlaying = true;
         if (animRaf) window.cancelAnimationFrame(animRaf);
 
-        // Start point: Acorn house doorway center
-        const x0 = (aRect.left - hRect.left) + aRect.width * 0.56;
-        const y0 = (aRect.top - hRect.top) + aRect.height * 0.64;
-        // Mid-header bounce point (Hop #1 landing -> Hop #2 spring)
-        const xMid = x0 + (lRect.left - hRect.left + lRect.width * 0.48 - x0) * 0.48;
-        const yMid = Math.min(hRect.height - 20, y0 + 2);
+        // Start point: Acorn house doorway bottom-center (feet baseline)
+        const x0 = (aRect.left - hRect.left) + aRect.width * 0.62;
+        const y0 = (aRect.top - hRect.top) + aRect.height * 0.84;
         // Target point: Exact squirrel perch on official "daram media" logo (above "a-r-a")
-        const x1 = (lRect.left - hRect.left) + lRect.width * 0.48;
-        const y1 = (lRect.top - hRect.top) + lRect.height * 0.28;
+        const x1 = (lRect.left - hRect.left) + lRect.width * 0.47;
+        const y1 = (lRect.top - hRect.top) + lRect.height * 0.46;
+        // Mid-header bounce point (Hop #1 landing -> Hop #2 spring)
+        const xMid = x0 + (x1 - x0) * 0.49;
+        const yMid = Math.min(hRect.height - 10, y0 + 2);
 
-        // Helper: switch exact frame in 6-frame horizontal sprite strip (0..5 -> 0%..100%)
         function setFrame(idx) {
           squirrelEl.style.backgroundPosition = `${idx * 20}% 0%`;
         }
 
-        sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(0.4)`;
+        // Place sprite using feet-baseline anchor (x = center, y = bottom of sneakers)
+        function placeFeet(fx, fy, sx, sy, rotDeg) {
+          squirrelEl.style.transform = `translate3d(${(fx - 21).toFixed(1)}px, ${(fy - 39).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${rotDeg.toFixed(1)}deg)`;
+        }
+
+        sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 36).toFixed(1)}px, 0) scale(0.4)`;
         sparklesEl.style.opacity = "0";
         setFrame(0);
 
-        // Beat 01: Hide official logo squirrel while 3D Daram is still in his acorn house
+        // Hide official logo squirrel while 3D Daram is still inside his acorn house
         logoEl.classList.remove("is-logo-pop");
         logoEl.classList.add("is-squirrel-away");
 
         const tStart = performance.now();
-        const T1_PEEK   = 460;             // 01: Crouch & peek out of acorn house
-        const T2_HOP1   = T1_PEEK + 620;   // 02: Hop #1 ("팔짝!") to mid-header
-        const T3_SPRING = T2_HOP1 + 170;   // 03: Quick crouch spring at mid-header
-        const T4_HOP2   = T3_SPRING + 640; // 04: Hop #2 ("팔짝!") soaring onto logo
-        const T5_PERCH  = T4_HOP2 + 380;   // 05: Happy upright perch + #66C303 sparkles
-        const T6_LOCK   = T5_PERCH + 400;  // 06: Seamless cross-fade into official SVG logo
-
-        function placeSprite(cx, cy, sx, sy, rotDeg) {
-          squirrelEl.style.transform = `translate3d(${(cx - 19).toFixed(1)}px, ${(cy - 20).toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${rotDeg.toFixed(1)}deg)`;
-        }
+        const T1_PEEK   = 380;             // 01: Eager crouch & peek out of acorn house
+        const T2_HOP1   = T1_PEEK + 520;   // 02: Hop #1 ("팔짝!") ballistic gravity arc to mid-header
+        const T3_SPRING = T2_HOP1 + 140;   // 03: Bouncy squash-and-crouch spring at mid-header
+        const T4_HOP2   = T3_SPRING + 540; // 04: Hop #2 ("팔짝!") ballistic arc onto daram media logo
+        const T5_PERCH  = T4_HOP2 + 360;   // 05: Happy upright perch + #66C303 sparkles
+        const T6_LOCK   = T5_PERCH + 380;  // 06: Seamless cross-fade into 100% official SVG logo
 
         function tick(now) {
           const elapsed = now - tStart;
 
           if (elapsed < T1_PEEK) {
-            // 01 · PEEK & CROUCH (Frame 0)
+            // 01 · PEEK & CROUCH ANTICIPATION (Frame 0)
             const p = elapsed / T1_PEEK;
             const ep = easeOutCubic(p);
+            // Anticipation squash right before launch (last 35% of peek)
+            const crouch = p > 0.65 ? Math.sin(((p - 0.65) / 0.35) * Math.PI) * 0.12 : 0;
             setFrame(0);
-            squirrelEl.style.opacity = String(Math.min(1, p * 2.6));
-            placeSprite(x0 - 2 + ep * 4, y0 + 2 - ep * 2, 0.56 + ep * 0.24, 0.56 + ep * 0.24, 0);
+            squirrelEl.style.opacity = String(Math.min(1, p * 2.8));
+            placeFeet(x0 - 4 + ep * 6, y0, (0.64 + ep * 0.24) * (1 + crouch), (0.64 + ep * 0.24) * (1 - crouch), 0);
           } else if (elapsed < T2_HOP1) {
-            // 02 · HOP #1 ("팔짝!") across frames 1 -> 2 -> 3 -> 4
+            // 02 · HOP #1 ("팔짝!") — Real ballistic gravity parabola + linear horizontal momentum
             const p = (elapsed - T1_PEEK) / (T2_HOP1 - T1_PEEK);
-            const frame = p < 0.24 ? 1 : (p < 0.58 ? 2 : (p < 0.84 ? 3 : 4));
+            const frame = p < 0.22 ? 1 : (p < 0.56 ? 2 : (p < 0.86 ? 3 : 4));
             setFrame(frame);
-            const u = easeInOutQuad(p);
-            const inv = 1 - u;
-            const apexY = Math.max(18, Math.min(y0, yMid) - 22);
-            const bx = inv * inv * x0 + 2 * inv * u * ((x0 + xMid) * 0.5) + u * u * xMid;
-            const by = inv * inv * y0 + 2 * inv * u * apexY + u * u * yMid;
-            const sc = 0.84 + Math.sin(p * Math.PI) * 0.14;
+            const bx = x0 + (xMid - x0) * p;
+            const hopH = 22;
+            const by = y0 + (yMid - y0) * p - 4 * hopH * p * (1 - p);
+            // Subtle launch stretch (p < 0.2) & aerodynamic pitch (-10deg up -> 0deg apex -> +8deg descent)
+            const launchStretch = p < 0.2 ? Math.sin((p / 0.2) * Math.PI) * 0.08 : 0;
+            const pitch = -10 * (1 - p) + 8 * p;
             squirrelEl.style.opacity = "1";
-            placeSprite(bx, by, sc, sc, 0);
+            placeFeet(bx, by, 0.90 - launchStretch * 0.5, 0.90 + launchStretch, pitch);
           } else if (elapsed < T3_SPRING) {
-            // 03 · QUICK SPRING CROUCH at mid-header (Frame 0)
+            // 03 · BOUNCY LANDING SQUASH & SPRING CROUCH (Frame 4 -> Frame 0)
             const p = (elapsed - T2_HOP1) / (T3_SPRING - T2_HOP1);
-            setFrame(0);
-            const squash = Math.sin(p * Math.PI) * 0.08;
+            setFrame(p < 0.45 ? 4 : 0);
+            const sq = Math.sin(p * Math.PI) * 0.14;
             squirrelEl.style.opacity = "1";
-            placeSprite(xMid, yMid + squash * 14, 0.88 + squash, 0.88 - squash, 0);
+            placeFeet(xMid, yMid, 0.90 * (1 + sq), 0.90 * (1 - sq), 0);
           } else if (elapsed < T4_HOP2) {
-            // 04 · HOP #2 ("팔짝!") soaring onto daram media logo (Frames 1 -> 2 -> 3 -> 4)
+            // 04 · HOP #2 ("팔짝!") — Ballistic arc soaring onto daram media logo
             const p = (elapsed - T3_SPRING) / (T4_HOP2 - T3_SPRING);
-            const frame = p < 0.24 ? 1 : (p < 0.58 ? 2 : (p < 0.86 ? 3 : 4));
+            const frame = p < 0.22 ? 1 : (p < 0.58 ? 2 : (p < 0.88 ? 3 : 4));
             setFrame(frame);
-            const u = easeInOutQuad(p);
-            const inv = 1 - u;
-            const apexY = Math.max(15, Math.min(yMid, y1) - 18);
-            const bx = inv * inv * xMid + 2 * inv * u * ((xMid + x1) * 0.52) + u * u * x1;
-            const by = inv * inv * yMid + 2 * inv * u * apexY + u * u * y1;
-            const sc = 0.88 + Math.sin(p * Math.PI) * 0.14;
+            const bx = xMid + (x1 - xMid) * p;
+            const hopH = 20;
+            const by = Math.max(36, yMid + (y1 - yMid) * p - 4 * hopH * p * (1 - p));
+            const launchStretch = p < 0.2 ? Math.sin((p / 0.2) * Math.PI) * 0.08 : 0;
+            const pitch = -11 * (1 - p) + 7 * p;
             squirrelEl.style.opacity = "1";
-            placeSprite(bx, by, sc, sc, 0);
+            placeFeet(bx, by, 0.92 - launchStretch * 0.5, 0.92 + launchStretch, pitch);
           } else if (elapsed < T5_PERCH) {
-            // 05 · HAPPY TA-DA PERCH (Frame 5) + #66C303 sparkles
+            // 05 · SOFT LANDING SETTLE -> HAPPY TA-DA PERCH (Frame 4 -> Frame 5) + #66C303 sparkles
             const p = (elapsed - T4_HOP2) / (T5_PERCH - T4_HOP2);
-            setFrame(5);
-            const bounce = Math.sin(p * Math.PI) * -3.5;
+            setFrame(p < 0.22 ? 4 : 5);
+            const landSq = p < 0.3 ? Math.sin((p / 0.3) * Math.PI) * 0.11 : 0;
             squirrelEl.style.opacity = "1";
-            placeSprite(x1, y1 + bounce, 0.94, 0.94, 0);
+            placeFeet(x1, y1, 0.92 * (1 + landSq), 0.92 * (1 - landSq), 0);
             const spOp = Math.sin(p * Math.PI);
             const spSc = 0.55 + easeOutCubic(p) * 0.52;
             sparklesEl.style.opacity = spOp.toFixed(3);
-            sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 20).toFixed(1)}px, 0) scale(${spSc.toFixed(3)})`;
+            sparklesEl.style.transform = `translate3d(${(x1 - 21).toFixed(1)}px, ${(y1 - 36).toFixed(1)}px, 0) scale(${spSc.toFixed(3)})`;
           } else if (elapsed < T6_LOCK) {
-            // 06 · OFFICIAL LOGO LOCK: Frame 5 morphs cleanly into exact official SVG logo squirrel!
+            // 06 · OFFICIAL LOGO LOCK: Frame 5 cross-fades cleanly into 100% exact official SVG logo squirrel
             const p = (elapsed - T5_PERCH) / (T6_LOCK - T5_PERCH);
             setFrame(5);
             if (p > 0.08 && logoEl.classList.contains("is-squirrel-away")) {
@@ -1800,17 +1852,12 @@
               logoEl.classList.add("is-logo-pop");
             }
             const fade = Math.max(0, 1 - p * 1.35);
-            const sc = 0.94 - p * 0.16;
+            const sc = 0.92 - p * 0.14;
             squirrelEl.style.opacity = fade.toFixed(3);
-            placeSprite(x1, y1, sc, sc, 0);
+            placeFeet(x1, y1, sc, sc, 0);
             sparklesEl.style.opacity = "0";
           } else {
-            squirrelEl.style.opacity = "0";
-            sparklesEl.style.opacity = "0";
-            logoEl.classList.remove("is-squirrel-away");
-            setTimeout(() => logoEl.classList.remove("is-logo-pop"), 320);
-            isPlaying = false;
-            animRaf = null;
+            resetToOfficialLogo();
             return;
           }
 
@@ -1827,13 +1874,15 @@
             window.innerWidth <= 680 &&
             !isScrolling &&
             (window.scrollY || window.pageYOffset) <= 24 &&
-            !document.body.classList.contains("menu-open") &&
+            !document.body.classList.contains("no-scroll") &&
             !document.hidden
           ) {
             playStory(false);
           }
         }, 11000);
       }
+
+      window.addEventListener("daram:lockHeaderLogo", resetToOfficialLogo);
 
       if (acornBtn.getAttribute("href") === "#top") {
         acornBtn.addEventListener("click", () => {
