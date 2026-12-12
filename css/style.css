@@ -2030,6 +2030,27 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   background: var(--color-bg-light);
   color: var(--color-text-dark);
   padding: var(--section-padding-y) var(--section-padding-x);
+  overflow: hidden;
+}
+
+.insight-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../assets/daram-logo-line-pattern.svg?v=20261212-32");
+  background-repeat: repeat;
+  background-size: 320px 200px;
+  background-position: center top;
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.insight-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 /* Bespoke Swiss Editorial Header for HOW WE WORK. (Grid-aligned with 3-col cards, zero SaaS clutter) */
