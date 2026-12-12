@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
+  <!-- Monotone Ultra-Soft Large Organic Blobs + Hairline Contours (Big Line & Surface Style) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-Left Sweeping Organic Blob -->
+    <path
+      d="M-70,130 C-10,35 120,-25 245,15 C340,45 365,135 445,180 C520,222 570,295 515,375 C460,455 335,440 245,485 C155,530 70,555 -20,490 C-110,425 -130,225 -70,130 Z"
+      fill="#1b1a17" fill-opacity="0.032"
+      stroke="#1b1a17" stroke-opacity="0.075" stroke-width="1.3"
+    />
+
+    <!-- Top-Center Soft Floating Pebble -->
+    <path
+      d="M525,-45 C625,-75 745,-35 795,38 C845,112 810,202 725,222 C645,240 575,182 515,138 C455,95 435,-18 525,-45 Z"
+      fill="#1b1a17" fill-opacity="0.022"
+      stroke="#1b1a17" stroke-opacity="0.06" stroke-width="1.2"
+    />
+
+    <!-- Top-Right Large Sculptural Wave Blob -->
+    <path
+      d="M995,40 C1085,-30 1255,-55 1375,15 C1485,80 1535,235 1475,355 C1415,475 1260,490 1165,435 C1075,382 1045,320 965,265 C890,212 910,106 995,40 Z"
+      fill="#1b1a17" fill-opacity="0.036"
+      stroke="#1b1a17" stroke-opacity="0.08" stroke-width="1.3"
+    />
+
+    <!-- Center-Mid Monumental Organic Contour Plane -->
+    <path
+      d="M495,355 C575,265 735,255 845,325 C945,390 1055,415 1065,525 C1075,635 965,715 845,700 C735,686 675,755 570,730 C465,705 425,610 435,515 C445,425 440,415 495,355 Z"
+      fill="#1b1a17" fill-opacity="0.028"
+      stroke="#1b1a17" stroke-opacity="0.07" stroke-width="1.35"
+    />
+
+    <!-- Bottom-Left Organic Blob -->
+    <path
+      d="M-65,675 C10,595 145,575 235,635 C325,695 365,780 315,875 C265,970 115,1015 15,975 C-85,935 -140,755 -65,675 Z"
+      fill="#1b1a17" fill-opacity="0.03"
+      stroke="#1b1a17" stroke-opacity="0.072" stroke-width="1.25"
+    />
+
+    <!-- Bottom-Center-Left Offset Pebble -->
+    <path
+      d="M415,805 C495,765 620,780 675,855 C730,930 690,1020 585,1035 C480,1050 355,995 350,910 C345,845 365,830 415,805 Z"
+      fill="#1b1a17" fill-opacity="0.024"
+      stroke="#1b1a17" stroke-opacity="0.062" stroke-width="1.2"
+    />
+
+    <!-- Bottom-Right Large Sculptural Blob -->
+    <path
+      d="M1075,610 C1175,525 1345,520 1445,605 C1540,685 1545,845 1455,935 C1365,1025 1190,1010 1100,925 C1015,845 985,688 1075,610 Z"
+      fill="#1b1a17" fill-opacity="0.034"
+      stroke="#1b1a17" stroke-opacity="0.078" stroke-width="1.3"
+    />
+  </g>
+</svg>

@@ -2039,13 +2039,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("../assets/daram-logo-line-pattern.svg?v=20261212-32");
-  background-repeat: repeat;
-  background-size: 320px 200px;
-  background-position: center top;
-  opacity: 0.72;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0.35) 100%);
+  background-image: url("../assets/how-we-work-organic-bg.svg?v=20261212-33");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  opacity: 0.9;
 }
 
 .insight-section .container {
