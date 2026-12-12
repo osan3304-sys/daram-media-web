@@ -1480,6 +1480,31 @@
       });
     });
 
+    document.querySelectorAll(".js-copy-address").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const addr = btn.dataset.address || "경기도 오산시 청학로 45, 지성1관 5103호";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).catch(() => {});
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = addr;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "복사됨 ✓";
+        btn.classList.add("is-copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      });
+    });
+
     document.querySelectorAll(".js-footer-top").forEach((btn) => {
       btn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
