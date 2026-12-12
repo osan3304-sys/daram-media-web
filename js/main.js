@@ -537,6 +537,27 @@
         });
       }
 
+      // Bottom Row 3: 5-Squirrel WEB DESIGN & AI Cutout Diorama Entrance & Gentle Parallax
+      const crewDiorama = document.getElementById("manifestCrewDiorama");
+      if (crewDiorama) {
+        window.gsap.fromTo(
+          crewDiorama,
+          { y: 36, opacity: 0, scale: 0.975 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.15,
+            ease: "expo.out",
+            scrollTrigger: {
+              trigger: crewDiorama,
+              start: "top 92%",
+              once: true
+            }
+          }
+        );
+      }
+
       // 13-Card Dark Collage: Harmonious Multi-Plane Parallax (.p-card) & Natural Planar Hover Elevation (.p-card-inner)
       const pField = document.getElementById("parallaxField");
       const pCards = document.querySelectorAll("#parallaxField .p-card");

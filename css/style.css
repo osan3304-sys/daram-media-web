@@ -1277,10 +1277,27 @@ img {
   transform: translateY(-2px);
 }
 
-/* Row 3: Full-Width Edge-to-Edge Justified Giant Word at Bottom */
+/* Row 3: Full-Width 3D WEB DESIGN & AI + 5 Miniature Daram Crew Cutout Stage */
 .escape-manifest__row3 {
-  margin-top: clamp(56px, 7vw, 100px);
+  margin-top: clamp(32px, 4vw, 58px);
   width: 100%;
+}
+
+.manifest-crew-diorama {
+  position: relative;
+  margin: 0 0 0 -2.6%;
+  width: 102.6%;
+  line-height: 0;
+  will-change: transform, opacity;
+}
+
+.manifest-crew-diorama img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 26px rgba(18, 20, 17, 0.08));
 }
 
 .manifest-word-bottom {
@@ -3322,7 +3339,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     color: #3a3c3a;
   }
   .escape-manifest__row3 {
-    margin-top: 56px;
+    margin-top: 38px;
+  }
+  .manifest-crew-diorama {
+    margin-left: 0;
+    width: 100%;
   }
   .manifest-word-bottom {
     font-size: clamp(72px, 16.4vw, 168px);
@@ -3815,7 +3836,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     padding: 13px 22px;
   }
   .escape-manifest__row3 {
-    margin-top: 44px;
+    margin-top: 28px;
   }
   .manifest-word-bottom {
     font-size: clamp(48px, 15.8vw, 96px);
