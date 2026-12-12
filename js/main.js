@@ -1520,19 +1520,19 @@
       const isCompact = window.innerWidth <= 680;
       const speedMul = isCompact ? 0.78 : 1.0;
 
-      // 7 plump, convex ("볼록") living amoeba organisms positioned across the 1440x960 canvas
+      // 7 larger, plump convex ("볼록") living amoeba surfaces that swell & organically overlap each other
       const specs = [
-        { cx: 190,  cy: 235, rx: 275, ry: 210, driftX: 26, driftY: 20, dSpd: 0.16, pFactor:  28, seed: 0.4 },
-        { cx: 660,  cy: 105, rx: 190, ry: 138, driftX: 22, driftY: 16, dSpd: 0.19, pFactor: -20, seed: 1.9 },
-        { cx: 1245, cy: 215, rx: 265, ry: 220, driftX: 28, driftY: 22, dSpd: 0.14, pFactor:  32, seed: 3.1 },
-        { cx: 745,  cy: 505, rx: 305, ry: 215, driftX: 24, driftY: 24, dSpd: 0.13, pFactor: -26, seed: 4.7 },
-        { cx: 125,  cy: 790, rx: 230, ry: 180, driftX: 22, driftY: 18, dSpd: 0.17, pFactor:  24, seed: 6.2 },
-        { cx: 525,  cy: 890, rx: 195, ry: 138, driftX: 20, driftY: 15, dSpd: 0.21, pFactor: -18, seed: 7.8 },
-        { cx: 1275, cy: 770, rx: 255, ry: 210, driftX: 26, driftY: 20, dSpd: 0.15, pFactor:  30, seed: 9.3 }
+        { cx: 230,  cy: 250, rx: 380, ry: 300, driftX: 62, driftY: 46, dSpd: 0.16, pFactor:  34, seed: 0.4 },
+        { cx: 650,  cy: 155, rx: 310, ry: 235, driftX: 54, driftY: 42, dSpd: 0.19, pFactor: -26, seed: 1.9 },
+        { cx: 1185, cy: 245, rx: 375, ry: 315, driftX: 64, driftY: 48, dSpd: 0.14, pFactor:  38, seed: 3.1 },
+        { cx: 740,  cy: 495, rx: 430, ry: 320, driftX: 58, driftY: 50, dSpd: 0.13, pFactor: -32, seed: 4.7 },
+        { cx: 195,  cy: 750, rx: 345, ry: 275, driftX: 56, driftY: 44, dSpd: 0.17, pFactor:  30, seed: 6.2 },
+        { cx: 580,  cy: 830, rx: 315, ry: 235, driftX: 52, driftY: 40, dSpd: 0.21, pFactor: -24, seed: 7.8 },
+        { cx: 1210, cy: 745, rx: 370, ry: 305, driftX: 60, driftY: 46, dSpd: 0.15, pFactor:  36, seed: 9.3 }
       ];
 
-      // Low-order smooth harmonic modes (m=2 oval stretch + m=3 gentle pillowy 3-lobe swell)
-      // Mathematically guarantees plump, outward-bulging convex ("볼록") silhouettes with zero concave pinching
+      // Low-order smooth harmonic modes (m=2 oval stretch + m=3 gentle pillowy 3-lobe swell + deep breathing scale)
+      // Mathematically guarantees plump, outward-bulging convex ("볼록") silhouettes that expand & overlap cleanly
       const N_PTS = 12;
       const blobs = specs.map((s, idx) => ({
         ...s,
@@ -1543,8 +1543,8 @@
         m3Amp: 0.055 + 0.02 * Math.abs(Math.cos(s.seed * 2.3)),
         m3Freq: (0.17 + 0.08 * Math.abs(Math.sin(s.seed * 1.9))) * speedMul,
         m3Phase: s.seed * 3.4,
-        breathAmp: 0.045,
-        breathFreq: (0.28 + 0.07 * (idx % 3)) * speedMul
+        breathAmp: 0.15 + 0.035 * (idx % 3),
+        breathFreq: (0.26 + 0.07 * (idx % 3)) * speedMul
       })).filter((b) => b.el);
 
       // Closed Catmull-Rom spline -> plump, pillowy C2 cubic Bezier SVG path
