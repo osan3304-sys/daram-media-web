@@ -833,6 +833,28 @@
           }
         );
       }
+
+      // Overlapping Foreground Lime CTA Banner (.contact-lime-banner) Parallax over Deep Forest Footer
+      const contactBanner = document.querySelector(".contact-section .contact-lime-banner");
+      const contactSection = document.getElementById("contact");
+      if (contactBanner && contactSection) {
+        const isMobContact = window.innerWidth <= 680;
+        const pAmp = isMobContact ? 22 : 46;
+        window.gsap.fromTo(
+          contactBanner,
+          { y: -pAmp },
+          {
+            y: pAmp * 0.72,
+            ease: "none",
+            scrollTrigger: {
+              trigger: contactSection,
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 0.95
+            }
+          }
+        );
+      }
     }
   }
 

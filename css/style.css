@@ -2512,16 +2512,31 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 }
 
 .contact-lime-banner {
+  position: relative;
+  z-index: 4;
   background: var(--color-lime);
   color: #000000;
-  border-radius: 16px;
+  border-radius: 22px;
   padding: 54px;
-  margin-bottom: 84px;
+  width: min(94%, 1260px);
+  margin: 0 auto -64px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
   flex-wrap: wrap;
+  box-shadow: 0 34px 78px rgba(0, 0, 0, 0.62), 0 8px 22px rgba(0, 0, 0, 0.34);
+  will-change: transform;
+}
+
+.contact-section .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-section .footer-forest-left,
+.contact-section .footer-forest-right {
+  padding-top: clamp(92px, 8.6vw, 124px);
 }
 
 .contact-lime-banner small {
@@ -3475,8 +3490,13 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .contact-lime-banner {
     padding: 40px 36px;
     border-radius: 20px;
-    margin-bottom: 40px;
+    width: 94%;
+    margin: 0 auto -48px;
     gap: 24px;
+  }
+  .contact-section .footer-forest-left,
+  .contact-section .footer-forest-right {
+    padding-top: 84px;
   }
   .contact-lime-banner h3 {
     font-size: clamp(30px, 4.4vw, 42px);
@@ -4012,8 +4032,15 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   .contact-lime-banner {
     padding: 30px 24px;
     border-radius: 20px;
-    margin-bottom: 28px;
+    width: 94%;
+    margin: 0 auto -36px;
     gap: 22px;
+  }
+  .contact-section .footer-forest-left {
+    padding-top: 64px;
+  }
+  .contact-section .footer-forest-right {
+    padding-top: 26px;
   }
   .contact-lime-banner small {
     font-size: 13.5px;
