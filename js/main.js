@@ -1071,9 +1071,9 @@
     }
     requestAnimationFrame(tickCursor);
 
-    document.querySelectorAll("[data-cursor]").forEach((el) => {
+    document.querySelectorAll("[data-cursor], .menu-row").forEach((el) => {
       el.addEventListener("mouseenter", () => {
-        const mode = el.dataset.cursor;
+        const mode = el.dataset.cursor || "larger";
         cursor.classList.toggle("is-larger", mode === "larger");
         cursor.classList.toggle("is-title", mode === "title");
       });
@@ -1158,6 +1158,18 @@
     menuToggleBtn?.addEventListener("click", () => toggleOverlay());
     document.querySelectorAll(".js-overlay-link").forEach((link) => {
       link.addEventListener("click", () => toggleOverlay(false));
+    });
+    document.querySelectorAll(".menu-row").forEach((row) => {
+      const mainLink = row.querySelector(".menu-link");
+      if (!mainLink) return;
+      row.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) {
+          window.open(mainLink.href, "_blank", "noopener");
+          return;
+        }
+        mainLink.click();
+      });
     });
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menuOverlay?.classList.contains("active")) {
