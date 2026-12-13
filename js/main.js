@@ -2316,14 +2316,14 @@
         rgb: i % 10 === 0 ? [155, 102, 212] : i % 14 === 0 ? [102, 195, 3] : [245, 244, 242]
       }));
 
-      // 2) ONE Giant Centered Monumental Spiral Galaxy (4 spiral arms: 2 major + 2 minor + dense galactic core)
-      const galaxyStarCount = isMobile ? 520 : 960;
+      // 2) ONE Giant Centered Monumental Spiral Galaxy (airy un-clumped center + 4 sweeping spiral arms)
+      const galaxyStarCount = isMobile ? 460 : 860;
       const galaxyStars = Array.from({ length: galaxyStarCount }, (_, i) => {
-        const isCoreBulge = i < galaxyStarCount * 0.18;
-        // Core bulge packs tightly around center; spiral disc extends all the way out to 1.0
+        const isCoreBulge = i < galaxyStarCount * 0.06;
+        // Spread stars evenly across spiral arms (power 0.85 avoids central pileup!)
         const distNorm = isCoreBulge
-          ? Math.pow(Math.random(), 2.1) * 0.24
-          : Math.pow(Math.random(), 1.32);
+          ? 0.03 + Math.pow(Math.random(), 0.85) * 0.25
+          : 0.07 + Math.pow(Math.random(), 0.84) * 0.93;
 
         // 4 arms: arms 0 & 2 are primary dense arms, arms 1 & 3 are secondary sweeping arms
         const armIdx = i % 4 === 1 && Math.random() < 0.45 ? 0 : i % 4 === 3 && Math.random() < 0.45 ? 2 : i % 4;
@@ -2334,30 +2334,31 @@
         const spiralTwist = Math.pow(distNorm, 0.78) * 4.85;
         const scatterWidth = isCoreBulge
           ? Math.PI * 2
-          : (isMajorArm ? 0.24 : 0.36) + distNorm * 0.48;
+          : (isMajorArm ? 0.26 : 0.38) + distNorm * 0.48;
         const armScatter = (Math.random() + Math.random() + Math.random() - 1.5) * scatterWidth;
 
         // Subtle vertical disc thickness (3D z-offset for volumetric galaxy feel)
-        const zOffset = (Math.random() + Math.random() - 1) * (isCoreBulge ? 0.09 : 0.045 * (1 - distNorm * 0.5));
-        const isBrightAnchor = !isCoreBulge && i % 47 === 0;
+        const zOffset = (Math.random() + Math.random() - 1) * (isCoreBulge ? 0.07 : 0.045 * (1 - distNorm * 0.5));
+        const isBrightAnchor = !isCoreBulge && distNorm > 0.22 && i % 53 === 0;
+        const isInnerZone = distNorm < 0.26;
 
         return {
           distNorm,
           baseTheta: armBaseAngle + spiralTwist + armScatter,
           zOffset,
           // Differential Kepler-like galactic rotation: inner core spins faster, outer arms majestic & slow
-          angVel: 0.068 * (1.45 - Math.pow(distNorm, 0.65) * 0.92),
+          angVel: 0.064 * (1.38 - Math.pow(distNorm, 0.65) * 0.86),
+          // Smaller, finer circles in the central region so center stays airy & never clumped
           r: isBrightAnchor
-            ? 2.2 + Math.random() * 0.9
-            : isCoreBulge
-            ? 0.85 + Math.random() * 1.45
-            : 0.65 + (1 - distNorm * 0.42) * (0.55 + Math.random() * 1.35),
-          alphaMin: isBrightAnchor ? 0.28 : 0.11 + (1 - distNorm) * 0.12,
-          alphaMax: isBrightAnchor ? 0.5 : 0.22 + (1 - distNorm) * 0.2,
+            ? 1.9 + Math.random() * 0.7
+            : isInnerZone
+            ? 0.55 + Math.random() * 0.75
+            : 0.7 + Math.random() * 1.15,
+          alphaMin: isBrightAnchor ? 0.26 : isInnerZone ? 0.09 : 0.12 + (1 - distNorm) * 0.08,
+          alphaMax: isBrightAnchor ? 0.44 : isInnerZone ? 0.22 : 0.24 + (1 - distNorm) * 0.14,
           shimmerFreq: 0.4 + Math.random() * 0.75,
           shimmerPhase: Math.random() * Math.PI * 2,
-          rgb: pickGalaxyColor(i, distNorm),
-          hasHalo: isBrightAnchor
+          rgb: pickGalaxyColor(i, distNorm)
         };
       });
 
