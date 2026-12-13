@@ -1957,6 +1957,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   color: #7e45b8;
 }
 
+.mission-section .section-display-title .accent-lime {
+  color: var(--color-lime);
+}
+
 .section-subtitle-row {
   display: flex;
   align-items: flex-end;
