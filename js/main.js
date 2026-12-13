@@ -2264,6 +2264,131 @@
       });
     })();
 
+    // Organic Bioluminescent Dot-Cluster Drift Canvas for Gallery Section (#galleryDotClusters)
+    (function initGalleryDotClusters() {
+      const canvas = document.getElementById("galleryDotClusters");
+      const section = document.getElementById("about");
+      if (!canvas || !section) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let isVisible = false;
+      let rafId = null;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth || window.innerWidth;
+        h = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const isMobile = window.innerWidth <= 680;
+      const clusterCount = isMobile ? 3 : 4;
+      const dotsPerCluster = isMobile ? 18 : 26;
+
+      // 70% warm white, 15% Daram lime (#66C303), 15% royal purple (#9B66D4)
+      function pickDotColor() {
+        const r = Math.random();
+        if (r < 0.16) return [102, 195, 3];
+        if (r < 0.32) return [155, 102, 212];
+        return [245, 244, 242];
+      }
+
+      const clusters = Array.from({ length: clusterCount }, (_, idx) => {
+        const baseX = (0.18 + (idx / clusterCount) * 0.68) + (Math.random() - 0.5) * 0.12;
+        const baseY = 0.22 + (idx % 2) * 0.46 + (Math.random() - 0.5) * 0.14;
+        const dots = Array.from({ length: dotsPerCluster }, () => {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.pow(Math.random(), 0.72) * (isMobile ? 96 : 152);
+          return {
+            angle,
+            dist,
+            orbitSpeed: (Math.random() * 0.22 + 0.08) * (Math.random() < 0.5 ? 1 : -1),
+            wobblePhase: Math.random() * Math.PI * 2,
+            wobbleAmp: 6 + Math.random() * 14,
+            radius: 1.15 + Math.random() * 1.65,
+            alphaBase: 0.12 + Math.random() * 0.22,
+            alphaPhase: Math.random() * Math.PI * 2,
+            rgb: pickDotColor()
+          };
+        });
+        return {
+          baseX,
+          baseY,
+          ampX: 0.09 + Math.random() * 0.07,
+          ampY: 0.08 + Math.random() * 0.07,
+          freqX: 0.14 + Math.random() * 0.09,
+          freqY: 0.11 + Math.random() * 0.08,
+          phaseX: Math.random() * Math.PI * 2,
+          phaseY: Math.random() * Math.PI * 2,
+          breatheFreq: 0.22 + Math.random() * 0.12,
+          breathePhase: Math.random() * Math.PI * 2,
+          dots
+        };
+      });
+
+      function render(now) {
+        if (!isVisible) {
+          rafId = null;
+          return;
+        }
+        const t = now * 0.001;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle distant parallax offset linked to gallery scroll progress
+        const rect = section.getBoundingClientRect();
+        const scrollDriftY = rect.top * 0.06;
+
+        for (let c = 0; c < clusters.length; c++) {
+          const cl = clusters[c];
+          const cx = (cl.baseX + Math.sin(t * cl.freqX + cl.phaseX) * cl.ampX) * w;
+          const cy = ((cl.baseY + Math.cos(t * cl.freqY + cl.phaseY) * cl.ampY) * h + scrollDriftY) % (h + 260);
+          const wrappedY = cy < -130 ? cy + h + 260 : cy;
+          const breathe = 0.84 + 0.24 * Math.sin(t * cl.breatheFreq + cl.breathePhase);
+
+          for (let i = 0; i < cl.dots.length; i++) {
+            const d = cl.dots[i];
+            const ang = d.angle + t * d.orbitSpeed;
+            const rad = d.dist * breathe + Math.sin(t * 0.55 + d.wobblePhase) * d.wobbleAmp;
+            const x = cx + Math.cos(ang) * rad;
+            const y = wrappedY + Math.sin(ang) * rad * 0.78;
+            const alpha = d.alphaBase * (0.65 + 0.35 * Math.sin(t * 0.9 + d.alphaPhase));
+
+            ctx.beginPath();
+            ctx.arc(x, y, d.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${d.rgb[0]}, ${d.rgb[1]}, ${d.rgb[2]}, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+        rafId = requestAnimationFrame(render);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0]?.isIntersecting || false;
+            if (isVisible && !rafId) {
+              rafId = requestAnimationFrame(render);
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+        io.observe(section);
+      } else {
+        isVisible = true;
+        rafId = requestAnimationFrame(render);
+      }
+    })();
+
     // Standalone Contact Page Form Handler (contact.html)
     const pageForm = document.getElementById("daramContactPageForm");
     if (pageForm) {
