@@ -2406,35 +2406,7 @@
         const cosTilt = Math.cos(tilt);
         const sinTilt = Math.sin(tilt);
 
-        // Soft multi-layered Galactic Nebula Core & Outer Disc Glow
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(tilt);
-        ctx.scale(1, flat);
-
-        // Outer subtle lime-emerald & violet spiral disc mist
-        const outerGrad = ctx.createRadialGradient(0, 0, galRadius * 0.08, 0, 0, galRadius * 0.96);
-        outerGrad.addColorStop(0, "rgba(155, 102, 212, 0.13)");
-        outerGrad.addColorStop(0.32, "rgba(102, 195, 3, 0.065)");
-        outerGrad.addColorStop(0.68, "rgba(94, 49, 137, 0.038)");
-        outerGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = outerGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, galRadius * 0.96, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Warm starlight inner galactic bulge
-        const coreGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, galRadius * 0.24);
-        coreGrad.addColorStop(0, "rgba(245, 240, 255, 0.14)");
-        coreGrad.addColorStop(0.5, "rgba(155, 102, 212, 0.07)");
-        coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, galRadius * 0.24, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Render all ~960 revolving spiral galaxy stars
+        // Pure deep-black space (no diffused purple nebula haze) — render crisp revolving spiral galaxy stars
         for (let i = 0; i < galaxyStars.length; i++) {
           const st = galaxyStars[i];
           const theta = st.baseTheta + t * st.angVel;
@@ -2451,13 +2423,6 @@
 
           const pulse = 0.5 + 0.5 * Math.sin(t * st.shimmerFreq + st.shimmerPhase);
           const alpha = st.alphaMin + (st.alphaMax - st.alphaMin) * pulse;
-
-          if (st.hasHalo) {
-            ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${(alpha * 0.2).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(x, y, st.r * 3.2, 0, Math.PI * 2);
-            ctx.fill();
-          }
 
           ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
