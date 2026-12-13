@@ -1473,12 +1473,12 @@
         }
       });
 
-      const drawerPickBtn = document.getElementById("drawerPickTplBtn");
-      if (drawerPickBtn) {
-        const code = drawerPickBtn.dataset.tplCode;
+      const viewerPickBtn = document.getElementById("tplViewerPickBtn");
+      if (viewerPickBtn && viewerPickBtn.dataset.tplCode) {
+        const code = viewerPickBtn.dataset.tplCode;
         const picked = selectedTemplates.includes(code);
-        drawerPickBtn.classList.toggle("is-picked", picked);
-        drawerPickBtn.textContent = picked ? "선택 목록에서 빼기" : "이 템플릿 담기 +";
+        viewerPickBtn.classList.toggle("is-picked", picked);
+        viewerPickBtn.textContent = picked ? "담김 ✓" : "담기 +";
       }
 
       if (!tray || !countEl || !chipsEl || !ctaBtn) return;
@@ -1511,55 +1511,92 @@
       syncTemplateTrayUI();
     }
 
+    const tplCodesOrder = Object.keys(TEMPLATE_CATALOG);
+    let currentViewerCode = null;
+    const viewerModal = document.getElementById("tplFullscreenViewer");
+    const viewerShell = document.getElementById("tplBrowserShell");
+
+    function closeTemplateViewer() {
+      if (!viewerModal) return;
+      viewerModal.classList.remove("is-open");
+      viewerModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+      currentViewerCode = null;
+    }
+
     function openTemplateDrawer(code) {
       const t = TEMPLATE_CATALOG[code];
-      if (!t) return;
-      const picked = selectedTemplates.includes(code);
-      openDrawer(`${t.code} · ${t.categoryLabel}`, `
-        <h3 class="drawer-title">${t.title}</h3>
-        <p class="drawer-lead">${t.summary}</p>
-        <div class="tpl-preview-switch" role="tablist" aria-label="미리보기 화면 전환">
-          <button type="button" class="tpl-preview-tab is-active" data-preview-mode="pc">PC 화면</button>
-          <button type="button" class="tpl-preview-tab" data-preview-mode="mobile">모바일 화면</button>
-        </div>
-        <div class="tpl-preview-stage">
-          <div class="tpl-preview-frame" id="drawerPreviewFrame">
-            <img src="${t.image}" alt="${t.title} 미리보기" />
-          </div>
-        </div>
-        <div class="drawer-block">
-          <h4>예상 제작 기간</h4>
-          <p>${t.duration}</p>
-        </div>
-        <div class="drawer-block">
-          <h4>추천 업종 · 대상</h4>
-          <ul class="drawer-list">${t.recommendedFor.map((i) => `<li>${i}</li>`).join("")}</ul>
-        </div>
-        <div class="drawer-block">
-          <h4>포함 섹션 구성</h4>
-          <ul class="drawer-list">${t.sections.map((i) => `<li>${i}</li>`).join("")}</ul>
-        </div>
-        <div class="tpl-drawer-actions">
-          <a href="contact.html?templates=${encodeURIComponent(t.code)}" class="btn-lime">
-            이 스타일로 바로 문의 ↗
-          </a>
-          <button type="button" class="tpl-drawer-secondary ${picked ? "is-picked" : ""}" id="drawerPickTplBtn" data-tpl-code="${t.code}">
-            ${picked ? "선택 목록에서 빼기" : "이 템플릿 담기 +"}
-          </button>
-        </div>
-      `);
+      if (!t || !viewerModal) return;
+      currentViewerCode = code;
 
-      const previewFrame = document.getElementById("drawerPreviewFrame");
-      bodyEl.querySelectorAll(".tpl-preview-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          bodyEl.querySelectorAll(".tpl-preview-tab").forEach((b) => b.classList.remove("is-active"));
-          tab.classList.add("is-active");
-          previewFrame?.classList.toggle("is-mobile", tab.dataset.previewMode === "mobile");
-        });
+      document.getElementById("tplViewerCode").textContent = t.code;
+      document.getElementById("tplViewerTitle").textContent = t.title;
+      document.getElementById("tplViewerCat").textContent = t.categoryLabel;
+      document.getElementById("tplViewerUrl").textContent = `darammedia.com/template/${t.code.toLowerCase()}`;
+      const imgEl = document.getElementById("tplViewerImg");
+      if (imgEl) {
+        imgEl.src = t.image;
+        imgEl.alt = `${t.title} 미리보기`;
+      }
+      document.getElementById("tplViewerSummary").textContent = t.summary;
+      document.getElementById("tplViewerDuration").textContent = t.duration;
+      document.getElementById("tplViewerTarget").innerHTML = t.recommendedFor.map((i) => `<li>${i}</li>`).join("");
+      document.getElementById("tplViewerSections").innerHTML = t.sections.map((i) => `<li>${i}</li>`).join("");
+
+      const ctaHref = `contact.html?templates=${encodeURIComponent(t.code)}`;
+      const topCta = document.getElementById("tplViewerCtaBtn");
+      const sideCta = document.getElementById("tplViewerSideCtaBtn");
+      if (topCta) topCta.href = ctaHref;
+      if (sideCta) sideCta.href = ctaHref;
+
+      const pickBtn = document.getElementById("tplViewerPickBtn");
+      if (pickBtn) {
+        pickBtn.dataset.tplCode = t.code;
+      }
+      syncTemplateTrayUI();
+
+      // Reset to PC full-screen frame on open
+      viewerShell?.classList.remove("is-tablet", "is-mobile");
+      viewerShell?.classList.add("is-pc");
+      viewerModal.querySelectorAll(".tpl-device-btn").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.device === "pc");
       });
 
-      document.getElementById("drawerPickTplBtn")?.addEventListener("click", () => {
-        toggleSelectTemplate(t.code);
+      viewerModal.classList.add("is-open");
+      viewerModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+    }
+
+    if (viewerModal) {
+      document.getElementById("tplViewerCloseBtn")?.addEventListener("click", closeTemplateViewer);
+      document.getElementById("tplViewerPickBtn")?.addEventListener("click", () => {
+        if (currentViewerCode) toggleSelectTemplate(currentViewerCode);
+      });
+      viewerModal.querySelectorAll(".tpl-device-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.device || "pc";
+          viewerModal.querySelectorAll(".tpl-device-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+          viewerShell?.classList.remove("is-pc", "is-tablet", "is-mobile");
+          viewerShell?.classList.add(`is-${mode}`);
+        });
+      });
+      document.getElementById("tplViewerPrevBtn")?.addEventListener("click", () => {
+        if (!currentViewerCode) return;
+        const idx = tplCodesOrder.indexOf(currentViewerCode);
+        const prev = tplCodesOrder[(idx - 1 + tplCodesOrder.length) % tplCodesOrder.length];
+        openTemplateDrawer(prev);
+      });
+      document.getElementById("tplViewerNextBtn")?.addEventListener("click", () => {
+        if (!currentViewerCode) return;
+        const idx = tplCodesOrder.indexOf(currentViewerCode);
+        const next = tplCodesOrder[(idx + 1) % tplCodesOrder.length];
+        openTemplateDrawer(next);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (!viewerModal.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeTemplateViewer();
+        if (e.key === "ArrowLeft") document.getElementById("tplViewerPrevBtn")?.click();
+        if (e.key === "ArrowRight") document.getElementById("tplViewerNextBtn")?.click();
       });
     }
 

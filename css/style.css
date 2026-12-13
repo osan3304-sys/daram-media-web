@@ -6274,3 +6274,389 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     text-align: center;
   }
 }
+
+
+/* ==========================================================================
+   FULL-SCREEN TEMPLATE VIEWER MODAL (100vw x 100dvh)
+   ========================================================================== */
+.tpl-viewer-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 320;
+  background: #0c0e0c;
+  color: #f5f4f2;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.32s var(--ease-expo), transform 0.38s var(--ease-expo), visibility 0.32s;
+}
+
+.tpl-viewer-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.tpl-viewer-topbar {
+  height: 68px;
+  flex-shrink: 0;
+  padding: 0 24px;
+  background: #090b09;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.tpl-viewer-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tpl-viewer-code {
+  font-family: var(--font-condensed);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--color-lime);
+  background: rgba(102, 195, 3, 0.14);
+  padding: 4px 10px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.tpl-viewer-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tpl-viewer-cat {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(245, 244, 242, 0.56);
+  white-space: nowrap;
+}
+
+.tpl-viewer-devices {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px;
+  border-radius: 999px;
+  gap: 4px;
+}
+
+.tpl-device-btn {
+  padding: 6px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(245, 244, 242, 0.68);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tpl-device-btn.is-active {
+  background: var(--color-lime);
+  color: #0a0a0a;
+}
+
+.tpl-viewer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tpl-viewer-pick {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.tpl-viewer-pick.is-picked {
+  border-color: var(--color-lime);
+  background: rgba(102, 195, 3, 0.16);
+  color: var(--color-lime);
+}
+
+.tpl-viewer-cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--color-lime);
+  color: #0a0a0a;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tpl-viewer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tpl-viewer-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.tpl-viewer-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.tpl-viewer-canvas {
+  background: radial-gradient(circle at 50% 0%, #1a1e1a 0%, #0d0f0d 72%);
+  padding: 28px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.tpl-browser-shell {
+  width: 100%;
+  max-width: 1180px;
+  background: #141614;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.56);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.38s var(--ease-expo), max-width 0.38s var(--ease-expo), border-radius 0.32s ease;
+}
+
+.tpl-browser-shell.is-tablet {
+  max-width: 680px;
+  border-radius: 22px;
+}
+
+.tpl-browser-shell.is-mobile {
+  max-width: 360px;
+  border-radius: 30px;
+  border-width: 6px;
+  border-color: #242824;
+}
+
+.tpl-browser-chrome {
+  height: 38px;
+  padding: 0 16px;
+  background: #1b1e1b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.tpl-chrome-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.tpl-chrome-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: block;
+}
+
+.tpl-chrome-url {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  color: rgba(245, 244, 242, 0.48);
+  letter-spacing: 0.01em;
+}
+
+.tpl-browser-viewport {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100dvh - 170px);
+  overflow: hidden;
+  background: #0e100e;
+}
+
+.tpl-browser-shell.is-tablet .tpl-browser-viewport {
+  aspect-ratio: 4 / 3;
+}
+
+.tpl-browser-shell.is-mobile .tpl-browser-viewport {
+  aspect-ratio: 9 / 15.5;
+  max-height: calc(100dvh - 180px);
+}
+
+.tpl-browser-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tpl-viewer-sidebar {
+  background: #111311;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.tpl-viewer-sidebar-scroll {
+  padding: 28px 26px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tpl-viewer-summary {
+  font-size: 15px;
+  line-height: 1.68;
+  color: rgba(245, 244, 242, 0.86);
+  word-break: keep-all;
+}
+
+.tpl-viewer-block h4 {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--color-lime);
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.tpl-viewer-block p {
+  font-size: 14.5px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tpl-viewer-block ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tpl-viewer-block li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(245, 244, 242, 0.78);
+  word-break: keep-all;
+}
+
+.tpl-viewer-block li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-lime);
+}
+
+.tpl-viewer-nav {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tpl-viewer-nav-btn {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(245, 244, 242, 0.88);
+  font-size: 13px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tpl-viewer-nav-btn:active {
+  background: rgba(102, 195, 3, 0.18);
+  border-color: var(--color-lime);
+}
+
+@media (max-width: 1080px) {
+  .tpl-viewer-topbar {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding: 12px 18px;
+  }
+  .tpl-viewer-devices {
+    display: none;
+  }
+  .tpl-viewer-workspace {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .tpl-viewer-canvas {
+    padding: 20px 18px;
+    overflow: visible;
+  }
+  .tpl-viewer-sidebar {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .tpl-viewer-sidebar-scroll {
+    overflow: visible;
+    padding: 22px 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .tpl-viewer-cat {
+    display: none;
+  }
+  .tpl-viewer-title {
+    font-size: 15px;
+  }
+  .tpl-viewer-pick {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .tpl-viewer-cta {
+    display: none;
+  }
+}
