@@ -1451,6 +1451,17 @@
         duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["신규 브랜드 캠페인·모빌리티·스포츠·전시 행사", "영상과 전면 사진으로 압도적인 첫 화면을 원하는 팀"],
         sections: ["100vh 풀블리드 비주얼/필름 히어로", "스토리라인 스크롤 전개 섹션", "행사·캠페인 주요 프로그램 안내", "참여 신청·제휴 문의 연결"]
+      },
+      "DM-09": {
+        code: "DM-09",
+        title: "바이오·헬스케어 브랜드 공식형",
+        categoryLabel: "기업 · B2B",
+        summary: "감성적인 자연광 브랜드 히어로에 연구 실적·임상 근거·제품 라인업·최신 뉴스를 명쾌하게 배치한 한국형 프리미엄 기업 사이트입니다. (PC · 모바일 전용 화면 지원)",
+        image: "assets/mobbin-tpl-09.jpg?v=20261212-58",
+        mobileImage: "assets/mobbin-tpl-09-mobile.jpg?v=20261212-58",
+        duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["바이오·헬스케어·제약·건강기능식품·뷰티 기업", "과학적 신뢰 지표와 감성적 브랜드 스토리텔링을 함께 담고 싶은 팀"],
+        sections: ["감성 자연광 풀블리드 히어로", "핵심 연구 지표 & 브랜드 신뢰 섹션", "임상 근거·제품 솔루션 카드 슬라이드", "뉴스룸·채용·문의 통합 푸터"]
       }
     };
 
@@ -1584,6 +1595,15 @@
           viewerModal.querySelectorAll(".tpl-device-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
           viewerShell?.classList.remove("is-pc", "is-tablet", "is-mobile");
           viewerShell?.classList.add(`is-${mode}`);
+          if (currentViewerCode && TEMPLATE_CATALOG[currentViewerCode]) {
+            const item = TEMPLATE_CATALOG[currentViewerCode];
+            const imgEl = document.getElementById("tplViewerImg");
+            if (imgEl) {
+              imgEl.src = mode === "mobile" && item.mobileImage ? item.mobileImage : item.image;
+            }
+            const canvasEl = viewerModal.querySelector(".tpl-viewer-canvas");
+            if (canvasEl) canvasEl.scrollTop = 0;
+          }
         });
       });
       document.getElementById("tplViewerPrevBtn")?.addEventListener("click", () => {
