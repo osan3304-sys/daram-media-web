@@ -1371,6 +1371,294 @@
       `);
     }
 
+    const TEMPLATE_CATALOG = {
+      "DM-01": {
+        code: "DM-01",
+        title: "B2B 기업 공식 표준형",
+        categoryLabel: "기업 · B2B",
+        summary: "사업 영역, 제품 기술 스펙, 제휴 문의를 2클릭 안에 연결하는 신뢰 중심의 공식 기업 웹사이트 구조입니다.",
+        image: "assets/work-smbexel.jpg",
+        duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["제조·배터리·모빌리티·B2B 공식 기업", "국내외 바이어 대상 제품 카탈로그·제휴 문의가 필요한 팀"],
+        sections: ["풀스크린 브랜드 히어로", "핵심 사업 영역 & 기술 스펙 탭", "글로벌/인증·뉴스룸 모듈", "빠른 제휴·견적 문의 동선"]
+      },
+      "DM-02": {
+        code: "DM-02",
+        title: "대학·학과 입시 플래그십",
+        categoryLabel: "대학 · 교육",
+        summary: "수험생과 학부모가 전공 트랙, 커리큘럼, 학생 작품 아카이브와 입시 상담까지 끊김 없이 탐색하는 학과 표준형입니다.",
+        image: "assets/work-osan.jpg",
+        duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["대학 학과·전공·특성화 교육기관", "입시 요강과 학생 포트폴리오를 한눈에 보여주고 싶은 팀"],
+        sections: ["학과 비전 & 모바일 퍼스트 히어로", "전공 커리큘럼·교수진 안내", "학생 작품 갤러리 아카이브", "입시 상담·오시는 길 바로가기"]
+      },
+      "DM-03": {
+        code: "DM-03",
+        title: "글로벌 서밋·컨퍼런스형",
+        categoryLabel: "행사 · 캠페인",
+        summary: "국제 행사와 대형 포럼의 연사, 세션 타임테이블, 현장 등록을 PC·모바일 단일 몰입 흐름에 담은 이벤트형입니다.",
+        image: "assets/work-ccs.svg?v=20261212-03",
+        duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["국제 컨퍼런스·서밋·포럼·전시회", "행사 일정과 연사 라인업, 사전 등록 전환이 중요한 조직"],
+        sections: ["임팩트 다크 히어로 & 카운트다운", "키노트 연사 프로필 그리드", "일자별 세션 타임테이블", "참가 등록·현장 안내 원클릭 동선"]
+      },
+      "DM-04": {
+        code: "DM-04",
+        title: "크리에이티브 스튜디오형",
+        categoryLabel: "브랜드 · 랜딩",
+        summary: "대형 타이포그래피와 비대칭 화보 레이아웃, 감각적인 스크롤 모션으로 브랜드의 체급을 한눈에 보여주는 에디토리얼형입니다.",
+        image: "assets/tpl-studio-editorial.jpg?v=20261212-53",
+        duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["디자인·건축·패션·에이전시·하이엔드 브랜드", "강렬한 첫인상과 브랜드 세계관을 보여주고 싶은 팀"],
+        sections: ["대형 타이포 & 비대칭 화보 히어로", "스크롤 연동 프로젝트 쇼케이스", "브랜드 철학·팀 소개 에디토리얼", "미니멀 컨택트 & 프로젝트 문의"]
+      },
+      "DM-05": {
+        code: "DM-05",
+        title: "제품·서비스 전환 랜딩형",
+        categoryLabel: "브랜드 · 랜딩",
+        summary: "광고 유입 이후의 이탈을 최소화하고 핵심 강점, 도입 사례, 즉시 상담·체험 신청으로 연결하는 고전환 랜딩형입니다.",
+        image: "assets/tpl-conversion-landing.jpg?v=20261212-53",
+        duration: "약 1~2주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["신규 서비스·SaaS·스타트업 런칭", "검색·SNS 광고 유입을 실제 문의와 신청으로 바꾸려는 팀"],
+        sections: ["핵심 가치 제안 & 즉시 CTA 히어로", "기능·UI 미리보기 & 핵심 지표", "고객 후기·도입 효과 섹션", "전환 집중형 간편 문의 폼"]
+      },
+      "DM-06": {
+        code: "DM-06",
+        title: "AI·테크 솔루션 소개형",
+        categoryLabel: "콘텐츠 · AI",
+        summary: "다크모드와 3D 비주얼, 명확한 워크플로우 도식으로 기술 신뢰도와 기업 도입 문의를 끌어올리는 테크 플랫폼형입니다.",
+        image: "assets/tpl-ai-solution.jpg?v=20261212-53",
+        duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["AI·IT 솔루션·테크 스타트업·R&D 기업", "복잡한 기술 구조를 직관적이고 세련되게 설명해야 하는 팀"],
+        sections: ["다크모드 3D 비주얼 히어로", "핵심 기술·워크플로우 인터랙션", "산업별 적용 사례 & 보안 신뢰", "데모 신청·도입 상담 모듈"]
+      },
+      "DM-07": {
+        code: "DM-07",
+        title: "로컬 브랜드·공간 소개형",
+        categoryLabel: "브랜드 · 랜딩",
+        summary: "따뜻한 공간 화보와 브랜드 스토리, 메뉴·프로그램 안내, 예약 및 오시는 길을 자연스럽게 엮은 라이프스타일형입니다.",
+        image: "assets/tpl-local-brand.jpg?v=20261212-53",
+        duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["카페·레스토랑·스튜디오·병원·로컬 브랜드", "공간의 분위기와 브랜드 스토리를 감각적으로 전하고 싶은 팀"],
+        sections: ["풀블리드 공간 무드 히어로", "브랜드 스토리 & 시그니처 소개", "공간 갤러리 & 운영 안내", "네이버 예약·지도·문의 연동"]
+      },
+      "DM-08": {
+        code: "DM-08",
+        title: "교육기관 모바일 퍼스트형",
+        categoryLabel: "대학 · 교육",
+        summary: "모바일 접속 비중이 높은 교육·아카데미 환경에 맞춰 첫 화면 가독성, 모집요강, 빠른 상담 접근을 극대화한 리뉴얼형입니다.",
+        image: "assets/sub-studio.jpg",
+        duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
+        recommendedFor: ["아카데미·직업교육·학원·공공 교육기관", "노후화된 기존 사이트를 모바일 중심으로 전면 개편할 팀"],
+        sections: ["390px 모바일 최적화 첫 화면", "과정별 모집요강 & 일정 카드", "자주 묻는 질문(FAQ) 아코디언", "원터치 전화·온라인 상담 연결"]
+      }
+    };
+
+    const selectedTemplates = [];
+
+    function syncTemplateTrayUI() {
+      const tray = document.getElementById("tplSelectionTray");
+      const countEl = document.getElementById("tplTrayCount");
+      const chipsEl = document.getElementById("tplTrayChips");
+      const ctaBtn = document.getElementById("tplTrayCtaBtn");
+
+      document.querySelectorAll(".tpl-card[data-tpl-code]").forEach((card) => {
+        const code = card.dataset.tplCode;
+        const picked = selectedTemplates.includes(code);
+        card.classList.toggle("is-selected", picked);
+        const btn = card.querySelector(".js-pick-tpl");
+        if (btn) {
+          btn.classList.toggle("is-picked", picked);
+          btn.textContent = picked ? "담김 ✓" : "담기 +";
+        }
+      });
+
+      const drawerPickBtn = document.getElementById("drawerPickTplBtn");
+      if (drawerPickBtn) {
+        const code = drawerPickBtn.dataset.tplCode;
+        const picked = selectedTemplates.includes(code);
+        drawerPickBtn.classList.toggle("is-picked", picked);
+        drawerPickBtn.textContent = picked ? "선택 목록에서 빼기" : "이 템플릿 담기 +";
+      }
+
+      if (!tray || !countEl || !chipsEl || !ctaBtn) return;
+      countEl.textContent = `선택한 템플릿 ${selectedTemplates.length}/3`;
+      chipsEl.innerHTML = selectedTemplates
+        .map((code) => {
+          const item = TEMPLATE_CATALOG[code];
+          if (!item) return "";
+          return `<span class="tpl-tray-chip">${item.code} ${item.title}<button type="button" data-remove-tpl="${code}" aria-label="${item.title} 제거">✕</button></span>`;
+        })
+        .join("");
+      chipsEl.querySelectorAll("[data-remove-tpl]").forEach((rmBtn) => {
+        rmBtn.addEventListener("click", () => toggleSelectTemplate(rmBtn.dataset.removeTpl));
+      });
+      ctaBtn.href = `contact.html?templates=${encodeURIComponent(selectedTemplates.join(","))}`;
+      tray.classList.toggle("is-visible", selectedTemplates.length > 0);
+    }
+
+    function toggleSelectTemplate(code) {
+      if (!TEMPLATE_CATALOG[code]) return;
+      const idx = selectedTemplates.indexOf(code);
+      if (idx > -1) {
+        selectedTemplates.splice(idx, 1);
+      } else {
+        if (selectedTemplates.length >= 3) {
+          selectedTemplates.shift();
+        }
+        selectedTemplates.push(code);
+      }
+      syncTemplateTrayUI();
+    }
+
+    function openTemplateDrawer(code) {
+      const t = TEMPLATE_CATALOG[code];
+      if (!t) return;
+      const picked = selectedTemplates.includes(code);
+      openDrawer(`${t.code} · ${t.categoryLabel}`, `
+        <h3 class="drawer-title">${t.title}</h3>
+        <p class="drawer-lead">${t.summary}</p>
+        <div class="tpl-preview-switch" role="tablist" aria-label="미리보기 화면 전환">
+          <button type="button" class="tpl-preview-tab is-active" data-preview-mode="pc">PC 화면</button>
+          <button type="button" class="tpl-preview-tab" data-preview-mode="mobile">모바일 화면</button>
+        </div>
+        <div class="tpl-preview-stage">
+          <div class="tpl-preview-frame" id="drawerPreviewFrame">
+            <img src="${t.image}" alt="${t.title} 미리보기" />
+          </div>
+        </div>
+        <div class="drawer-block">
+          <h4>예상 제작 기간</h4>
+          <p>${t.duration}</p>
+        </div>
+        <div class="drawer-block">
+          <h4>추천 업종 · 대상</h4>
+          <ul class="drawer-list">${t.recommendedFor.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="drawer-block">
+          <h4>포함 섹션 구성</h4>
+          <ul class="drawer-list">${t.sections.map((i) => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="tpl-drawer-actions">
+          <a href="contact.html?templates=${encodeURIComponent(t.code)}" class="btn-lime">
+            이 스타일로 바로 문의 ↗
+          </a>
+          <button type="button" class="tpl-drawer-secondary ${picked ? "is-picked" : ""}" id="drawerPickTplBtn" data-tpl-code="${t.code}">
+            ${picked ? "선택 목록에서 빼기" : "이 템플릿 담기 +"}
+          </button>
+        </div>
+      `);
+
+      const previewFrame = document.getElementById("drawerPreviewFrame");
+      bodyEl.querySelectorAll(".tpl-preview-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          bodyEl.querySelectorAll(".tpl-preview-tab").forEach((b) => b.classList.remove("is-active"));
+          tab.classList.add("is-active");
+          previewFrame?.classList.toggle("is-mobile", tab.dataset.previewMode === "mobile");
+        });
+      });
+
+      document.getElementById("drawerPickTplBtn")?.addEventListener("click", () => {
+        toggleSelectTemplate(t.code);
+      });
+    }
+
+    // Wire Template Hub Filters, Mood Chips, Search & Selection Tray (work.html)
+    const tplGrid = document.getElementById("tplCardGrid");
+    if (tplGrid) {
+      let activeCat = "all";
+      let activeMood = "all";
+      let searchQuery = "";
+
+      const catBtns = document.querySelectorAll(".tpl-cat-btn[data-tpl-cat]");
+      const moodToggle = document.getElementById("tplMoodToggle");
+      const moodBar = document.getElementById("tplMoodBar");
+      const moodChips = document.querySelectorAll(".tpl-mood-chip[data-tpl-mood]");
+      const searchInput = document.getElementById("tplSearchInput");
+      const countLabel = document.getElementById("tplCountLabel");
+      const emptyState = document.getElementById("tplEmptyState");
+      const resetFiltersBtn = document.getElementById("tplResetFiltersBtn");
+
+      function applyTemplateFilters() {
+        const cards = tplGrid.querySelectorAll(".tpl-card[data-tpl-code]");
+        let visibleCount = 0;
+        const q = searchQuery.trim().toLowerCase();
+        cards.forEach((card) => {
+          const catMatch = activeCat === "all" || card.dataset.tplCat === activeCat;
+          const moods = (card.dataset.tplMoods || "").split(",");
+          const moodMatch = activeMood === "all" || moods.includes(activeMood);
+          const hay = (card.dataset.tplSearch || "") + " " + (card.querySelector(".tpl-card-title")?.textContent || "");
+          const searchMatch = !q || hay.toLowerCase().includes(q);
+          const show = catMatch && moodMatch && searchMatch;
+          card.classList.toggle("is-hidden", !show);
+          if (show) visibleCount += 1;
+        });
+        if (countLabel) countLabel.textContent = `총 ${visibleCount}개 템플릿`;
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+        if (moodToggle) moodToggle.classList.toggle("has-mood", activeMood !== "all");
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.tplCat || "all";
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          applyTemplateFilters();
+        });
+      });
+
+      moodToggle?.addEventListener("click", () => {
+        const next = !moodBar?.classList.contains("is-open");
+        moodBar?.classList.toggle("is-open", next);
+        moodToggle.classList.toggle("is-open", next);
+        moodToggle.setAttribute("aria-expanded", String(next));
+      });
+
+      moodChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeMood = chip.dataset.tplMood || "all";
+          moodChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+          applyTemplateFilters();
+        });
+      });
+
+      searchInput?.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        applyTemplateFilters();
+      });
+
+      resetFiltersBtn?.addEventListener("click", () => {
+        activeCat = "all";
+        activeMood = "all";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        catBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.tplCat === "all"));
+        moodChips.forEach((c) => c.classList.toggle("is-active", c.dataset.tplMood === "all"));
+        applyTemplateFilters();
+      });
+
+      document.querySelectorAll(".js-open-tpl").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          openTemplateDrawer(el.dataset.tplCode);
+        });
+      });
+
+      document.querySelectorAll(".js-pick-tpl").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSelectTemplate(btn.dataset.tplCode);
+        });
+      });
+
+      document.getElementById("tplTrayResetBtn")?.addEventListener("click", () => {
+        selectedTemplates.length = 0;
+        syncTemplateTrayUI();
+      });
+    }
+
+    // Expose template lookup for contact.html prefill
+    window.__DARAM_TEMPLATES__ = TEMPLATE_CATALOG;
+
     document.querySelectorAll(".js-open-service").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
@@ -1924,6 +2212,27 @@
           Array.from(sel.options).forEach((opt) => {
             if (opt.value.includes(svcParam)) opt.selected = true;
           });
+        }
+      }
+      const tplParam = params.get("templates");
+      if (tplParam && window.__DARAM_TEMPLATES__) {
+        const codes = tplParam.split(",").map((s) => s.trim()).filter((c) => window.__DARAM_TEMPLATES__[c]);
+        if (codes.length > 0) {
+          const banner = document.getElementById("contactSelectedTpls");
+          if (banner) {
+            banner.hidden = false;
+            banner.innerHTML = `
+              <div class="contact-selected-tpls__title">선택하신 참고 템플릿 (${codes.length}개)</div>
+              <div class="contact-selected-tpls__chips">
+                ${codes.map((c) => `<span class="contact-selected-tpls__chip">${c} · ${window.__DARAM_TEMPLATES__[c].title}</span>`).join("")}
+              </div>
+            `;
+          }
+          const msgArea = pageForm.querySelector("[name='message']");
+          if (msgArea && !msgArea.value.trim()) {
+            const labelList = codes.map((c) => `${c} (${window.__DARAM_TEMPLATES__[c].title})`).join(", ");
+            msgArea.value = `[참고 희망 템플릿] ${labelList}\n위 템플릿 스타일을 참고해 우리 브랜드에 맞춰 제작/리뉴얼을 문의합니다.\n\n`;
+          }
         }
       }
       pageForm.addEventListener("submit", (e) => {

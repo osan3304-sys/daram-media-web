@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261212-50" />
+  <link rel="stylesheet" href="css/style.css?v=20261212-53" />
 </head>
 <body>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"><span>VIEW</span></div>
@@ -70,10 +70,10 @@
           </div>
         </div>
         <div class="menu-row">
-          <a href="work.html" class="menu-link js-overlay-link" data-cursor="larger">PORTFOLIO</a>
-          <div class="menu-sublinks" aria-label="Portfolio 2뎁스 메뉴">
-            <a href="work.html" class="js-overlay-link">전체 프로젝트</a>
-            <a href="work.html" class="js-overlay-link">교육 · 기업 · 공공 · 글로벌</a>
+          <a href="work.html" class="menu-link js-overlay-link" data-cursor="larger">TEMPLATE</a>
+          <div class="menu-sublinks" aria-label="Template 2뎁스 메뉴">
+            <a href="work.html" class="js-overlay-link">전체 템플릿 보기</a>
+            <a href="work.html#templateGrid" class="js-overlay-link">기업 · 교육 · 행사 · 브랜드별</a>
           </div>
         </div>
         <div class="menu-row">
@@ -127,6 +127,7 @@
               <h2>프로젝트 개요</h2>
               <p>필수 항목(*)만 채워주셔도 상담이 가능합니다. 구체적인 자료는 미팅 단계에서 함께 정리해 드립니다.</p>
             </div>
+            <div class="contact-selected-tpls" id="contactSelectedTpls" hidden></div>
             <div class="form-row-2">
               <div class="form-field"><label>이름 · 담당자 *</label><input type="text" name="clientName" required placeholder="홍길동 팀장" /></div>
               <div class="form-field"><label>기관 · 회사명</label><input type="text" name="company" placeholder="다람대학교 / (주)다람" /></div>
@@ -181,10 +182,10 @@
       <div class="page-push__card">
         <div class="page-push__content">
           <div>
-            <p class="page-push__title">SELECTED WORKS.</p>
-            <p class="page-push__desc" style="margin-top:14px;">문의 전 다람미디어가 실제로 구축한 교육·기업·행사·AI 프로젝트의 요청·접근·결과를 먼저 살펴보세요.</p>
+            <p class="page-push__title">TEMPLATES.</p>
+            <p class="page-push__desc" style="margin-top:14px;">문의 전 다람미디어의 업종별 웹사이트 템플릿을 둘러보고, 마음에 드는 스타일을 담아 바로 상담을 시작해 보세요.</p>
           </div>
-          <a href="work.html" class="page-push__link" data-cursor="larger">VIEW PORTFOLIO ↗</a>
+          <a href="work.html" class="page-push__link" data-cursor="larger">VIEW TEMPLATES ↗</a>
         </div>
         <div class="page-push__image">
           <img src="assets/sub-work-lightbox.jpg?v=20261212-52" alt="다람 스튜디오 포트폴리오 필름 스크랩" />
@@ -212,11 +213,11 @@
               <nav class="footer-big-nav" aria-label="푸터 사이트맵">
                 <a href="studio.html" class="footer-big-link" data-cursor="larger"><span>STUDIO</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
                 <a href="services.html" class="footer-big-link" data-cursor="larger"><span>SERVICE</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
-                <a href="work.html" class="footer-big-link" data-cursor="larger"><span>PORTFOLIO</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
+                <a href="work.html" class="footer-big-link" data-cursor="larger"><span>TEMPLATE</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
                 <a href="#top" class="footer-big-link" data-cursor="larger"><span>CONTACT</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
               </nav>
               <div class="footer-direct-actions">
-                <a href="work.html" class="footer-direct-link" data-cursor="larger"><span>VIEW PORTFOLIO</span><span class="f-dir-arrow" aria-hidden="true">→</span></a>
+                <a href="work.html" class="footer-direct-link" data-cursor="larger"><span>VIEW TEMPLATES</span><span class="f-dir-arrow" aria-hidden="true">→</span></a>
                 <a href="mailto:info@darammedia.com" class="footer-direct-link" data-cursor="larger"><span>INFO@DARAMMEDIA.COM</span><span class="f-dir-arrow" aria-hidden="true">→</span></a>
               </div>
             </div>
@@ -238,6 +239,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261212-49"></script>
+  <script src="js/main.js?v=20261212-53"></script>
 </body>
 </html>
