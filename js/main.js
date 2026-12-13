@@ -2292,8 +2292,8 @@
       window.addEventListener("resize", resize);
 
       const isMobile = window.innerWidth <= 680;
-      const clusterCount = isMobile ? 3 : 4;
-      const dotsPerCluster = isMobile ? 22 : 30;
+      const clusterCount = isMobile ? 4 : 5;
+      const dotsPerCluster = isMobile ? 56 : 85;
 
       // Exact Color Balance: 70% Warm White, 15% Signature Lime (#66C303), 15% Royal Purple (#8B52C7)
       function pickDotColor(indexInCluster) {
@@ -2304,35 +2304,35 @@
       }
 
       const clusters = Array.from({ length: clusterCount }, (_, idx) => {
-        const spreadBase = isMobile ? 105 : 168;
-        const baseX = 0.18 + (idx / Math.max(1, clusterCount - 1)) * 0.64 + (Math.random() - 0.5) * 0.08;
-        const baseY = 0.22 + ((idx * 0.37) % 0.62) + (Math.random() - 0.5) * 0.08;
+        const spreadBase = isMobile ? 84 : 124;
+        const baseX = 0.16 + (idx / Math.max(1, clusterCount - 1)) * 0.68 + (Math.random() - 0.5) * 0.08;
+        const baseY = 0.18 + ((idx * 0.31) % 0.66) + (Math.random() - 0.5) * 0.08;
 
         const dots = Array.from({ length: dotsPerCluster }, (__, dIdx) => {
           const angle = Math.random() * Math.PI * 2;
-          // Gaussian-like soft cluster core with airy outer fringe
-          const distNorm = Math.pow(Math.random(), 0.68);
+          // Dense core concentration (power > 1 packs circles tightly toward cluster center)
+          const distNorm = Math.pow(Math.random(), 1.38);
           const homeX = Math.cos(angle) * distNorm * spreadBase;
-          const homeY = Math.sin(angle) * distNorm * spreadBase * 0.82;
+          const homeY = Math.sin(angle) * distNorm * spreadBase * 0.84;
           return {
             homeX,
             homeY,
-            // Independent organic dual-axis micro-currents (non-circular firefly float)
-            driftAmpX: 10 + Math.random() * 24,
-            driftAmpY: 10 + Math.random() * 22,
-            driftFreqX: 0.18 + Math.random() * 0.24,
-            driftFreqY: 0.15 + Math.random() * 0.22,
+            // Tighter micro-currents so the dense cluster holds its cohesive swarm shape
+            driftAmpX: 6 + Math.random() * 14,
+            driftAmpY: 6 + Math.random() * 13,
+            driftFreqX: 0.2 + Math.random() * 0.26,
+            driftFreqY: 0.17 + Math.random() * 0.24,
             phaseX: Math.random() * Math.PI * 2,
             phaseY: Math.random() * Math.PI * 2,
-            // 1.5px ~ 3.0px dot radius
-            radius: 1.5 + Math.random() * 1.5,
-            // Alpha strictly restrained within 0.12 ~ 0.30
-            alphaMin: 0.12 + Math.random() * 0.04,
-            alphaMax: 0.22 + Math.random() * 0.08,
+            // 1.2px ~ 2.6px crisp dense circles
+            radius: 1.2 + Math.random() * 1.4,
+            // Alpha restrained within 0.14 ~ 0.32
+            alphaMin: 0.14 + Math.random() * 0.04,
+            alphaMax: 0.24 + Math.random() * 0.08,
             shimmerFreq: 0.45 + Math.random() * 0.55,
             shimmerPhase: Math.random() * Math.PI * 2,
             rgb: pickDotColor(dIdx),
-            depth: 0.7 + Math.random() * 0.6 // subtle per-dot parallax depth
+            depth: 0.75 + Math.random() * 0.5
           };
         });
 
