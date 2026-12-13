@@ -845,10 +845,26 @@
         );
       }
 
-      // Overlapping Foreground Lime CTA Banner (.contact-lime-banner) Parallax over Deep Forest Footer
+      // Full-Screen Editorial Contact Stage (.contact-editorial-media img) Subtle Scroll Parallax
+      const contactEditorialImg = document.querySelector(".contact-editorial-media img");
       const contactBanner = document.querySelector(".contact-section .contact-lime-banner");
       const contactSection = document.getElementById("contact");
-      if (contactBanner && contactSection) {
+      if (contactEditorialImg && contactSection) {
+        window.gsap.fromTo(
+          contactEditorialImg,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: contactSection,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true
+            }
+          }
+        );
+      } else if (contactBanner && contactSection) {
         const pAmp = isMobView ? 18 : isTabView ? 26 : 42;
         window.gsap.fromTo(
           contactBanner,
