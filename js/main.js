@@ -1532,6 +1532,10 @@
       document.getElementById("tplViewerCode").textContent = t.code;
       document.getElementById("tplViewerTitle").textContent = t.title;
       document.getElementById("tplViewerCat").textContent = t.categoryLabel;
+      const sideCat = document.getElementById("tplViewerSideCat");
+      const sideTitle = document.getElementById("tplViewerSideTitle");
+      if (sideCat) sideCat.textContent = `${t.code} · ${t.categoryLabel}`;
+      if (sideTitle) sideTitle.textContent = t.title;
       document.getElementById("tplViewerUrl").textContent = `darammedia.com/template/${t.code.toLowerCase()}`;
       const imgEl = document.getElementById("tplViewerImg");
       if (imgEl) {
