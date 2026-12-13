@@ -12,7 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261212-53" />
+  <link rel="stylesheet" href="css/style.css?v=20261214-02" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -137,24 +137,28 @@
     <section class="escape-hero" id="heroSection" data-theme="dark" aria-label="메인 히어로">
       <div class="escape-hero__media">
         <div class="escape-hero__media-inner" id="heroParallaxImg">
-          <img id="heroMainImg" src="assets/hero-main-web-build.jpg?v=20261214-01" alt="다람미디어 웹사이트 구축 미니어처 메인 비주얼" style="object-position: 50% 48%;" />
+          <img id="heroMainImg" src="assets/hero-main-web-build-pc.jpg?v=20261214-02" alt="다람미디어 웹사이트 기획·구축 미니어처 메인 비주얼" style="object-position: 50% 50%;" />
           <script>
             (function () {
               var img = document.getElementById("heroMainImg");
               if (!img) return;
               var heroes = [
                 {
-                  src: "assets/hero-main-web-build.jpg?v=20261214-01",
+                  pc: "assets/hero-main-web-build-pc.jpg?v=20261214-02",
+                  mobile: "assets/hero-main-web-build.jpg?v=20261214-02",
                   alt: "다람미디어 웹사이트 기획·구축 미니어처 메인 비주얼",
-                  pos: "50% 48%"
+                  posPc: "50% 50%",
+                  posMobile: "50% 48%"
                 },
                 {
-                  src: "assets/hero-main-beauty-live.jpg?v=20261214-01",
+                  pc: "assets/hero-main-beauty-live-pc.jpg?v=20261214-02",
+                  mobile: "assets/hero-main-beauty-live.jpg?v=20261214-02",
                   alt: "다람미디어 브랜드 캠페인·모바일 미니어처 메인 비주얼",
-                  pos: "50% 48%"
+                  posPc: "50% 50%",
+                  posMobile: "50% 48%"
                 }
               ];
-              var key = "daram_hero_img_idx_v4";
+              var key = "daram_hero_img_idx_v5";
               var next = 0;
               try {
                 var prev = parseInt(localStorage.getItem(key), 10);
@@ -164,9 +168,18 @@
                 next = Math.floor(Math.random() * heroes.length);
               }
               var picked = heroes[next];
-              img.src = picked.src;
-              img.alt = picked.alt;
-              img.style.objectPosition = picked.pos;
+              function applyHeroResponsive() {
+                var isMob = window.innerWidth <= 768;
+                var targetSrc = isMob ? picked.mobile : picked.pc;
+                if (img.getAttribute("data-active-src") !== targetSrc) {
+                  img.src = targetSrc;
+                  img.setAttribute("data-active-src", targetSrc);
+                }
+                img.alt = picked.alt;
+                img.style.objectPosition = isMob ? picked.posMobile : picked.posPc;
+              }
+              applyHeroResponsive();
+              window.addEventListener("resize", applyHeroResponsive);
             })();
           </script>
         </div>
