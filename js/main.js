@@ -1377,7 +1377,7 @@
         title: "기업 공식 모던 표준형",
         categoryLabel: "기업 · B2B",
         summary: "깨끗한 화이트 헤더와 강렬한 중앙 헤드라인, 풀폭 비주얼로 기업의 신뢰도와 전문성을 단번에 전달하는 공식 표준형입니다.",
-        image: "assets/mobbin-tpl-01.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-01.jpg?v=20261212-57",
         duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["공식 회사소개서가 필요한 B2B·제조·IT 기업", "깔끔하고 신뢰감 있는 한국형 기업 홈페이지 리뉴얼 팀"],
         sections: ["화이트 미니멀 GNB & 중앙 히어로", "핵심 사업 영역 & 고객 사례 영상", "서비스·제품 특장점 그리드", "제휴 및 프로젝트 상담 동선"]
@@ -1387,7 +1387,7 @@
         title: "대학·교육·커뮤니티형",
         categoryLabel: "대학 · 교육",
         summary: "직관적인 상단 메뉴와 따뜻한 멀티 포토 갤러리로 학과, 교육기관, 팀 문화와 구성원의 이야기를 생생하게 전달하는 타입입니다.",
-        image: "assets/mobbin-tpl-02.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-02.jpg?v=20261212-57",
         duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["대학 학과·아카데미·교육기관·비영리 단체", "팀 문화와 채용, 학생 활동 사진을 돋보이게 하고 싶은 조직"],
         sections: ["듀얼 CTA 상단 헤더 & 스토리 히어로", "멀티 포토 아카이브·갤러리 스트립", "커리큘럼·프로그램 상세 안내", "입학·수강 상담 바로가기"]
@@ -1397,7 +1397,7 @@
         title: "B2B 서비스·솔루션 전환형",
         categoryLabel: "기업 · B2B",
         summary: "좌측 핵심 가치 메시지와 우측 곡선 비주얼 분할로 방문자의 시선을 자연스럽게 미션과 상담 신청으로 이끄는 고전환 기업형입니다.",
-        image: "assets/mobbin-tpl-03.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-03.jpg?v=20261212-57",
         duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["B2B 솔루션·컨설팅·서비스 플랫폼 기업", "명확한 도입 문의와 데모 신청 전환이 핵심인 팀"],
         sections: ["좌우 분할 설득형 히어로 & 즉시 CTA", "브랜드 미션 & 핵심 강점 소개", "도입 프로세스 & 고객 후기", "상담·데모 신청 전용 폼"]
@@ -1407,7 +1407,7 @@
         title: "브랜드·스튜디오 에디토리얼형",
         categoryLabel: "브랜드 · 랜딩",
         summary: "오프화이트 캔버스 위 볼드한 디스플레이 타이포와 감각적인 화보 구성으로 브랜드의 정체성과 감도를 높이는 에디토리얼형입니다.",
-        image: "assets/mobbin-tpl-04.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-04.jpg?v=20261212-57",
         duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["디자인 스튜디오·F&B·로컬 프리미엄 브랜드", "군더더기 없는 에디토리얼 톤으로 첫인상을 각인시키고 싶은 팀"],
         sections: ["대형 볼드 타이포그래피 히어로", "풀폭 브랜드 화보 & 스토리텔링", "제품·서비스 큐레이션 섹션", "미니멀 구독·문의 연결"]
@@ -1417,7 +1417,7 @@
         title: "AI·IT 테크 플랫폼형",
         categoryLabel: "콘텐츠 · AI",
         summary: "은은한 그리드 캔버스와 명확한 제품 미리보기 카드로 복잡한 기술·AI 서비스를 쉽고 세련되게 설명하는 플랫폼형입니다.",
-        image: "assets/mobbin-tpl-05.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-05.jpg?v=20261212-57",
         duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["AI·SaaS·IT 솔루션·테크 스타트업", "제품 UI와 기술 구조를 한눈에 보여줘야 하는 팀"],
         sections: ["그리드 백그라운드 테크 히어로", "제품 기능·워크플로우 인터랙티브 카드", "산업별 적용 사례 & 파트너 로고", "API·기업 도입 상담 모듈"]
@@ -1427,7 +1427,7 @@
         title: "다크모드 테크 쇼케이스형",
         categoryLabel: "콘텐츠 · AI",
         summary: "깊이 있는 다크모드와 선명한 포인트 컬러, 제품 화면 쇼케이스로 혁신적인 브랜드 이미지를 만드는 하이엔드 테크형입니다.",
-        image: "assets/mobbin-tpl-06.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-06.jpg?v=20261212-57",
         duration: "약 3~4주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["신규 디지털 제품 런칭·테크 컨퍼런스·AI 서비스", "강렬한 다크모드 비주얼로 차별화하고 싶은 브랜드"],
         sections: ["다크모드 상단 바 & 그라데이션 히어로", "제품 인터페이스 풀스크린 쇼케이스", "핵심 스펙·성능 하이라이트", "사전 신청·도입 문의 CTA"]
@@ -1437,7 +1437,7 @@
         title: "건축·공간·라이프스타일형",
         categoryLabel: "브랜드 · 랜딩",
         summary: "선명한 컬러 블록과 채광 가득한 공간 화보, 플로팅 스토리 카드로 공간 브랜드의 매력을 입체적으로 전하는 타입입니다.",
-        image: "assets/mobbin-tpl-07.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-07.jpg?v=20261212-57",
         duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["건축·인테리어·병원·호텔·라이프스타일 브랜드", "공간의 분위기와 고객 스토리를 감각적으로 보여줄 팀"],
         sections: ["미니멀 화이트 네비게이션 & 컬러 블록 히어로", "공간 화보 & 플로팅 고객 스토리 카드", "공간·모델별 상세 가이드", "방문 예약·오시는 길 연동"]
@@ -1447,7 +1447,7 @@
         title: "풀스크린 캠페인·브랜드 필름형",
         categoryLabel: "행사 · 캠페인",
         summary: "화면을 가득 채우는 역동적인 비주얼과 절제된 좌측 타이포·라인 버튼으로 강한 몰입감을 주는 캠페인·런칭 특화형입니다.",
-        image: "assets/mobbin-tpl-08.jpg?v=20261212-56",
+        image: "assets/mobbin-tpl-08.jpg?v=20261212-57",
         duration: "약 2~3주 (3일 내 첫 화면 시안 공유)",
         recommendedFor: ["신규 브랜드 캠페인·모빌리티·스포츠·전시 행사", "영상과 전면 사진으로 압도적인 첫 화면을 원하는 팀"],
         sections: ["100vh 풀블리드 비주얼/필름 히어로", "스토리라인 스크롤 전개 섹션", "행사·캠페인 주요 프로그램 안내", "참여 신청·제휴 문의 연결"]
@@ -1540,8 +1540,10 @@
       const imgEl = document.getElementById("tplViewerImg");
       if (imgEl) {
         imgEl.src = t.image;
-        imgEl.alt = `${t.title} 미리보기`;
+        imgEl.alt = `${t.title} 풀페이지 미리보기`;
       }
+      const canvasEl = viewerModal.querySelector(".tpl-viewer-canvas");
+      if (canvasEl) canvasEl.scrollTop = 0;
       document.getElementById("tplViewerSummary").textContent = t.summary;
       document.getElementById("tplViewerDuration").textContent = t.duration;
       document.getElementById("tplViewerTarget").innerHTML = t.recommendedFor.map((i) => `<li>${i}</li>`).join("");
