@@ -1264,6 +1264,19 @@ img {
   will-change: transform;
 }
 
+.accent-purple-hero,
+.accent-purple-hero .word,
+.accent-purple-hero .char {
+  color: #9b66d4;
+  text-shadow: 0 2px 18px rgba(14, 8, 22, 0.55);
+}
+
+.accent-x-hero,
+.accent-x-hero .word,
+.accent-x-hero .char {
+  color: rgba(255, 255, 255, 0.88);
+}
+
 .manifest-word-human .word {
   width: 100%;
   display: flex;
