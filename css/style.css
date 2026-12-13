@@ -1954,6 +1954,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .mission-section .section-display-title {
   font-size: clamp(72px, 11.4vw, 162px);
+  color: #7e45b8;
 }
 
 .section-subtitle-row {
