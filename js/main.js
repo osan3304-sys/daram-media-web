@@ -2264,7 +2264,7 @@
       });
     })();
 
-    // Plan B: Calm Dot-Matrix Metaball Wave Canvas for Gallery Section (#galleryDotClusters)
+    // Plan A: Organic Bioluminescent Swarm Drift (Firefly / Deep-Sea Particle Clusters)
     (function initGalleryDotClusters() {
       const canvas = document.getElementById("galleryDotClusters");
       const section = document.getElementById("about");
@@ -2292,47 +2292,65 @@
       window.addEventListener("resize", resize);
 
       const isMobile = window.innerWidth <= 680;
-      const spacing = isMobile ? 26 : 30;
+      const clusterCount = isMobile ? 3 : 4;
+      const dotsPerCluster = isMobile ? 22 : 30;
 
-      // 3 invisible organic blobs drifting slowly across the dot matrix (Lime + Royal Purple + Soft Lime)
-      const blobs = [
-        {
-          rgb: [102, 195, 3], // Daram Lime
-          baseX: 0.28 + Math.random() * 0.14,
-          baseY: 0.32 + Math.random() * 0.14,
-          ampX: 0.22,
-          ampY: 0.24,
-          freqX: 0.17,
-          freqY: 0.13,
+      // Exact Color Balance: 70% Warm White, 15% Signature Lime (#66C303), 15% Royal Purple (#8B52C7)
+      function pickDotColor(indexInCluster) {
+        const mod = indexInCluster % 20;
+        if (mod === 0 || mod === 7 || mod === 14) return [102, 195, 3];   // 15% #66C303
+        if (mod === 3 || mod === 10 || mod === 17) return [139, 82, 199]; // 15% #8B52C7
+        return [245, 244, 242];                                           // 70% Soft White
+      }
+
+      const clusters = Array.from({ length: clusterCount }, (_, idx) => {
+        const spreadBase = isMobile ? 105 : 168;
+        const baseX = 0.18 + (idx / Math.max(1, clusterCount - 1)) * 0.64 + (Math.random() - 0.5) * 0.08;
+        const baseY = 0.22 + ((idx * 0.37) % 0.62) + (Math.random() - 0.5) * 0.08;
+
+        const dots = Array.from({ length: dotsPerCluster }, (__, dIdx) => {
+          const angle = Math.random() * Math.PI * 2;
+          // Gaussian-like soft cluster core with airy outer fringe
+          const distNorm = Math.pow(Math.random(), 0.68);
+          const homeX = Math.cos(angle) * distNorm * spreadBase;
+          const homeY = Math.sin(angle) * distNorm * spreadBase * 0.82;
+          return {
+            homeX,
+            homeY,
+            // Independent organic dual-axis micro-currents (non-circular firefly float)
+            driftAmpX: 10 + Math.random() * 24,
+            driftAmpY: 10 + Math.random() * 22,
+            driftFreqX: 0.18 + Math.random() * 0.24,
+            driftFreqY: 0.15 + Math.random() * 0.22,
+            phaseX: Math.random() * Math.PI * 2,
+            phaseY: Math.random() * Math.PI * 2,
+            // 1.5px ~ 3.0px dot radius
+            radius: 1.5 + Math.random() * 1.5,
+            // Alpha strictly restrained within 0.12 ~ 0.30
+            alphaMin: 0.12 + Math.random() * 0.04,
+            alphaMax: 0.22 + Math.random() * 0.08,
+            shimmerFreq: 0.45 + Math.random() * 0.55,
+            shimmerPhase: Math.random() * Math.PI * 2,
+            rgb: pickDotColor(dIdx),
+            depth: 0.7 + Math.random() * 0.6 // subtle per-dot parallax depth
+          };
+        });
+
+        return {
+          baseX,
+          baseY,
+          ampX: 0.11 + Math.random() * 0.07,
+          ampY: 0.1 + Math.random() * 0.07,
+          freqX: 0.08 + Math.random() * 0.06,
+          freqY: 0.07 + Math.random() * 0.05,
           phaseX: Math.random() * Math.PI * 2,
           phaseY: Math.random() * Math.PI * 2,
-          radius: isMobile ? 155 : 255
-        },
-        {
-          rgb: [155, 102, 212], // Royal Purple
-          baseX: 0.68 + Math.random() * 0.12,
-          baseY: 0.58 + Math.random() * 0.14,
-          ampX: 0.24,
-          ampY: 0.22,
-          freqX: 0.14,
-          freqY: 0.19,
-          phaseX: Math.random() * Math.PI * 2,
-          phaseY: Math.random() * Math.PI * 2,
-          radius: isMobile ? 165 : 270
-        },
-        {
-          rgb: [102, 195, 3], // Secondary soft lime wave
-          baseX: 0.5,
-          baseY: 0.72,
-          ampX: 0.28,
-          ampY: 0.2,
-          freqX: 0.11,
-          freqY: 0.15,
-          phaseX: Math.random() * Math.PI * 2,
-          phaseY: Math.random() * Math.PI * 2,
-          radius: isMobile ? 140 : 225
-        }
-      ];
+          // Cluster gather & disperse breathing cycle
+          breatheFreq: 0.14 + Math.random() * 0.09,
+          breathePhase: Math.random() * Math.PI * 2,
+          dots
+        };
+      });
 
       function render(now) {
         if (!isVisible) {
@@ -2342,65 +2360,39 @@
         const t = now * 0.001;
         ctx.clearRect(0, 0, w, h);
 
+        // Distant-field parallax (moves much slower than foreground cards for deep-space / deep-sea feel)
         const rect = section.getBoundingClientRect();
-        const scrollShiftY = (rect.top * 0.05) % spacing;
+        const parallaxBaseY = rect.top * 0.11;
+        const wrapSpan = h + 320;
 
-        // Compute current invisible organic blob centers
-        const activeBlobs = blobs.map((b, idx) => ({
-          x: (b.baseX + Math.sin(t * b.freqX + b.phaseX) * b.ampX) * w,
-          y: (b.baseY + Math.cos(t * b.freqY + b.phaseY) * b.ampY) * h,
-          r: b.radius * (0.9 + 0.14 * Math.sin(t * 0.35 + idx * 1.9)),
-          rgb: b.rgb
-        }));
+        for (let c = 0; c < clusters.length; c++) {
+          const cl = clusters[c];
+          const cx = (cl.baseX + Math.sin(t * cl.freqX + cl.phaseX) * cl.ampX) * w;
+          const rawCy = (cl.baseY + Math.cos(t * cl.freqY + cl.phaseY) * cl.ampY) * h;
 
-        const cols = Math.ceil(w / spacing) + 1;
-        const rows = Math.ceil(h / spacing) + 2;
-        const startX = (w - (cols - 1) * spacing) * 0.5;
+          // Smooth gather (0.72) <-> disperse (1.28) breathing
+          const breathe = 1.0 + 0.28 * Math.sin(t * cl.breatheFreq + cl.breathePhase);
 
-        for (let row = -1; row < rows; row++) {
-          const y = row * spacing + scrollShiftY;
-          for (let col = 0; col < cols; col++) {
-            const x = startX + col * spacing;
+          for (let i = 0; i < cl.dots.length; i++) {
+            const d = cl.dots[i];
+            const floatX =
+              Math.sin(t * d.driftFreqX + d.phaseX) * d.driftAmpX +
+              Math.cos(t * d.driftFreqY * 0.7 + d.phaseY) * (d.driftAmpX * 0.35);
+            const floatY =
+              Math.cos(t * d.driftFreqY + d.phaseY) * d.driftAmpY +
+              Math.sin(t * d.driftFreqX * 0.65 + d.phaseX) * (d.driftAmpY * 0.35);
 
-            let totalInf = 0;
-            let rMix = 0;
-            let gMix = 0;
-            let bMix = 0;
+            const x = cx + d.homeX * breathe + floatX;
+            let y = (rawCy + d.homeY * breathe + floatY + parallaxBaseY * d.depth) % wrapSpan;
+            if (y < -160) y += wrapSpan;
 
-            for (let k = 0; k < activeBlobs.length; k++) {
-              const bl = activeBlobs[k];
-              const dx = x - bl.x;
-              const dy = y - bl.y;
-              // Slight organic elliptical distortion
-              const dist = Math.sqrt(dx * dx * 0.86 + dy * dy * 1.14);
-              if (dist < bl.r) {
-                const n = 1 - dist / bl.r;
-                const inf = n * n * (3 - 2 * n); // smoothstep falloff
-                totalInf += inf;
-                rMix += bl.rgb[0] * inf;
-                gMix += bl.rgb[1] * inf;
-                bMix += bl.rgb[2] * inf;
-              }
-            }
+            const pulse = 0.5 + 0.5 * Math.sin(t * d.shimmerFreq + d.shimmerPhase);
+            const alpha = d.alphaMin + (d.alphaMax - d.alphaMin) * pulse;
 
-            if (totalInf > 0.01) {
-              const clamped = Math.min(totalInf, 1);
-              const inv = 1 / totalInf;
-              const cr = Math.round(235 * (1 - clamped) + rMix * inv * clamped);
-              const cg = Math.round(235 * (1 - clamped) + gMix * inv * clamped);
-              const cb = Math.round(232 * (1 - clamped) + bMix * inv * clamped);
-              const dotR = 1.05 + clamped * 1.85;
-              const alpha = 0.09 + clamped * 0.44;
-              ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.arc(x, y, dotR, 0, Math.PI * 2);
-              ctx.fill();
-            } else {
-              ctx.fillStyle = "rgba(245, 244, 242, 0.085)";
-              ctx.beginPath();
-              ctx.arc(x, y, 1.0, 0, Math.PI * 2);
-              ctx.fill();
-            }
+            ctx.fillStyle = `rgba(${d.rgb[0]}, ${d.rgb[1]}, ${d.rgb[2]}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(x, y, d.radius, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
 
