@@ -5854,22 +5854,37 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   font-weight: 800;
 }
 
-/* 3-Column Webjangi-Style Visual Showcase Grid */
+/* 3-Column Pinterest Masonry / Waterfall Showcase Grid */
 .tpl-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
+  column-count: 3;
+  column-gap: 24px;
 }
 
 .tpl-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 24px;
   background: #ffffff;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(17, 17, 17, 0.08);
-  display: flex;
-  flex-direction: column;
+  vertical-align: top;
   transition: transform 0.32s var(--ease-expo), box-shadow 0.32s ease, border-color 0.25s ease;
 }
+
+/* Rhythmic Pinterest / Wave Masonry Heights (shows multi-section full-page previews!) */
+.tpl-card:nth-child(9n + 1) .tpl-card-thumb { aspect-ratio: 4 / 5; }
+.tpl-card:nth-child(9n + 2) .tpl-card-thumb { aspect-ratio: 16 / 11; }
+.tpl-card:nth-child(9n + 3) .tpl-card-thumb { aspect-ratio: 3 / 4; }
+.tpl-card:nth-child(9n + 4) .tpl-card-thumb { aspect-ratio: 4 / 3; }
+.tpl-card:nth-child(9n + 5) .tpl-card-thumb { aspect-ratio: 10 / 13; }
+.tpl-card:nth-child(9n + 6) .tpl-card-thumb { aspect-ratio: 16 / 10; }
+.tpl-card:nth-child(9n + 7) .tpl-card-thumb { aspect-ratio: 3 / 4; }
+.tpl-card:nth-child(9n + 8) .tpl-card-thumb { aspect-ratio: 4 / 3; }
+.tpl-card:nth-child(9n + 9) .tpl-card-thumb { aspect-ratio: 4 / 5; }
 
 .tpl-card.is-selected {
   border-color: var(--color-lime);
@@ -6218,8 +6233,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 @media (max-width: 1080px) {
   .tpl-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 18px;
+    column-count: 2;
+    column-gap: 18px;
+  }
+  .tpl-card {
+    margin-bottom: 18px;
   }
   .tpl-toolbar-wrap {
     top: 72px;
@@ -6228,8 +6246,13 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 @media (max-width: 680px) {
   .tpl-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    column-count: 1;
+  }
+  .tpl-card {
+    margin-bottom: 20px;
+  }
+  .tpl-card .tpl-card-thumb {
+    aspect-ratio: 4 / 5;
   }
   .tpl-toolbar {
     flex-direction: column;
