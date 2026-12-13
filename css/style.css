@@ -1922,7 +1922,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   z-index: 10;
   background: var(--color-bg-dark);
   color: var(--color-text-light);
-  padding: 76px var(--section-padding-x) var(--section-padding-y);
+  padding: 6px var(--section-padding-x) var(--section-padding-y);
 }
 
 .section-header-block {
@@ -3598,7 +3598,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     color: rgba(245, 244, 242, 0.72);
   }
   .mission-section {
-    padding-top: 84px;
+    padding-top: 14px;
   }
   .section-header-block {
     margin-bottom: 48px;
@@ -4187,7 +4187,7 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     font-size: 16px;
   }
   .mission-section {
-    padding-top: 116px;
+    padding-top: 46px;
   }
   .section-header-block {
     margin-bottom: 36px;
