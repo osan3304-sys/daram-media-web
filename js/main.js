@@ -2264,7 +2264,7 @@
       });
     })();
 
-    // Plan A: Organic Bioluminescent Swarm Drift (Firefly / Deep-Sea Particle Clusters)
+    // Cosmic Milky Way & Tilted 3D Spiral Galaxy Starfield Canvas (#galleryDotClusters)
     (function initGalleryDotClusters() {
       const canvas = document.getElementById("galleryDotClusters");
       const section = document.getElementById("about");
@@ -2292,65 +2292,106 @@
       window.addEventListener("resize", resize);
 
       const isMobile = window.innerWidth <= 680;
-      const clusterCount = isMobile ? 4 : 5;
-      const dotsPerCluster = isMobile ? 56 : 85;
 
-      // Exact Color Balance: 70% Warm White, 15% Signature Lime (#66C303), 15% Royal Purple (#8B52C7)
-      function pickDotColor(indexInCluster) {
-        const mod = indexInCluster % 20;
-        if (mod === 0 || mod === 7 || mod === 14) return [102, 195, 3];   // 15% #66C303
-        if (mod === 3 || mod === 10 || mod === 17) return [139, 82, 199]; // 15% #8B52C7
-        return [245, 244, 242];                                           // 70% Soft White
+      // Color Balance: 70% Starlight White, 15% Signature Lime (#66C303), 15% Royal Purple (#9B66D4)
+      function pickStarColor(idx) {
+        const mod = idx % 20;
+        if (mod === 0 || mod === 7 || mod === 14) return [102, 195, 3];
+        if (mod === 3 || mod === 10 || mod === 17) return [155, 102, 212];
+        return [245, 244, 242];
       }
 
-      const clusters = Array.from({ length: clusterCount }, (_, idx) => {
-        const spreadBase = isMobile ? 84 : 124;
-        const baseX = 0.16 + (idx / Math.max(1, clusterCount - 1)) * 0.68 + (Math.random() - 0.5) * 0.08;
-        const baseY = 0.18 + ((idx * 0.31) % 0.66) + (Math.random() - 0.5) * 0.08;
+      // Layer 1: Deep-Space Background Starfield (fine distant stars)
+      const bgStarCount = isMobile ? 90 : 170;
+      const bgStars = Array.from({ length: bgStarCount }, (_, i) => ({
+        nx: Math.random(),
+        ny: Math.random(),
+        r: 0.45 + Math.random() * 0.85,
+        alphaMin: 0.06 + Math.random() * 0.05,
+        alphaMax: 0.16 + Math.random() * 0.12,
+        twinkleFreq: 0.35 + Math.random() * 0.7,
+        twinklePhase: Math.random() * Math.PI * 2,
+        rgb: i % 9 === 0 ? [155, 102, 212] : i % 13 === 0 ? [102, 195, 3] : [245, 244, 242]
+      }));
 
-        const dots = Array.from({ length: dotsPerCluster }, (__, dIdx) => {
-          const angle = Math.random() * Math.PI * 2;
-          // Dense core concentration (power > 1 packs circles tightly toward cluster center)
-          const distNorm = Math.pow(Math.random(), 1.38);
-          const homeX = Math.cos(angle) * distNorm * spreadBase;
-          const homeY = Math.sin(angle) * distNorm * spreadBase * 0.84;
+      // Layer 2: Sweeping Diagonal Milky Way Stardust Stream
+      const streamCount = isMobile ? 120 : 230;
+      const streamStars = Array.from({ length: streamCount }, (_, i) => {
+        const u = Math.random(); // 0..1 along diagonal band
+        // Gaussian-like cross-band thickness (dense spine, airy stardust edges)
+        const spread = (Math.random() + Math.random() + Math.random() - 1.5) * 0.11;
+        return {
+          u,
+          spread,
+          flowSpeed: 0.004 + Math.random() * 0.006,
+          r: 0.65 + Math.random() * 1.35,
+          alphaBase: 0.11 + Math.random() * 0.19,
+          phase: Math.random() * Math.PI * 2,
+          rgb: pickStarColor(i)
+        };
+      });
+
+      // Layer 3: Tilted 3D Rotating Spiral Galaxies (dense core + logarithmic spiral arms + faint nebula haze)
+      const galaxySpecs = isMobile
+        ? [
+            { bx: 0.28, by: 0.3, tilt: -0.46, flat: 0.48, radius: 135, hazeRgb: [139, 82, 199], spin: 0.055 },
+            { bx: 0.72, by: 0.68, tilt: 0.38, flat: 0.45, radius: 145, hazeRgb: [102, 195, 3], spin: -0.048 }
+          ]
+        : [
+            { bx: 0.24, by: 0.3, tilt: -0.48, flat: 0.44, radius: 215, hazeRgb: [139, 82, 199], spin: 0.052 },
+            { bx: 0.74, by: 0.56, tilt: 0.36, flat: 0.46, radius: 235, hazeRgb: [102, 195, 3], spin: -0.045 },
+            { bx: 0.46, by: 0.82, tilt: -0.28, flat: 0.5, radius: 185, hazeRgb: [125, 92, 205], spin: 0.06 }
+          ];
+
+      const starsPerGalaxy = isMobile ? 105 : 155;
+      const galaxies = galaxySpecs.map((spec, gIdx) => {
+        const armCount = 2;
+        const stars = Array.from({ length: starsPerGalaxy }, (_, sIdx) => {
+          // Pack densely into galactic core (power 1.65) while extending spiral arms outward
+          const distNorm = Math.pow(Math.random(), 1.65);
+          const armIdx = sIdx % armCount;
+          const armBaseAngle = (armIdx / armCount) * Math.PI * 2;
+          // Logarithmic spiral twist + soft random stardust scatter around the arm spine
+          const spiralTwist = distNorm * 4.1;
+          const armScatter = (Math.random() + Math.random() - 1) * (0.36 + distNorm * 0.55);
+          const isCoreBright = distNorm < 0.18 && sIdx % 7 === 0;
+          const isAnchorStar = sIdx < 4;
+
           return {
-            homeX,
-            homeY,
-            // Tighter micro-currents so the dense cluster holds its cohesive swarm shape
-            driftAmpX: 6 + Math.random() * 14,
-            driftAmpY: 6 + Math.random() * 13,
-            driftFreqX: 0.2 + Math.random() * 0.26,
-            driftFreqY: 0.17 + Math.random() * 0.24,
-            phaseX: Math.random() * Math.PI * 2,
-            phaseY: Math.random() * Math.PI * 2,
-            // 1.2px ~ 2.6px crisp dense circles
-            radius: 1.2 + Math.random() * 1.4,
-            // Alpha restrained within 0.14 ~ 0.32
-            alphaMin: 0.14 + Math.random() * 0.04,
-            alphaMax: 0.24 + Math.random() * 0.08,
-            shimmerFreq: 0.45 + Math.random() * 0.55,
+            distNorm,
+            baseTheta: armBaseAngle + spiralTwist + armScatter,
+            // Differential galactic rotation: inner stars orbit gently faster than outer halo
+            angVel: spec.spin * (1.35 - distNorm * 0.65),
+            r: isAnchorStar
+              ? 2.1 + Math.random() * 0.8
+              : isCoreBright
+              ? 1.5 + Math.random() * 0.8
+              : 0.7 + (1 - distNorm * 0.45) * (0.55 + Math.random() * 1.15),
+            alphaMin: isAnchorStar ? 0.24 : 0.11 + (1 - distNorm) * 0.07,
+            alphaMax: isAnchorStar ? 0.42 : 0.22 + (1 - distNorm) * 0.12,
+            shimmerFreq: 0.4 + Math.random() * 0.7,
             shimmerPhase: Math.random() * Math.PI * 2,
-            rgb: pickDotColor(dIdx),
-            depth: 0.75 + Math.random() * 0.5
+            rgb: pickStarColor(sIdx + gIdx * 7),
+            hasHalo: isAnchorStar
           };
         });
 
         return {
-          baseX,
-          baseY,
-          ampX: 0.11 + Math.random() * 0.07,
-          ampY: 0.1 + Math.random() * 0.07,
-          freqX: 0.08 + Math.random() * 0.06,
-          freqY: 0.07 + Math.random() * 0.05,
-          phaseX: Math.random() * Math.PI * 2,
-          phaseY: Math.random() * Math.PI * 2,
-          // Cluster gather & disperse breathing cycle
-          breatheFreq: 0.14 + Math.random() * 0.09,
-          breathePhase: Math.random() * Math.PI * 2,
-          dots
+          ...spec,
+          driftPhaseX: Math.random() * Math.PI * 2,
+          driftPhaseY: Math.random() * Math.PI * 2,
+          cosTilt: Math.cos(spec.tilt),
+          sinTilt: Math.sin(spec.tilt),
+          stars
         };
       });
+
+      function wrapCoord(val, span, pad) {
+        const total = span + pad * 2;
+        let m = ((val + pad) % total);
+        if (m < 0) m += total;
+        return m - pad;
+      }
 
       function render(now) {
         if (!isVisible) {
@@ -2360,38 +2401,93 @@
         const t = now * 0.001;
         ctx.clearRect(0, 0, w, h);
 
-        // Distant-field parallax (moves much slower than foreground cards for deep-space / deep-sea feel)
         const rect = section.getBoundingClientRect();
-        const parallaxBaseY = rect.top * 0.11;
-        const wrapSpan = h + 320;
+        const scrollY = rect.top;
 
-        for (let c = 0; c < clusters.length; c++) {
-          const cl = clusters[c];
-          const cx = (cl.baseX + Math.sin(t * cl.freqX + cl.phaseX) * cl.ampX) * w;
-          const rawCy = (cl.baseY + Math.cos(t * cl.freqY + cl.phaseY) * cl.ampY) * h;
+        // 1) Render Deep-Space Background Starfield (slowest cosmic parallax)
+        const bgShiftY = scrollY * 0.035;
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          const x = s.nx * w;
+          const y = wrapCoord(s.ny * h + bgShiftY, h, 20);
+          const pulse = 0.5 + 0.5 * Math.sin(t * s.twinkleFreq + s.twinklePhase);
+          const a = s.alphaMin + (s.alphaMax - s.alphaMin) * pulse;
+          ctx.fillStyle = `rgba(${s.rgb[0]}, ${s.rgb[1]}, ${s.rgb[2]}, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-          // Smooth gather (0.72) <-> disperse (1.28) breathing
-          const breathe = 1.0 + 0.28 * Math.sin(t * cl.breatheFreq + cl.breathePhase);
+        // 2) Render Sweeping Diagonal Milky Way Stardust Stream (mid parallax)
+        const streamShiftY = scrollY * 0.075;
+        for (let i = 0; i < streamStars.length; i++) {
+          const st = streamStars[i];
+          const u = (st.u + t * st.flowSpeed) % 1;
+          // Gentle S-curve diagonal across the sky (top-left -> bottom-right)
+          const spineX = u * w;
+          const spineY = (0.14 + u * 0.72 + Math.sin(u * Math.PI * 2 + t * 0.12) * 0.06) * h;
+          const x = spineX - st.spread * h * 0.55;
+          const y = wrapCoord(spineY + st.spread * w * 0.42 + streamShiftY, h, 80);
+          const edgeFade = Math.sin(u * Math.PI); // soft fade at both ends of stream
+          const alpha = st.alphaBase * (0.45 + 0.55 * edgeFade) * (0.7 + 0.3 * Math.sin(t * 0.8 + st.phase));
 
-          for (let i = 0; i < cl.dots.length; i++) {
-            const d = cl.dots[i];
-            const floatX =
-              Math.sin(t * d.driftFreqX + d.phaseX) * d.driftAmpX +
-              Math.cos(t * d.driftFreqY * 0.7 + d.phaseY) * (d.driftAmpX * 0.35);
-            const floatY =
-              Math.cos(t * d.driftFreqY + d.phaseY) * d.driftAmpY +
-              Math.sin(t * d.driftFreqX * 0.65 + d.phaseX) * (d.driftAmpY * 0.35);
+          ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-            const x = cx + d.homeX * breathe + floatX;
-            let y = (rawCy + d.homeY * breathe + floatY + parallaxBaseY * d.depth) % wrapSpan;
-            if (y < -160) y += wrapSpan;
+        // 3) Render Tilted 3D Rotating Spiral Galaxies + Subtle Nebula Core Glow
+        const galShiftY = scrollY * 0.12;
+        for (let g = 0; g < galaxies.length; g++) {
+          const gal = galaxies[g];
+          const cx = (gal.bx + Math.sin(t * 0.07 + gal.driftPhaseX) * 0.045) * w;
+          const cy = wrapCoord(
+            (gal.by + Math.cos(t * 0.06 + gal.driftPhaseY) * 0.045) * h + galShiftY,
+            h,
+            gal.radius
+          );
 
-            const pulse = 0.5 + 0.5 * Math.sin(t * d.shimmerFreq + d.shimmerPhase);
-            const alpha = d.alphaMin + (d.alphaMax - d.alphaMin) * pulse;
+          // Ultra-subtle elliptical nebula haze behind the galactic core
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(gal.tilt);
+          ctx.scale(1, gal.flat);
+          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, gal.radius * 0.92);
+          grad.addColorStop(0, `rgba(${gal.hazeRgb[0]}, ${gal.hazeRgb[1]}, ${gal.hazeRgb[2]}, 0.085)`);
+          grad.addColorStop(0.45, `rgba(${gal.hazeRgb[0]}, ${gal.hazeRgb[1]}, ${gal.hazeRgb[2]}, 0.032)`);
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, gal.radius * 0.92, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
 
-            ctx.fillStyle = `rgba(${d.rgb[0]}, ${d.rgb[1]}, ${d.rgb[2]}, ${alpha.toFixed(3)})`;
+          // Render dense spiral-arm & galactic-core stars
+          for (let i = 0; i < gal.stars.length; i++) {
+            const st = gal.stars[i];
+            const theta = st.baseTheta + t * st.angVel;
+            const rad = st.distNorm * gal.radius;
+
+            // 2D disc -> flattened 3D perspective -> tilted galaxy plane
+            const lx = Math.cos(theta) * rad;
+            const ly = Math.sin(theta) * rad * gal.flat;
+            const x = cx + lx * gal.cosTilt - ly * gal.sinTilt;
+            const y = cy + lx * gal.sinTilt + ly * gal.cosTilt;
+
+            const pulse = 0.5 + 0.5 * Math.sin(t * st.shimmerFreq + st.shimmerPhase);
+            const alpha = st.alphaMin + (st.alphaMax - st.alphaMin) * pulse;
+
+            if (st.hasHalo) {
+              ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${(alpha * 0.22).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, st.r * 3.1, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.fillStyle = `rgba(${st.rgb[0]}, ${st.rgb[1]}, ${st.rgb[2]}, ${alpha.toFixed(3)})`;
             ctx.beginPath();
-            ctx.arc(x, y, d.radius, 0, Math.PI * 2);
+            ctx.arc(x, y, st.r, 0, Math.PI * 2);
             ctx.fill();
           }
         }
