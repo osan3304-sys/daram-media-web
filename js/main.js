@@ -2264,7 +2264,7 @@
       });
     })();
 
-    // Organic Bioluminescent Dot-Cluster Drift Canvas for Gallery Section (#galleryDotClusters)
+    // Plan B: Calm Dot-Matrix Metaball Wave Canvas for Gallery Section (#galleryDotClusters)
     (function initGalleryDotClusters() {
       const canvas = document.getElementById("galleryDotClusters");
       const section = document.getElementById("about");
@@ -2292,49 +2292,47 @@
       window.addEventListener("resize", resize);
 
       const isMobile = window.innerWidth <= 680;
-      const clusterCount = isMobile ? 3 : 4;
-      const dotsPerCluster = isMobile ? 18 : 26;
+      const spacing = isMobile ? 26 : 30;
 
-      // 70% warm white, 15% Daram lime (#66C303), 15% royal purple (#9B66D4)
-      function pickDotColor() {
-        const r = Math.random();
-        if (r < 0.16) return [102, 195, 3];
-        if (r < 0.32) return [155, 102, 212];
-        return [245, 244, 242];
-      }
-
-      const clusters = Array.from({ length: clusterCount }, (_, idx) => {
-        const baseX = (0.18 + (idx / clusterCount) * 0.68) + (Math.random() - 0.5) * 0.12;
-        const baseY = 0.22 + (idx % 2) * 0.46 + (Math.random() - 0.5) * 0.14;
-        const dots = Array.from({ length: dotsPerCluster }, () => {
-          const angle = Math.random() * Math.PI * 2;
-          const dist = Math.pow(Math.random(), 0.72) * (isMobile ? 96 : 152);
-          return {
-            angle,
-            dist,
-            orbitSpeed: (Math.random() * 0.22 + 0.08) * (Math.random() < 0.5 ? 1 : -1),
-            wobblePhase: Math.random() * Math.PI * 2,
-            wobbleAmp: 6 + Math.random() * 14,
-            radius: 1.15 + Math.random() * 1.65,
-            alphaBase: 0.12 + Math.random() * 0.22,
-            alphaPhase: Math.random() * Math.PI * 2,
-            rgb: pickDotColor()
-          };
-        });
-        return {
-          baseX,
-          baseY,
-          ampX: 0.09 + Math.random() * 0.07,
-          ampY: 0.08 + Math.random() * 0.07,
-          freqX: 0.14 + Math.random() * 0.09,
-          freqY: 0.11 + Math.random() * 0.08,
+      // 3 invisible organic blobs drifting slowly across the dot matrix (Lime + Royal Purple + Soft Lime)
+      const blobs = [
+        {
+          rgb: [102, 195, 3], // Daram Lime
+          baseX: 0.28 + Math.random() * 0.14,
+          baseY: 0.32 + Math.random() * 0.14,
+          ampX: 0.22,
+          ampY: 0.24,
+          freqX: 0.17,
+          freqY: 0.13,
           phaseX: Math.random() * Math.PI * 2,
           phaseY: Math.random() * Math.PI * 2,
-          breatheFreq: 0.22 + Math.random() * 0.12,
-          breathePhase: Math.random() * Math.PI * 2,
-          dots
-        };
-      });
+          radius: isMobile ? 155 : 255
+        },
+        {
+          rgb: [155, 102, 212], // Royal Purple
+          baseX: 0.68 + Math.random() * 0.12,
+          baseY: 0.58 + Math.random() * 0.14,
+          ampX: 0.24,
+          ampY: 0.22,
+          freqX: 0.14,
+          freqY: 0.19,
+          phaseX: Math.random() * Math.PI * 2,
+          phaseY: Math.random() * Math.PI * 2,
+          radius: isMobile ? 165 : 270
+        },
+        {
+          rgb: [102, 195, 3], // Secondary soft lime wave
+          baseX: 0.5,
+          baseY: 0.72,
+          ampX: 0.28,
+          ampY: 0.2,
+          freqX: 0.11,
+          freqY: 0.15,
+          phaseX: Math.random() * Math.PI * 2,
+          phaseY: Math.random() * Math.PI * 2,
+          radius: isMobile ? 140 : 225
+        }
+      ];
 
       function render(now) {
         if (!isVisible) {
@@ -2344,31 +2342,68 @@
         const t = now * 0.001;
         ctx.clearRect(0, 0, w, h);
 
-        // Subtle distant parallax offset linked to gallery scroll progress
         const rect = section.getBoundingClientRect();
-        const scrollDriftY = rect.top * 0.06;
+        const scrollShiftY = (rect.top * 0.05) % spacing;
 
-        for (let c = 0; c < clusters.length; c++) {
-          const cl = clusters[c];
-          const cx = (cl.baseX + Math.sin(t * cl.freqX + cl.phaseX) * cl.ampX) * w;
-          const cy = ((cl.baseY + Math.cos(t * cl.freqY + cl.phaseY) * cl.ampY) * h + scrollDriftY) % (h + 260);
-          const wrappedY = cy < -130 ? cy + h + 260 : cy;
-          const breathe = 0.84 + 0.24 * Math.sin(t * cl.breatheFreq + cl.breathePhase);
+        // Compute current invisible organic blob centers
+        const activeBlobs = blobs.map((b, idx) => ({
+          x: (b.baseX + Math.sin(t * b.freqX + b.phaseX) * b.ampX) * w,
+          y: (b.baseY + Math.cos(t * b.freqY + b.phaseY) * b.ampY) * h,
+          r: b.radius * (0.9 + 0.14 * Math.sin(t * 0.35 + idx * 1.9)),
+          rgb: b.rgb
+        }));
 
-          for (let i = 0; i < cl.dots.length; i++) {
-            const d = cl.dots[i];
-            const ang = d.angle + t * d.orbitSpeed;
-            const rad = d.dist * breathe + Math.sin(t * 0.55 + d.wobblePhase) * d.wobbleAmp;
-            const x = cx + Math.cos(ang) * rad;
-            const y = wrappedY + Math.sin(ang) * rad * 0.78;
-            const alpha = d.alphaBase * (0.65 + 0.35 * Math.sin(t * 0.9 + d.alphaPhase));
+        const cols = Math.ceil(w / spacing) + 1;
+        const rows = Math.ceil(h / spacing) + 2;
+        const startX = (w - (cols - 1) * spacing) * 0.5;
 
-            ctx.beginPath();
-            ctx.arc(x, y, d.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${d.rgb[0]}, ${d.rgb[1]}, ${d.rgb[2]}, ${alpha.toFixed(3)})`;
-            ctx.fill();
+        for (let row = -1; row < rows; row++) {
+          const y = row * spacing + scrollShiftY;
+          for (let col = 0; col < cols; col++) {
+            const x = startX + col * spacing;
+
+            let totalInf = 0;
+            let rMix = 0;
+            let gMix = 0;
+            let bMix = 0;
+
+            for (let k = 0; k < activeBlobs.length; k++) {
+              const bl = activeBlobs[k];
+              const dx = x - bl.x;
+              const dy = y - bl.y;
+              // Slight organic elliptical distortion
+              const dist = Math.sqrt(dx * dx * 0.86 + dy * dy * 1.14);
+              if (dist < bl.r) {
+                const n = 1 - dist / bl.r;
+                const inf = n * n * (3 - 2 * n); // smoothstep falloff
+                totalInf += inf;
+                rMix += bl.rgb[0] * inf;
+                gMix += bl.rgb[1] * inf;
+                bMix += bl.rgb[2] * inf;
+              }
+            }
+
+            if (totalInf > 0.01) {
+              const clamped = Math.min(totalInf, 1);
+              const inv = 1 / totalInf;
+              const cr = Math.round(235 * (1 - clamped) + rMix * inv * clamped);
+              const cg = Math.round(235 * (1 - clamped) + gMix * inv * clamped);
+              const cb = Math.round(232 * (1 - clamped) + bMix * inv * clamped);
+              const dotR = 1.05 + clamped * 1.85;
+              const alpha = 0.09 + clamped * 0.44;
+              ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(x, y, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = "rgba(245, 244, 242, 0.085)";
+              ctx.beginPath();
+              ctx.arc(x, y, 1.0, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
         }
+
         rafId = requestAnimationFrame(render);
       }
 
