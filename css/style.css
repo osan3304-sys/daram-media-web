@@ -3895,39 +3895,64 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .escape-hero {
     min-height: auto;
-    padding: 0 20px 52px;
+    padding: 0;
+    background: #0a0b0a;
+  }
+  .escape-hero__media {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: clamp(560px, 76dvh, 690px);
+  }
+  .escape-hero__media-inner {
+    top: 0;
+    height: 100%;
+    transform: none;
+  }
+  .escape-hero__media-inner img {
+    object-position: 50% 26% !important;
+    filter: contrast(1.04) brightness(0.92);
+  }
+  .escape-hero__media::before {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 12, 0.36) 0%, rgba(8, 10, 12, 0.06) 24%, rgba(8, 10, 12, 0.14) 48%, rgba(10, 11, 10, 0.78) 76%, #0a0b0a 100%);
   }
   .escape-hero__grid {
-    padding-top: 96px;
+    min-height: clamp(560px, 76dvh, 690px);
+    padding: clamp(275px, 40dvh, 360px) 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
   }
   .escape-hero__tagline {
-    font-size: clamp(38px, 11vw, 50px);
-    line-height: 1.18;
+    font-size: clamp(34px, 9.8vw, 44px);
+    line-height: 1.12;
     letter-spacing: -0.04em;
     margin-left: -0.02em;
   }
   .escape-hero__tagline .accent-lime {
-    font-size: 0.75em;
-    margin-top: 0.12em;
+    font-size: 0.74em;
+    margin-top: 0.14em;
   }
   .escape-hero__pin-slot {
-    margin-top: 22px;
+    margin-top: 18px;
   }
   .escape-knockout-btn {
-    font-size: 17px;
-    padding: 11px 20px;
+    font-size: 16px;
+    padding: 10px 18px;
     gap: 8px;
   }
   .escape-hero__aside {
     grid-column: 1 / -1;
     justify-self: start;
-    margin-top: 28px;
+    margin-top: 18px;
     text-align: left;
     max-width: 100%;
   }
   .escape-hero__desc {
-    font-size: clamp(14.5px, 3.9vw, 16px);
-    line-height: 1.62;
+    font-size: clamp(14px, 3.7vw, 15.5px);
+    line-height: 1.58;
     letter-spacing: -0.025em;
     text-align: left;
   }
@@ -3935,7 +3960,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     white-space: normal;
   }
   .escape-hero__push {
-    margin: 30px auto 0;
+    margin: 0;
+    padding: 18px 20px 44px;
+    background: #0a0b0a;
+    position: relative;
+    z-index: 3;
     gap: 14px;
   }
   .escape-hero__cards-col {
