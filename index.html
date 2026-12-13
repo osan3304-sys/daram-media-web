@@ -137,34 +137,24 @@
     <section class="escape-hero" id="heroSection" data-theme="dark" aria-label="메인 히어로">
       <div class="escape-hero__media">
         <div class="escape-hero__media-inner" id="heroParallaxImg">
-          <img id="heroMainImg" src="assets/hero-main-long.jpg" alt="다람미디어 Humans x AI Agents 메인 비주얼" />
+          <img id="heroMainImg" src="assets/hero-main-web-build.jpg?v=20261214-01" alt="다람미디어 웹사이트 구축 미니어처 메인 비주얼" style="object-position: 50% 48%;" />
           <script>
             (function () {
               var img = document.getElementById("heroMainImg");
               if (!img) return;
               var heroes = [
                 {
-                  src: "assets/hero-main-diorama-studio.jpg?v=20261213-04",
-                  alt: "다람미디어 디지털 스튜디오 설계 미니어처 메인 비주얼",
+                  src: "assets/hero-main-web-build.jpg?v=20261214-01",
+                  alt: "다람미디어 웹사이트 기획·구축 미니어처 메인 비주얼",
                   pos: "50% 48%"
                 },
                 {
-                  src: "assets/hero-main-diorama-mobile.jpg?v=20261213-03",
-                  alt: "다람미디어 모바일·반응형 웹 구축 미니어처 메인 비주얼",
+                  src: "assets/hero-main-beauty-live.jpg?v=20261214-01",
+                  alt: "다람미디어 브랜드 캠페인·모바일 미니어처 메인 비주얼",
                   pos: "50% 48%"
-                },
-                {
-                  src: "assets/hero-main-diorama.jpg?v=20261213-02",
-                  alt: "다람미디어 웹사이트 구축 미니어처 메인 비주얼",
-                  pos: "50% 45%"
-                },
-                {
-                  src: "assets/hero-main-long.jpg",
-                  alt: "다람미디어 Humans x AI Agents 메인 비주얼",
-                  pos: "50% 0%"
                 }
               ];
-              var key = "daram_hero_img_idx_v3";
+              var key = "daram_hero_img_idx_v4";
               var next = 0;
               try {
                 var prev = parseInt(localStorage.getItem(key), 10);
