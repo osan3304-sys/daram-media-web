@@ -295,18 +295,21 @@
 
       if (heroSection && heroImg) {
         if (isSubpageHero) {
+          const subTravelPx = isCompactView ? 22 : 36;
           window.gsap.fromTo(
             heroImg,
-            { yPercent: 0, scale: 1.04 },
+            { y: -subTravelPx },
             {
-              yPercent: isCompactView ? 7 : 11,
-              scale: 1.04,
+              y: subTravelPx,
               ease: "none",
+              modifiers: {
+                y: (v) => `${Math.round(parseFloat(v) || 0)}px`
+              },
               scrollTrigger: {
                 trigger: heroSection,
                 start: "top top",
                 end: "bottom top",
-                scrub: 1.25
+                scrub: true
               }
             }
           );

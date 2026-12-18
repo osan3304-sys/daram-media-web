@@ -4373,20 +4373,23 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .about-hero__media-inner {
   position: absolute;
-  top: -18%;
+  top: -5%;
   left: 0;
   width: 100%;
-  height: 136%;
-  transform: translate3d(0, 0%, 0) scale(1.04);
-  transform-origin: 50% 50%;
-  will-change: transform;
+  height: 110%;
+}
+
+.about-hero__media-inner picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .about-hero__media-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.05) brightness(0.56);
+  image-rendering: auto;
 }
 
 .about-hero__media::before {
@@ -4395,19 +4398,8 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 80% 25%, rgba(102, 195, 3, 0.14), transparent 50%),
-    linear-gradient(180deg, rgba(10, 11, 12, 0.62) 0%, rgba(10, 11, 12, 0.3) 50%, rgba(10, 11, 12, 0.84) 100%);
-}
-
-.about-hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 0.16;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.75px, transparent 0.75px);
-  background-size: 4px 4px;
-  mix-blend-mode: overlay;
+    radial-gradient(circle at 80% 25%, rgba(102, 195, 3, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(10, 11, 12, 0.68) 0%, rgba(10, 11, 12, 0.42) 48%, rgba(10, 11, 12, 0.86) 100%);
 }
 
 .about-hero__inner {
