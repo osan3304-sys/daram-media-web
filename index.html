@@ -12,7 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261214-14" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-01" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -737,42 +737,74 @@
         </div>
       </div>
 
-      <div class="container">
-        <footer class="site-footer">
-          <div class="footer-forest-shell">
-            <div class="footer-forest-main">
-              <div class="footer-forest-left">
-                <a href="#top" class="footer-monument-logo" data-cursor="larger" aria-label="다람미디어 DARAM MEDIA 맨 위로 이동">
-                  <img src="assets/daram-logo-footer-white.png?v=20261212-27" alt="daram media" width="1001" height="481" decoding="async" />
-                </a>
-                <div class="footer-service-pills" aria-label="핵심 서비스 바로가기">
-                  <a href="services.html#web" class="footer-svc-pill" data-cursor="larger"><span class="f-pill-circle" aria-hidden="true">↗</span><span class="f-pill-label">WEB DESIGN</span></a>
-                  <a href="services.html#content" class="footer-svc-pill" data-cursor="larger"><span class="f-pill-circle" aria-hidden="true">↗</span><span class="f-pill-label">CONTENT</span></a>
-                  <a href="services.html#campaign" class="footer-svc-pill" data-cursor="larger"><span class="f-pill-circle" aria-hidden="true">→</span><span class="f-pill-label">CAMPAIGN</span></a>
-                  <a href="services.html#ai" class="footer-svc-pill" data-cursor="larger"><span class="f-pill-circle" aria-hidden="true">↗</span><span class="f-pill-label">AI LAB</span></a>
-                </div>
-              </div>
-              <div class="footer-forest-right">
-                <nav class="footer-big-nav" aria-label="푸터 사이트맵">
-                  <a href="studio.html" class="footer-big-link" data-cursor="larger"><span>STUDIO</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
-                  <a href="services.html" class="footer-big-link" data-cursor="larger"><span>SERVICE</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
-                  <a href="work.html" class="footer-big-link" data-cursor="larger"><span>TEMPLATE</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
-                  <a href="contact.html" class="footer-big-link" data-cursor="larger"><span>CONTACT</span><span class="f-big-arrow" aria-hidden="true">↗</span></a>
-                </nav>
-                <div class="footer-direct-actions">
-                  <a href="contact.html" class="footer-direct-link" data-cursor="larger"><span>START A PROJECT</span><span class="f-dir-arrow" aria-hidden="true">→</span></a>
-                  <a href="mailto:info@darammedia.com" class="footer-direct-link" data-cursor="larger"><span>INFO@DARAMMEDIA.COM</span><span class="f-dir-arrow" aria-hidden="true">→</span></a>
-                </div>
-              </div>
+      <footer class="site-footer footer-setflow" data-theme="dark">
+        <div class="sf-footer-inner">
+          <div class="sf-row-top">
+            <div class="sf-intro">
+              <h3 class="sf-intro-title">Project Inquiry</h3>
+              <p class="sf-intro-desc">
+                이메일을 남겨주시면 프로젝트 상담 안내와<br />
+                다람미디어의 맞춤 제작 제안을 보내드립니다.
+              </p>
             </div>
-            <div class="footer-forest-bottom">
-              <div class="footer-copyright-meta">
-                <span>© 2026 DARAM MEDIA</span>
+            <div class="sf-columns">
+              <ul class="sf-link-list" aria-label="핵심 서비스 바로가기">
+                <li><a href="services.html#web" data-cursor="larger">Web Design &amp; Build</a></li>
+                <li><a href="services.html#content" data-cursor="larger">Brand Content</a></li>
+                <li><a href="services.html#campaign" data-cursor="larger">Digital Campaign</a></li>
+                <li><a href="services.html#ai" data-cursor="larger">AI Content Lab</a></li>
+              </ul>
+              <ul class="sf-link-list" aria-label="푸터 사이트맵">
+                <li><a href="studio.html" data-cursor="larger">Studio</a></li>
+                <li><a href="services.html" data-cursor="larger">Service</a></li>
+                <li><a href="work.html" data-cursor="larger">Template</a></li>
+                <li><a href="contact.html" data-cursor="larger">Contact</a></li>
+              </ul>
+              <div class="sf-location">
+                <p class="sf-loc-city">Osan · Gyeonggi</p>
+                <p class="sf-loc-addr">경기도 오산시 청학로 45, 지성1관 5103호</p>
+                <div class="sf-loc-utils">
+                  <button type="button" class="sf-loc-util js-copy-address" data-address="경기도 오산시 청학로 45, 지성1관 5103호" data-cursor="larger">주소 복사</button>
+                  <span class="sf-loc-dot" aria-hidden="true">·</span>
+                  <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%98%A4%EC%82%B0%EC%8B%9C%20%EC%B2%AD%ED%95%99%EB%A1%9C%2045" target="_blank" rel="noopener noreferrer" class="sf-loc-util" data-cursor="larger">찾아오는길 ↗</a>
+                </div>
               </div>
             </div>
           </div>
-        </footer>
-      </div>
+
+          <div class="sf-row-mid">
+            <div class="sf-email-bar">
+              <form class="sf-email-form js-footer-email-form" aria-label="이메일 빠른 문의">
+                <input type="email" name="footerEmail" class="sf-email-input" placeholder="Enter your E-Mail" required aria-label="이메일 주소 입력" />
+                <button type="submit" class="sf-email-pill" data-cursor="larger">Inquiry</button>
+              </form>
+            </div>
+            <div class="sf-contact-bar">
+              <div class="sf-direct-stack">
+                <a href="mailto:info@darammedia.com" class="sf-direct-item" data-cursor="larger">info@darammedia.com</a>
+                <a href="contact.html" class="sf-direct-item" data-cursor="larger">darammedia.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="sf-row-meta">
+            <div class="sf-meta-spacer" aria-hidden="true"></div>
+            <div class="sf-meta-grid">
+              <span>© 2026</span>
+              <span>All rights reserved.</span>
+              <button type="button" class="sf-meta-top js-footer-top" data-cursor="larger">Back to top ↑</button>
+            </div>
+          </div>
+
+          <div class="sf-wordmark-wrap">
+            <a href="#top" class="sf-wordmark-link" data-cursor="larger" aria-label="다람미디어 맨 위로 이동">
+              <svg class="sf-wordmark-svg" viewBox="24 0 1072 158" preserveAspectRatio="xMidYMid meet" role="img" aria-label="darammedia">
+                <text x="560" y="148" text-anchor="middle">darammedia</text>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
     </section>
   </main>
 
@@ -793,6 +825,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261214-14"></script>
+  <script src="js/main.js?v=20261218-01"></script>
 </body>
 </html>

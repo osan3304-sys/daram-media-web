@@ -1330,7 +1330,8 @@
       `);
     }
 
-    function openInquiryDrawer(preselectService = "") {
+    function openInquiryDrawer(preselectService = "", prefillEmail = "") {
+      const safeEmail = String(prefillEmail || "").replace(/"/g, "&quot;");
       openDrawer("04 · CONTACT / 프로젝트 문의", `
         <h3>프로젝트 문의</h3>
         <p class="drawer-lead">어떤 프로젝트를 준비하고 계신가요? 지금 정해진 내용부터 편하게 알려 주세요. (* 표시 항목은 필수입니다.)</p>
@@ -1348,7 +1349,7 @@
           <div class="form-row-2">
             <div class="form-field">
               <label>이메일 *</label>
-              <input type="email" name="email" required placeholder="name@company.co.kr" />
+              <input type="email" name="email" required value="${safeEmail}" placeholder="name@company.co.kr" />
             </div>
             <div class="form-field">
               <label>필요한 서비스 *</label>
@@ -1735,8 +1736,9 @@
       });
     }
 
-    // Expose template lookup for contact.html prefill
+    // Expose template lookup & inquiry drawer opener
     window.__DARAM_TEMPLATES__ = TEMPLATE_CATALOG;
+    window.__DARAM_OPEN_INQUIRY__ = openInquiryDrawer;
 
     document.querySelectorAll(".js-open-service").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -1960,6 +1962,32 @@
     document.querySelectorAll(".js-footer-top").forEach((btn) => {
       btn.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".js-footer-email-form").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = form.querySelector("input[name='footerEmail']");
+        const email = (input?.value || "").trim();
+        const contactForm = document.getElementById("daramContactPageForm");
+        if (contactForm) {
+          const emailField = contactForm.querySelector("[name='email']");
+          if (emailField && email) emailField.value = email;
+          contactForm.scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => {
+            contactForm.querySelector("[name='clientName']")?.focus();
+          }, 420);
+          return;
+        }
+        if (typeof window.__DARAM_OPEN_INQUIRY__ === "function" && document.getElementById("slideDrawer")) {
+          window.__DARAM_OPEN_INQUIRY__("", email);
+          return;
+        }
+        const targetUrl = email
+          ? `contact.html?email=${encodeURIComponent(email)}#daramContactPageForm`
+          : "contact.html#daramContactPageForm";
+        window.location.href = targetUrl;
       });
     });
 
@@ -2471,6 +2499,11 @@
     const pageForm = document.getElementById("daramContactPageForm");
     if (pageForm) {
       const params = new URLSearchParams(window.location.search);
+      const emailParam = params.get("email");
+      if (emailParam) {
+        const emailInput = pageForm.querySelector("[name='email']");
+        if (emailInput) emailInput.value = emailParam;
+      }
       const svcParam = params.get("service");
       if (svcParam) {
         const sel = pageForm.querySelector("[name='service']");
