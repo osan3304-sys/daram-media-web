@@ -294,12 +294,15 @@
       const isSubpageHero = heroSection && heroSection.classList.contains("about-hero");
 
       if (heroSection && heroImg) {
+        const startY = isSubpageHero ? 0 : (isMobView ? -1.5 : -4);
+        const endY = isSubpageHero ? (isCompactView ? 7 : 11) : (isMobView ? 1.5 : 4);
+        const imgScale = isSubpageHero ? 1.04 : (isMobView ? 1.03 : 1.01);
         window.gsap.fromTo(
           heroImg,
-          { yPercent: 0, scale: 1.04 },
+          { yPercent: startY, scale: imgScale },
           {
-            yPercent: isCompactView ? 7 : 11,
-            scale: 1.04,
+            yPercent: endY,
+            scale: imgScale,
             ease: "none",
             scrollTrigger: {
               trigger: heroSection,

@@ -12,7 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218-01" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-02" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -136,52 +136,21 @@
          ==================================================================== -->
     <section class="escape-hero" id="heroSection" data-theme="dark" aria-label="메인 히어로">
       <div class="escape-hero__media">
-        <div class="escape-hero__media-inner" id="heroParallaxImg">
-          <img id="heroMainImg" src="assets/hero-main-web-build-pc.jpg?v=20261214-02" alt="다람미디어 웹사이트 기획·구축 미니어처 메인 비주얼" style="object-position: 50% 50%;" />
-          <script>
-            (function () {
-              var img = document.getElementById("heroMainImg");
-              if (!img) return;
-              var heroes = [
-                {
-                  pc: "assets/hero-main-web-build-pc.jpg?v=20261214-02",
-                  mobile: "assets/hero-main-web-build.jpg?v=20261214-02",
-                  alt: "다람미디어 웹사이트 기획·구축 미니어처 메인 비주얼",
-                  posPc: "50% 50%",
-                  posMobile: "50% 48%"
-                },
-                {
-                  pc: "assets/hero-main-beauty-live-pc.jpg?v=20261214-02",
-                  mobile: "assets/hero-main-beauty-live.jpg?v=20261214-02",
-                  alt: "다람미디어 브랜드 캠페인·모바일 미니어처 메인 비주얼",
-                  posPc: "50% 50%",
-                  posMobile: "50% 48%"
-                }
-              ];
-              var key = "daram_hero_img_idx_v5";
-              var next = 0;
-              try {
-                var prev = parseInt(localStorage.getItem(key), 10);
-                next = isNaN(prev) ? 0 : (prev + 1) % heroes.length;
-                localStorage.setItem(key, String(next));
-              } catch (e) {
-                next = Math.floor(Math.random() * heroes.length);
-              }
-              var picked = heroes[next];
-              function applyHeroResponsive() {
-                var isMob = window.innerWidth <= 768;
-                var targetSrc = isMob ? picked.mobile : picked.pc;
-                if (img.getAttribute("data-active-src") !== targetSrc) {
-                  img.src = targetSrc;
-                  img.setAttribute("data-active-src", targetSrc);
-                }
-                img.alt = picked.alt;
-                img.style.objectPosition = isMob ? picked.posMobile : picked.posPc;
-              }
-              applyHeroResponsive();
-              window.addEventListener("resize", applyHeroResponsive);
-            })();
-          </script>
+        <div class="escape-hero__media-sticky">
+          <div class="escape-hero__media-inner" id="heroParallaxImg">
+            <picture>
+              <source media="(max-width: 680px)" srcset="assets/hero-main-workshop-mobile.jpg?v=20261218-02" />
+              <img
+                id="heroMainImg"
+                src="assets/hero-main-workshop-pc.jpg?v=20261218-02"
+                alt="다람미디어 디지털 워크숍 미니어처 메인 비주얼"
+                width="2560"
+                height="1440"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+          </div>
         </div>
       </div>
 
@@ -825,6 +794,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261218-01"></script>
+  <script src="js/main.js?v=20261218-02"></script>
 </body>
 </html>

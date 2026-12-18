@@ -821,7 +821,7 @@ img {
   min-height: 225vh;
   background: #0d0e0f;
   color: var(--color-bg-offwhite);
-  overflow: hidden;
+  overflow: clip;
   padding: 0 var(--section-padding-x) 150px;
   display: flex;
   flex-direction: column;
@@ -833,50 +833,55 @@ img {
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
   z-index: 0;
 }
 
+.escape-hero__media-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .escape-hero__media-inner {
   position: absolute;
-  top: -9%;
+  top: -7%;
   left: 0;
   width: 100%;
-  height: 118%;
+  height: 114%;
   transform: translate3d(0, 0%, 0) scale(1.02);
   transform-origin: 50% 50%;
   will-change: transform;
+}
+
+.escape-hero__media-inner picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .escape-hero__media-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0%;
-  filter: contrast(1.05) brightness(0.78);
+  object-position: 56% 48%;
+  filter: contrast(1.04) brightness(0.84);
+  image-rendering: auto;
 }
 
-/* Balanced Editorial Wash (+20% Brighter Background) & Film Grain for Tall Hero Readability */
-.escape-hero__media::before {
+/* Balanced Editorial Vignette (Zero Pixel-Grid Screen-Door Overlay for Native 2K Crispness) */
+.escape-hero__media-sticky::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 10, 12, 0.54) 0%, rgba(8, 10, 12, 0.22) 55%, rgba(8, 10, 12, 0.32) 100%),
-    linear-gradient(180deg, rgba(8, 10, 12, 0.48) 0%, rgba(8, 10, 12, 0.18) 38%, rgba(8, 10, 12, 0.26) 68%, rgba(8, 10, 12, 0.72) 100%);
-}
-
-.escape-hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 0.18;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.75px, transparent 0.75px);
-  background-size: 4px 4px;
-  mix-blend-mode: overlay;
+    linear-gradient(90deg, rgba(8, 10, 12, 0.56) 0%, rgba(8, 10, 12, 0.24) 48%, rgba(8, 10, 12, 0.14) 76%, rgba(8, 10, 12, 0.28) 100%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.44) 0%, rgba(8, 10, 12, 0.12) 38%, rgba(8, 10, 12, 0.22) 68%, rgba(8, 10, 12, 0.72) 100%);
 }
 
 .escape-hero__grid {
@@ -3924,6 +3929,11 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     right: 0;
     bottom: auto;
     height: clamp(560px, 76dvh, 690px);
+    overflow: hidden;
+  }
+  .escape-hero__media-sticky {
+    position: relative;
+    height: 100%;
   }
   .escape-hero__media-inner {
     top: 0;
@@ -3931,12 +3941,12 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
     transform: none;
   }
   .escape-hero__media-inner img {
-    object-position: 50% 26% !important;
+    object-position: 50% 34% !important;
     filter: contrast(1.04) brightness(0.92);
   }
-  .escape-hero__media::before {
+  .escape-hero__media-sticky::before {
     background:
-      linear-gradient(180deg, rgba(8, 10, 12, 0.36) 0%, rgba(8, 10, 12, 0.06) 24%, rgba(8, 10, 12, 0.14) 48%, rgba(10, 11, 10, 0.78) 76%, #0a0b0a 100%);
+      linear-gradient(180deg, rgba(8, 10, 12, 0.34) 0%, rgba(8, 10, 12, 0.04) 24%, rgba(8, 10, 12, 0.12) 48%, rgba(10, 11, 10, 0.78) 76%, #0a0b0a 100%);
   }
   .escape-hero__grid {
     min-height: clamp(560px, 76dvh, 690px);
