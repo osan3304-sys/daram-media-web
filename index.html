@@ -12,7 +12,7 @@
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261219-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261219-03" />
 </head>
 <body>
   <!-- Custom Difference Cursor -->
@@ -139,10 +139,12 @@
         <div class="escape-hero__media-sticky">
           <div class="escape-hero__media-inner" id="heroParallaxImg">
             <picture>
-              <source media="(max-width: 680px)" srcset="assets/hero-main-workshop-mobile.jpg?v=20261219-01" />
+              <source media="(max-width: 680px)" type="image/webp" srcset="assets/hero-main-workshop-mobile.webp?v=20261219-03" />
+              <source media="(max-width: 680px)" srcset="assets/hero-main-workshop-mobile.jpg?v=20261219-03" />
+              <source type="image/webp" srcset="assets/hero-main-workshop-pc.webp?v=20261219-03" />
               <img
                 id="heroMainImg"
-                src="assets/hero-main-workshop-pc.jpg?v=20261219-01"
+                src="assets/hero-main-workshop-pc.jpg?v=20261219-03"
                 alt="다람미디어 야간 디지털 워크숍 미니어처 메인 비주얼"
                 width="2560"
                 height="1440"
@@ -666,13 +668,15 @@
       <div class="contact-editorial-stage">
         <div class="contact-editorial-media" aria-hidden="true">
           <picture>
-            <source media="(max-width: 680px)" srcset="assets/contact-editorial-fullscreen-mobile.jpg?v=20261219-02" />
+            <source media="(max-width: 768px), (max-aspect-ratio: 5/6)" type="image/webp" srcset="assets/contact-editorial-fullscreen-mobile.webp?v=20261219-03" />
+            <source media="(max-width: 768px), (max-aspect-ratio: 5/6)" srcset="assets/contact-editorial-fullscreen-mobile.jpg?v=20261219-03" />
+            <source type="image/webp" srcset="assets/contact-editorial-fullscreen.webp?v=20261219-03" />
             <img
-              src="assets/contact-editorial-fullscreen.jpg?v=20261219-02"
+              src="assets/contact-editorial-fullscreen.jpg?v=20261219-03"
               alt="다람미디어 휴먼 × AI 크리에이티브 스튜디오 풀스크린 비주얼"
               width="2560"
               height="1440"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
           </picture>
@@ -804,6 +808,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js"></script>
-  <script src="js/main.js?v=20261218-02"></script>
+  <script src="js/main.js?v=20261219-03"></script>
 </body>
 </html>

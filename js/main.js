@@ -294,24 +294,42 @@
       const isSubpageHero = heroSection && heroSection.classList.contains("about-hero");
 
       if (heroSection && heroImg) {
-        const startY = isSubpageHero ? 0 : (isMobView ? -1.5 : -4);
-        const endY = isSubpageHero ? (isCompactView ? 7 : 11) : (isMobView ? 1.5 : 4);
-        const imgScale = isSubpageHero ? 1.04 : (isMobView ? 1.03 : 1.01);
-        window.gsap.fromTo(
-          heroImg,
-          { yPercent: startY, scale: imgScale },
-          {
-            yPercent: endY,
-            scale: imgScale,
-            ease: "none",
-            scrollTrigger: {
-              trigger: heroSection,
-              start: "top top",
-              end: "bottom top",
-              scrub: 1.25
+        if (isSubpageHero) {
+          window.gsap.fromTo(
+            heroImg,
+            { yPercent: 0, scale: 1.04 },
+            {
+              yPercent: isCompactView ? 7 : 11,
+              scale: 1.04,
+              ease: "none",
+              scrollTrigger: {
+                trigger: heroSection,
+                start: "top top",
+                end: "bottom top",
+                scrub: 1.25
+              }
             }
-          }
-        );
+          );
+        } else if (!isMobView) {
+          const heroTravelPx = Math.round(window.innerHeight * 0.042);
+          window.gsap.fromTo(
+            heroImg,
+            { y: -heroTravelPx },
+            {
+              y: heroTravelPx,
+              ease: "none",
+              modifiers: {
+                y: (v) => `${Math.round(parseFloat(v) || 0)}px`
+              },
+              scrollTrigger: {
+                trigger: heroSection,
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+              }
+            }
+          );
+        }
       }
 
       if (heroSection && heroTitle) {
@@ -853,12 +871,16 @@
       const contactBanner = document.querySelector(".contact-section .contact-lime-banner");
       const contactSection = document.getElementById("contact");
       if (contactEditorialImg && contactSection) {
+        const stageTravelPx = isMobView ? 16 : 36;
         window.gsap.fromTo(
           contactEditorialImg,
-          { yPercent: -5 },
+          { y: -stageTravelPx },
           {
-            yPercent: 5,
+            y: stageTravelPx,
             ease: "none",
+            modifiers: {
+              y: (v) => `${Math.round(parseFloat(v) || 0)}px`
+            },
             scrollTrigger: {
               trigger: contactSection,
               start: "top bottom",

@@ -849,13 +849,10 @@ img {
 
 .escape-hero__media-inner {
   position: absolute;
-  top: -7%;
+  top: -5%;
   left: 0;
   width: 100%;
-  height: 114%;
-  transform: translate3d(0, 0%, 0) scale(1.02);
-  transform-origin: 50% 50%;
-  will-change: transform;
+  height: 110%;
 }
 
 .escape-hero__media-inner picture {
@@ -869,19 +866,18 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: 56% 48%;
-  filter: contrast(1.04) brightness(0.84);
   image-rendering: auto;
 }
 
-/* Balanced Editorial Vignette (Zero Pixel-Grid Screen-Door Overlay for Native 2K Crispness) */
+/* Balanced Editorial Vignette (No CSS filter on <img> & No 4px Screen-Door Grid -> Direct High-Quality Skia Rasterization) */
 .escape-hero__media-sticky::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(8, 10, 12, 0.56) 0%, rgba(8, 10, 12, 0.24) 48%, rgba(8, 10, 12, 0.14) 76%, rgba(8, 10, 12, 0.28) 100%),
-    linear-gradient(180deg, rgba(8, 10, 12, 0.44) 0%, rgba(8, 10, 12, 0.12) 38%, rgba(8, 10, 12, 0.22) 68%, rgba(8, 10, 12, 0.72) 100%);
+    linear-gradient(90deg, rgba(8, 10, 12, 0.62) 0%, rgba(8, 10, 12, 0.30) 48%, rgba(8, 10, 12, 0.20) 76%, rgba(8, 10, 12, 0.34) 100%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.50) 0%, rgba(8, 10, 12, 0.18) 38%, rgba(8, 10, 12, 0.28) 68%, rgba(8, 10, 12, 0.76) 100%);
 }
 
 .escape-hero__grid {
@@ -3942,11 +3938,10 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
   }
   .escape-hero__media-inner img {
     object-position: 50% 34% !important;
-    filter: contrast(1.04) brightness(0.92);
   }
   .escape-hero__media-sticky::before {
     background:
-      linear-gradient(180deg, rgba(8, 10, 12, 0.34) 0%, rgba(8, 10, 12, 0.04) 24%, rgba(8, 10, 12, 0.12) 48%, rgba(10, 11, 10, 0.78) 76%, #0a0b0a 100%);
+      linear-gradient(180deg, rgba(8, 10, 12, 0.38) 0%, rgba(8, 10, 12, 0.08) 24%, rgba(8, 10, 12, 0.16) 48%, rgba(10, 11, 10, 0.80) 76%, #0a0b0a 100%);
   }
   .escape-hero__grid {
     min-height: clamp(560px, 76dvh, 690px);
@@ -6863,13 +6858,13 @@ body:not(.is-wheel-scrolling) .p-card:hover .poster-card .p-arrow,
 
 .contact-editorial-media img {
   position: absolute;
-  top: -6%;
+  top: -5%;
   left: 0;
   width: 100%;
-  height: 112%;
+  height: 110%;
   object-fit: cover;
   object-position: 50% 50%;
-  will-change: transform;
+  image-rendering: auto;
 }
 
 .contact-editorial-media::after {
